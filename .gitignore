@@ -1,0 +1,66 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Testing and code quality
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Secrets and private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+secrets/
+credentials/
+private/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Cloud configuration
+.azure/
+.kube/
+kubeconfig
+kubeconfig.*
+
+# Model artifacts
+models/
+model-cache/
+*.safetensors
+*.gguf
+*.onnx
+
+# Raw experimental data
+*.log
+benchmarks/results/raw/
+artifacts/raw/
+
+# IDEs and operating systems
+.idea/
+.vscode/
+.obsidian/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+*.tmp
+*.bak

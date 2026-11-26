@@ -1,0 +1,10 @@
+repos:
+  - repo: local
+    hooks:
+      - id: staged-security-gate
+        name: Gitleaks and privacy security gate
+        entry: python3 scripts/security/check-staged.py
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]

@@ -1,0 +1,4 @@
+title = "GenAI Platform Engineering Lab - Secret Detection"
+
+[extend]
+useDefault = true
