@@ -8,25 +8,18 @@ import subprocess
 import sys
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[2]
 
-IPV4_PATTERN = re.compile(
-    r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])"
-)
+IPV4_PATTERN = re.compile(r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])")
 
 IPV6_PATTERN = re.compile(
     r"(?<![\w:])(?:[0-9a-fA-F]{0,4}:){2,7}"
     r"[0-9a-fA-F]{0,4}(?![\w:])"
 )
 
-EMAIL_PATTERN = re.compile(
-    r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}"
-)
+EMAIL_PATTERN = re.compile(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}")
 
-PATH_PATTERN = re.compile(
-    r"/(?:home|Users)/[^/\s\"']+"
-)
+PATH_PATTERN = re.compile(r"/(?:home|Users)/[^/\s\"']+")
 
 ALLOWED_IPS = {
     "127.0.0.1",
@@ -37,9 +30,7 @@ ALLOWED_IPS = {
 
 
 def git(*args):
-    return subprocess.check_output(
-        ["git", "-C", str(ROOT), *args]
-    )
+    return subprocess.check_output(["git", "-C", str(ROOT), *args])
 
 
 def load_private_terms():
@@ -49,7 +40,9 @@ def load_private_terms():
             "--path-format=absolute",
             "--git-path",
             "info/privacy-denylist",
-        ).decode().strip()
+        )
+        .decode()
+        .strip()
     )
 
     if not path.exists():
@@ -58,8 +51,7 @@ def load_private_terms():
     return [
         line.strip().casefold()
         for line in path.read_text().splitlines()
-        if line.strip()
-        and not line.lstrip().startswith("#")
+        if line.strip() and not line.lstrip().startswith("#")
     ]
 
 
@@ -72,11 +64,7 @@ def repository_files():
         "-z",
     )
 
-    return sorted({
-        name
-        for name in output.decode().split("\0")
-        if name
-    })
+    return sorted({name for name in output.decode().split("\0") if name})
 
 
 def inspect_line(line, private_terms):
@@ -128,15 +116,10 @@ def main():
         if not path.is_file():
             continue
 
-        filename_findings = inspect_line(
-            name, private_terms
-        )
+        filename_findings = inspect_line(name, private_terms)
 
         if filename_findings:
-            print(
-                "FAIL: sensitive filename | "
-                + ", ".join(sorted(filename_findings))
-            )
+            print("FAIL: sensitive filename | " + ", ".join(sorted(filename_findings)))
             findings += 1
             continue
 
@@ -149,12 +132,8 @@ def main():
 
         scanned += 1
 
-        for number, line in enumerate(
-            content.splitlines(), start=1
-        ):
-            for finding in sorted(
-                inspect_line(line, private_terms)
-            ):
+        for number, line in enumerate(content.splitlines(), start=1):
+            for finding in sorted(inspect_line(line, private_terms)):
                 print(f"FAIL: {name}:{number} | {finding}")
                 findings += 1
 

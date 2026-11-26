@@ -1,0 +1,22 @@
+# Exclude everything by default
+**
+
+# Application source
+!src/
+!src/**
+
+# Build metadata
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!Dockerfile
+
+# Exclude generated files inside source directories
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.DS_Store
+**/.env
+**/.env.*
+**/*.log

@@ -10,21 +10,16 @@ import sys
 import tempfile
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[2]
 IMAGE = "ghcr.io/gitleaks/gitleaks:v8.30.1"
 
 
 def git(*args):
-    return subprocess.check_output(
-        ["git", "-C", str(ROOT), *args]
-    )
+    return subprocess.check_output(["git", "-C", str(ROOT), *args])
 
 
 def main():
-    privacy = runpy.run_path(
-        str(ROOT / "scripts/security/check-privacy.py")
-    )
+    privacy = runpy.run_path(str(ROOT / "scripts/security/check-privacy.py"))
 
     inspect_line = privacy["inspect_line"]
     private_terms = privacy["load_private_terms"]()
@@ -33,17 +28,12 @@ def main():
         print("FAIL: private rules unavailable")
         return 1
 
-    entries = git(
-        "ls-files", "--stage", "-z"
-    ).split(b"\0")
+    entries = git("ls-files", "--stage", "-z").split(b"\0")
 
     scanned = 0
     findings = 0
 
-    with tempfile.TemporaryDirectory(
-        prefix="genai-security-"
-    ) as tmp:
-
+    with tempfile.TemporaryDirectory(prefix="genai-security-") as tmp:
         snapshot = Path(tmp)
 
         print("=== STAGED PRIVACY VALIDATION ===")
@@ -86,19 +76,13 @@ def main():
 
             scanned += 1
 
-            for number, line in enumerate(
-                text.splitlines(), start=1
-            ):
-                for finding in sorted(
-                    inspect_line(line, private_terms)
-                ):
+            for number, line in enumerate(text.splitlines(), start=1):
+                for finding in sorted(inspect_line(line, private_terms)):
                     print(f"FAIL: {name}:{number} | {finding}")
                     findings += 1
 
             target = snapshot / relative
-            target.parent.mkdir(
-                parents=True, exist_ok=True
-            )
+            target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(content)
 
         print(f"Files scanned: {scanned}")
@@ -120,20 +104,30 @@ def main():
 
         result = subprocess.run(
             [
-                "docker", "run", "--rm",
+                "docker",
+                "run",
+                "--rm",
                 "--pull=never",
-                "--network", "none",
+                "--network",
+                "none",
                 "--read-only",
-                "--user", f"{os.getuid()}:{os.getgid()}",
-                "--cap-drop", "ALL",
-                "--security-opt", "no-new-privileges",
-                "-v", f"{snapshot}:/repo:ro",
+                "--user",
+                f"{os.getuid()}:{os.getgid()}",
+                "--cap-drop",
+                "ALL",
+                "--security-opt",
+                "no-new-privileges",
+                "-v",
+                f"{snapshot}:/repo:ro",
                 IMAGE,
-                "dir", "/repo",
-                "--config", "/repo/.gitleaks.toml",
+                "dir",
+                "/repo",
+                "--config",
+                "/repo/.gitleaks.toml",
                 "--redact=100",
                 "--no-banner",
-                "--exit-code", "23",
+                "--exit-code",
+                "23",
             ],
             capture_output=True,
             text=True,
@@ -154,10 +148,7 @@ def main():
         )
 
         if result.returncode != 0:
-            print(
-                "STAGED SECRET DETECTION: FAIL "
-                f"(exit {result.returncode})"
-            )
+            print(f"STAGED SECRET DETECTION: FAIL (exit {result.returncode})")
             return 1
 
         if incomplete or not non_empty:
