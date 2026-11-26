@@ -32,3 +32,9 @@ class Settings(BaseSettings):
         default=10,
         ge=0,
     )
+
+    generation_timeout_seconds: float = Field(
+        default=75.0,
+        gt=0,
+        allow_inf_nan=False,
+    )
