@@ -23,3 +23,15 @@ class InferenceRequestError(InferenceError):
 
 class InferenceResponseError(InferenceError):
     """Inference provider returned an invalid response."""
+
+
+class GenerationError(Exception):
+    """Base exception for application generation failures."""
+
+
+class GenerationOutputError(GenerationError):
+    """Generated content violates application requirements."""
+
+
+class GenerationTimeoutError(GenerationError):
+    """Generation exceeded the application execution deadline."""
