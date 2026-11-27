@@ -4,7 +4,16 @@
 
 set -euo pipefail
 
-IMAGE="${1:-genai-platform-api:0.1.0}"
+IMAGE="${1:-genai-platform-api:efb511a}"
+PROFILE="${2:-python}"
+
+case "$PROFILE" in
+    python|os) ;;
+    *)
+        echo "Unsupported security profile" >&2
+        exit 2
+        ;;
+esac
 TRIVY_IMAGE="aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb"
 CACHE_VOLUME="genai-lab-trivy-cache"
 
@@ -17,6 +26,7 @@ chmod 755 "$TEST_DIR"
 
 echo "=== CONTAINER VULNERABILITY SCAN ==="
 echo "Image: $IMAGE"
+echo "Profile: $PROFILE"
 
 docker save \
   --output "$TEST_DIR/image.tar" \
@@ -43,4 +53,4 @@ docker run --rm \
   > "$TEST_DIR/report.json"
 
 python3 scripts/security/evaluate-vulnerabilities.py \
-  "$TEST_DIR/report.json"
+  "$TEST_DIR/report.json" --profile "$PROFILE"

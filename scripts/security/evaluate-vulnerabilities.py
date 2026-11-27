@@ -1,5 +1,6 @@
 """Evaluate container vulnerability scan results."""
 
+import argparse
 import json
 import sys
 from collections import Counter
@@ -7,14 +8,30 @@ from pathlib import Path
 
 
 def main() -> int:
-    report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument("report", type=Path)
+
+    parser.add_argument(
+        "--profile",
+        choices=("python", "os"),
+        default="python",
+    )
+
+    args = parser.parse_args()
+
+    report = json.loads(args.report.read_text(encoding="utf-8"))
+
+    print("Security profile:", args.profile)
 
     results = report.get("Results") or []
 
     if not any(result.get("Class") == "os-pkgs" for result in results):
         raise RuntimeError("Missing operating system scan")
 
-    if not any(result.get("Type") == "python-pkg" for result in results):
+    if args.profile == "python" and not any(
+        result.get("Type") == "python-pkg" for result in results
+    ):
         raise RuntimeError("Missing Python package scan")
 
     findings = [
