@@ -6,10 +6,7 @@ import statistics
 import time
 import urllib.request
 
-URL = os.getenv(
-    "INFERENCE_URL",
-    "http://localhost:18000/v1/chat/completions"
-)
+URL = os.getenv("INFERENCE_URL", "http://localhost:18000/v1/chat/completions")
 
 WARMUP = 3
 ITERATIONS = 10
@@ -24,7 +21,7 @@ payload = {
                 "Generate accurate product descriptions "
                 "using only the provided attributes. "
                 "Do not invent product characteristics."
-            )
+            ),
         },
         {
             "role": "user",
@@ -36,18 +33,16 @@ payload = {
                 "Colour: silver. Length: 19 cm. "
                 "Style: minimalist. "
                 "Language: British English."
-            )
-        }
+            ),
+        },
     ],
     "temperature": 0,
     "max_tokens": 150,
-    "seed": 42
+    "seed": 42,
 }
 
 if os.getenv("DISABLE_THINKING") == "1":
-    payload["chat_template_kwargs"] = {
-        "enable_thinking": False
-    }
+    payload["chat_template_kwargs"] = {"enable_thinking": False}
 
 
 def generate():
@@ -55,14 +50,12 @@ def generate():
         URL,
         data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json"},
-        method="POST"
+        method="POST",
     )
 
     start = time.perf_counter()
 
-    with urllib.request.urlopen(
-        request, timeout=120
-    ) as response:
+    with urllib.request.urlopen(request, timeout=120) as response:
         result = json.load(response)
 
     elapsed = time.perf_counter() - start
@@ -74,7 +67,7 @@ def generate():
         "output_tokens_per_second_e2e": (
             result["usage"]["completion_tokens"] / elapsed
         ),
-        "finish_reason": result["choices"][0]["finish_reason"]
+        "finish_reason": result["choices"][0]["finish_reason"],
     }
 
 
@@ -101,9 +94,7 @@ for i in range(ITERATIONS):
     )
 
 latencies = [r["latency_ms"] for r in results]
-throughputs = [
-    r["output_tokens_per_second_e2e"] for r in results
-]
+throughputs = [r["output_tokens_per_second_e2e"] for r in results]
 
 print("\n=== RESULTS ===")
 print(f"Requests: {len(results)}")

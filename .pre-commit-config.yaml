@@ -6,14 +6,12 @@ repos:
         entry: uv run --locked ruff check
         language: system
         types: [python]
-        files: ^(src|tests)/
 
       - id: ruff-format
         name: Ruff formatting
         entry: uv run --locked ruff format --check
         language: system
         types: [python]
-        files: ^(src|tests)/
 
       - id: staged-security-gate
         name: Gitleaks and privacy security gate
