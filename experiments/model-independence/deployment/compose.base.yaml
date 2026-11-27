@@ -1,0 +1,93 @@
+name: genai-lab
+
+services:
+  api:
+    image: genai-platform-api:0.1.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    pull_policy: never
+    restart: "no"
+
+    environment:
+      GENAI_INFERENCE_BASE_URL: "http://inference:8000"
+
+    ports:
+      - "127.0.0.1:18001:8000"
+
+    read_only: true
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    depends_on:
+      inference:
+        condition: service_healthy
+
+    networks:
+      - backend
+
+  inference:
+    image: vllm/vllm-openai@sha256:20fdb089454afbb324efa4110a2c025ff7b27cc1a086e07aa580b18df8ad1ce1
+
+    pull_policy: never
+    restart: "no"
+
+    entrypoint:
+      - vllm
+      - serve
+
+    command:
+      - Qwen/Qwen3.5-4B
+      - --served-model-name
+      - retail-description-model
+      - --dtype
+      - bfloat16
+      - --max-model-len
+      - "4096"
+      - --max-num-seqs
+      - "16"
+      - --gpu-memory-utilization
+      - "0.85"
+      - --generation-config
+      - vllm
+      - --language-model-only
+      - --reasoning-parser
+      - qwen3
+
+    gpus: all
+    ipc: private
+    shm_size: "2gb"
+
+    environment:
+      HF_HUB_DISABLE_TELEMETRY: "1"
+
+    volumes:
+      - model-cache:/root/.cache/huggingface
+
+    healthcheck:
+      test:
+        - CMD
+        - /usr/bin/python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3).close()"
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 300s
+
+    stop_grace_period: 60s
+
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  model-cache:
+    external: true
+    name: genai-lab-model-cache

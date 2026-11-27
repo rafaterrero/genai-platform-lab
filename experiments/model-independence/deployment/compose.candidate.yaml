@@ -1,0 +1,8 @@
+services:
+  api:
+    image: genai-platform-api:efb511a
+    environment:
+      GENAI_INFERENCE_PROVIDER: "vllm"
+      GENAI_INFERENCE_PROFILE_ID: "retail-fast"
+      GENAI_INFERENCE_MODEL_ID: "Qwen/Qwen3.5-4B"
+      GENAI_INFERENCE_DEPLOYMENT_VERSION: "exp-019-qwen35-v1"

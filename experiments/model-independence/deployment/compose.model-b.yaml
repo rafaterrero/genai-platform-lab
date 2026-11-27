@@ -1,0 +1,30 @@
+services:
+  api:
+    environment:
+      GENAI_INFERENCE_MODEL_ID: "Qwen/Qwen3-4B-Instruct-2507"
+      GENAI_INFERENCE_MODEL_REVISION: "cdbee75f17c01a7cc42f958dc650907174af0554"
+      GENAI_INFERENCE_DEPLOYMENT_VERSION: "exp-019-qwen3-pinned-v1"
+      GENAI_INFERENCE_DISABLE_THINKING: "false"
+
+  inference:
+    environment:
+      HF_HUB_OFFLINE: "1"
+
+    command:
+      - Qwen/Qwen3-4B-Instruct-2507
+      - --revision
+      - cdbee75f17c01a7cc42f958dc650907174af0554
+      - --tokenizer-revision
+      - cdbee75f17c01a7cc42f958dc650907174af0554
+      - --served-model-name
+      - retail-description-model
+      - --dtype
+      - bfloat16
+      - --max-model-len
+      - "4096"
+      - --max-num-seqs
+      - "16"
+      - --gpu-memory-utilization
+      - "0.85"
+      - --generation-config
+      - vllm

@@ -2,7 +2,7 @@ name: genai-lab
 
 services:
   api:
-    image: genai-platform-api:0.1.0
+    image: genai-platform-api:efb511a
     build:
       context: .
       dockerfile: Dockerfile
@@ -11,6 +11,11 @@ services:
 
     environment:
       GENAI_INFERENCE_BASE_URL: "http://inference:8000"
+      GENAI_INFERENCE_PROVIDER: "vllm"
+      GENAI_INFERENCE_PROFILE_ID: "retail-fast"
+      GENAI_INFERENCE_MODEL_ID: "Qwen/Qwen3.5-4B"
+      GENAI_INFERENCE_MODEL_REVISION: "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+      GENAI_INFERENCE_DEPLOYMENT_VERSION: "exp-019-qwen35-pinned-v1"
 
     ports:
       - "127.0.0.1:18001:8000"
@@ -41,6 +46,10 @@ services:
 
     command:
       - Qwen/Qwen3.5-4B
+      - --revision
+      - 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+      - --tokenizer-revision
+      - 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
       - --served-model-name
       - retail-description-model
       - --dtype
@@ -63,6 +72,7 @@ services:
 
     environment:
       HF_HUB_DISABLE_TELEMETRY: "1"
+      HF_HUB_OFFLINE: "1"
 
     volumes:
       - model-cache:/root/.cache/huggingface

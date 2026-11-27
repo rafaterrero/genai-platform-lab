@@ -1,0 +1,21 @@
+{
+  "provider": "vllm",
+  "profile": "retail-fast",
+  "configured_model": "Qwen/Qwen3.5-4B",
+  "reported_root": "Qwen/Qwen3.5-4B",
+  "serving_id": "retail-description-model",
+  "reported_model": "retail-description-model",
+  "configured_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "verified_revision": null,
+  "deployment_version": "exp-019-qwen35-pinned-v1",
+  "context_limit": 4096,
+  "completion_outcome": "completed",
+  "prompt_version": "1.0.0",
+  "policy_version": "1.0.0",
+  "prompt_builder_version": "1.0.0",
+  "generation_fingerprint": "7b908c5d15faac38ae247944fc4e09fb9c284077041ca53dae3a065f498991bd",
+  "fingerprint_repeatability": true,
+  "input_tokens": 275,
+  "output_tokens": 34,
+  "status": "PASS"
+}

@@ -33,16 +33,16 @@ Reviewed baseline: 5ff7f13
 | MDL-001 | Partial | GenerationService dependency inversion |
 | MDL-002 | Partial | Common REST schemas and normalized errors |
 | MDL-003 | Partial | InferenceProvider protocol and one live adapter |
-| MDL-004 | Partial | External model profiles and configuration-driven provider factory |
+| MDL-004 | Verified | EXP-019 configuration-only model switching |
 | MDL-005 | Partial | Per-response serving alias validation; model revision verification pending |
 | MDL-006 | Partial | Immutable versioned GenerationPolicy with deterministic fingerprint |
 | MDL-007 | Partial | ModelCapabilities and pre-inference compatibility validation |
-| MDL-008 | Partial | Deterministic effective generation fingerprint; authorization scope and cache integration pending |
+| MDL-008 | Partial | EXP-019 cross-model fingerprint isolation and restoration; distributed cache validation pending |
 | MDL-009 | Planned | Provider-independent persistence |
 | MDL-010 | Partial | Normalized exceptions and completion outcomes; second provider validation pending |
 | MDL-011 | Partial | Independent prompt and generation policy versioning |
 | MDL-012 | Partial | Preliminary model performance experiments |
-| MDL-013 | Partial | Provider abstraction; controlled switching pending |
+| MDL-013 | Verified | EXP-019 A/B/A switching with identical application image |
 | MDL-014 | Partial | ModelProvenance integrated with inference results; durable persistence and revision verification pending |
 
 ## Evidence
