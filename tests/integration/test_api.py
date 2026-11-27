@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from genai_platform.config import Settings
+from genai_platform.domain.enums import CompletionOutcome
 from genai_platform.domain.exceptions import (
     GenerationError,
     GenerationOutputError,
@@ -20,6 +21,10 @@ from genai_platform.domain.exceptions import (
 from genai_platform.domain.inference import (
     InferenceRequest,
     InferenceResult,
+)
+from genai_platform.domain.model_identity import (
+    ModelIdentity,
+    ModelProvenance,
 )
 from genai_platform.main import create_app
 
@@ -46,8 +51,17 @@ class FakeProvider:
 
         return InferenceResult(
             content="An elegant sterling silver bracelet.",
-            model="synthetic-test-model",
+            provenance=ModelProvenance(
+                configured=ModelIdentity(
+                    provider="test-provider",
+                    profile_id="test-profile",
+                    model_id="synthetic-test-model",
+                    serving_id="synthetic-test-model",
+                ),
+                reported_model="synthetic-test-model",
+            ),
             finish_reason="stop",
+            outcome=CompletionOutcome.COMPLETED,
             input_tokens=100,
             output_tokens=12,
             latency_ms=500.0,

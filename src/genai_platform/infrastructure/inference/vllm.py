@@ -7,6 +7,7 @@ import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from genai_platform.config import Settings
+from genai_platform.domain.enums import CompletionOutcome
 from genai_platform.domain.exceptions import (
     InferenceRateLimitError,
     InferenceRequestError,
@@ -14,10 +15,27 @@ from genai_platform.domain.exceptions import (
     InferenceTimeoutError,
     InferenceUnavailableError,
 )
+from genai_platform.domain.generation_identity import (
+    build_generation_fingerprint,
+)
 from genai_platform.domain.inference import (
     InferenceRequest,
     InferenceResult,
 )
+from genai_platform.domain.model_identity import ModelProvenance
+
+ADAPTER_VERSION = "vllm-chat-completions-v1"
+
+
+COMPLETION_OUTCOMES = {
+    "stop": CompletionOutcome.COMPLETED,
+    "length": CompletionOutcome.TOKEN_LIMIT,
+    "content_filter": CompletionOutcome.FILTERED,
+    "tool_calls": CompletionOutcome.TOOL_CALL,
+    "function_call": CompletionOutcome.TOOL_CALL,
+    "abort": CompletionOutcome.CANCELLED,
+    "cancelled": CompletionOutcome.CANCELLED,
+}
 
 
 class UpstreamMessage(BaseModel):
@@ -76,7 +94,7 @@ class VLLMProvider:
             ) from None
 
         payload = {
-            "model": self._settings.inference_model,
+            "model": self._profile.identity.serving_id,
             "messages": [asdict(message) for message in request.messages],
             "temperature": request.temperature,
             "max_tokens": request.max_tokens,
@@ -90,6 +108,13 @@ class VLLMProvider:
             payload["chat_template_kwargs"] = {
                 "enable_thinking": False,
             }
+
+        fingerprint = build_generation_fingerprint(
+            self._profile.identity,
+            request,
+            adapter_version=ADAPTER_VERSION,
+            effective_payload=payload,
+        )
 
         started = time.perf_counter()
 
@@ -114,6 +139,11 @@ class VLLMProvider:
         except ValidationError:
             raise InferenceResponseError("Invalid inference response") from None
 
+        if completion.model != self._profile.identity.serving_id:
+            raise InferenceResponseError(
+                "Reported model does not match configured serving identity"
+            )
+
         choice = completion.choices[0]
         content = choice.message.content.strip()
 
@@ -124,11 +154,19 @@ class VLLMProvider:
 
         return InferenceResult(
             content=content,
-            model=self._settings.inference_model_id,
+            provenance=ModelProvenance(
+                configured=self._profile.identity,
+                reported_model=completion.model,
+            ),
+            outcome=COMPLETION_OUTCOMES.get(
+                choice.finish_reason,
+                CompletionOutcome.UNKNOWN,
+            ),
             finish_reason=choice.finish_reason,
             input_tokens=(usage.prompt_tokens if usage else None),
             output_tokens=(usage.completion_tokens if usage else None),
             latency_ms=latency_ms,
+            generation_fingerprint=fingerprint,
         )
 
     async def health(self) -> bool:

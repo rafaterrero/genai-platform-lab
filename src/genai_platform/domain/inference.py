@@ -3,6 +3,9 @@
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
+from genai_platform.domain.enums import CompletionOutcome
+from genai_platform.domain.model_identity import ModelProvenance
+
 
 @dataclass(frozen=True, slots=True)
 class InferenceMessage:
@@ -20,6 +23,10 @@ class InferenceRequest:
     temperature: float = 0.0
     max_tokens: int = 512
     seed: int | None = 42
+    policy_version: str | None = None
+    prompt_version: str | None = None
+    prompt_fingerprint: str | None = None
+    prompt_builder_version: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,11 +34,18 @@ class InferenceResult:
     """Normalized result returned by an inference provider."""
 
     content: str
-    model: str
+    provenance: ModelProvenance
+    outcome: CompletionOutcome
     finish_reason: str
     input_tokens: int | None
     output_tokens: int | None
     latency_ms: float
+    generation_fingerprint: str | None = None
+
+    @property
+    def model(self) -> str:
+        """Return the configured model identifier."""
+        return self.provenance.configured.model_id
 
 
 class InferenceProvider(Protocol):

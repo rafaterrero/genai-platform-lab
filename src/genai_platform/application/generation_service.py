@@ -12,7 +12,7 @@ from genai_platform.api.schemas import (
 from genai_platform.application.prompt_builder import (
     ProductDescriptionPromptBuilder,
 )
-from genai_platform.domain.enums import CacheStatus
+from genai_platform.domain.enums import CacheStatus, CompletionOutcome
 from genai_platform.domain.exceptions import (
     GenerationOutputError,
     GenerationTimeoutError,
@@ -55,7 +55,7 @@ class GenerationService:
                 "Generation exceeded its execution deadline"
             ) from None
 
-        if result.finish_reason != "stop":
+        if result.outcome is not CompletionOutcome.COMPLETED:
             raise GenerationOutputError("Model generation did not complete normally")
 
         description = result.content.strip()

@@ -30,3 +30,14 @@ class CacheStatus(StrEnum):
     MISS = "MISS"
     L1_HIT = "L1_HIT"
     L2_HIT = "L2_HIT"
+
+
+class CompletionOutcome(StrEnum):
+    """Provider-independent completion outcome."""
+
+    COMPLETED = "completed"
+    TOKEN_LIMIT = "token_limit"
+    FILTERED = "filtered"
+    TOOL_CALL = "tool_call"
+    CANCELLED = "cancelled"
+    UNKNOWN = "unknown"

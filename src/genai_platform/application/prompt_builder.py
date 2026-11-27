@@ -15,6 +15,7 @@ from genai_platform.domain.inference import (
 )
 
 PROMPT_VERSION = "1.0.0"
+PROMPT_BUILDER_VERSION = "1.0.0"
 
 MAX_OUTPUT_TOKENS = DEFAULT_MAX_OUTPUT_TOKENS
 
@@ -82,6 +83,9 @@ class ProductDescriptionPromptBuilder:
         )
 
         return self._policy.build_request(
+            prompt_version=self.version,
+            prompt_fingerprint=self.fingerprint,
+            prompt_builder_version=PROMPT_BUILDER_VERSION,
             messages=(
                 InferenceMessage(
                     role="system",

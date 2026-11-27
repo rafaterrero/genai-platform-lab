@@ -13,7 +13,7 @@ from genai_platform.application.generation_service import (
 from genai_platform.application.prompt_builder import (
     ProductDescriptionPromptBuilder,
 )
-from genai_platform.domain.enums import CacheStatus
+from genai_platform.domain.enums import CacheStatus, CompletionOutcome
 from genai_platform.domain.exceptions import (
     GenerationOutputError,
     GenerationTimeoutError,
@@ -22,6 +22,10 @@ from genai_platform.domain.exceptions import (
 from genai_platform.domain.inference import (
     InferenceRequest,
     InferenceResult,
+)
+from genai_platform.domain.model_identity import (
+    ModelIdentity,
+    ModelProvenance,
 )
 
 
@@ -72,8 +76,17 @@ def product():
 def inference_result():
     return InferenceResult(
         content="An elegant sterling silver bracelet.",
-        model="synthetic-test-model",
+        provenance=ModelProvenance(
+            configured=ModelIdentity(
+                provider="test-provider",
+                profile_id="test-profile",
+                model_id="synthetic-test-model",
+                serving_id="synthetic-test-model",
+            ),
+            reported_model="synthetic-test-model",
+        ),
         finish_reason="stop",
+        outcome=CompletionOutcome.COMPLETED,
         input_tokens=100,
         output_tokens=12,
         latency_ms=500.0,
@@ -138,6 +151,7 @@ async def test_incomplete_generation(
     result = replace(
         inference_result,
         finish_reason=finish_reason,
+        outcome=CompletionOutcome.UNKNOWN,
     )
 
     service = GenerationService(

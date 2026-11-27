@@ -78,6 +78,10 @@ class GenerationPolicy:
     def build_request(
         self,
         messages: tuple[InferenceMessage, ...],
+        *,
+        prompt_version: str | None = None,
+        prompt_fingerprint: str | None = None,
+        prompt_builder_version: str | None = None,
     ) -> InferenceRequest:
         """Apply generation policy to prepared messages."""
 
@@ -86,4 +90,8 @@ class GenerationPolicy:
             temperature=self.temperature,
             max_tokens=self.max_tokens,
             seed=self.seed,
+            policy_version=self.version,
+            prompt_version=prompt_version,
+            prompt_fingerprint=prompt_fingerprint,
+            prompt_builder_version=prompt_builder_version,
         )
