@@ -19,7 +19,7 @@ class InferenceRequest:
     messages: tuple[InferenceMessage, ...]
     temperature: float = 0.0
     max_tokens: int = 512
-    seed: int = 42
+    seed: int | None = 42
 
 
 @dataclass(frozen=True, slots=True)

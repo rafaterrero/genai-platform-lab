@@ -15,11 +15,11 @@ from genai_platform.application.prompt_builder import (
 )
 from genai_platform.config import Settings
 from genai_platform.domain.inference import InferenceProvider
+from genai_platform.infrastructure.inference.factory import (
+    create_inference_provider,
+)
 from genai_platform.infrastructure.inference.http_client import (
     create_inference_client,
-)
-from genai_platform.infrastructure.inference.vllm import (
-    VLLMProvider,
 )
 
 
@@ -33,7 +33,8 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        builder = ProductDescriptionPromptBuilder()
+        profile = config.model_profile()
+        builder = ProductDescriptionPromptBuilder(policy=profile.policy)
 
         if provider is not None:
             app.state.inference_provider = provider
@@ -47,7 +48,7 @@ def create_app(
             return
 
         async with create_inference_client(config) as client:
-            inference_provider = VLLMProvider(client, config)
+            inference_provider = create_inference_provider(client, config)
 
             app.state.inference_provider = inference_provider
 

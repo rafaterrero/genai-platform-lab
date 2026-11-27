@@ -5,6 +5,10 @@ import json
 from importlib.resources import files
 
 from genai_platform.api.schemas import ProductDescriptionRequest
+from genai_platform.domain.generation_policy import (
+    DEFAULT_MAX_OUTPUT_TOKENS,
+    GenerationPolicy,
+)
 from genai_platform.domain.inference import (
     InferenceMessage,
     InferenceRequest,
@@ -12,13 +16,17 @@ from genai_platform.domain.inference import (
 
 PROMPT_VERSION = "1.0.0"
 
-MAX_OUTPUT_TOKENS = 512
+MAX_OUTPUT_TOKENS = DEFAULT_MAX_OUTPUT_TOKENS
 
 
 class ProductDescriptionPromptBuilder:
     """Build deterministic inference requests."""
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        policy: GenerationPolicy | None = None,
+    ) -> None:
+        self._policy = policy if policy is not None else GenerationPolicy()
         self._system_prompt = (
             files("genai_platform.prompts")
             .joinpath("v1", "product_description.txt")
@@ -73,7 +81,7 @@ class ProductDescriptionPromptBuilder:
             allow_nan=False,
         )
 
-        return InferenceRequest(
+        return self._policy.build_request(
             messages=(
                 InferenceMessage(
                     role="system",
@@ -84,7 +92,4 @@ class ProductDescriptionPromptBuilder:
                     content=serialized,
                 ),
             ),
-            temperature=0.0,
-            max_tokens=MAX_OUTPUT_TOKENS,
-            seed=42,
         )

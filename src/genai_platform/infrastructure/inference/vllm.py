@@ -60,6 +60,7 @@ class VLLMProvider:
     ) -> None:
         self._client = client
         self._settings = settings
+        self._profile = settings.model_profile()
 
     async def generate(
         self,
@@ -67,14 +68,23 @@ class VLLMProvider:
     ) -> InferenceResult:
         """Generate content and normalize the upstream response."""
 
+        try:
+            self._profile.capabilities.validate_request(request)
+        except ValueError:
+            raise InferenceRequestError(
+                "Inference request incompatible with model capabilities"
+            ) from None
+
         payload = {
             "model": self._settings.inference_model,
             "messages": [asdict(message) for message in request.messages],
             "temperature": request.temperature,
             "max_tokens": request.max_tokens,
-            "seed": request.seed,
             "stream": False,
         }
+
+        if request.seed is not None:
+            payload["seed"] = request.seed
 
         if self._settings.inference_disable_thinking:
             payload["chat_template_kwargs"] = {

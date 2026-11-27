@@ -24,7 +24,7 @@ Reviewed baseline: 5ff7f13
 | SCL-009 | Planned | Distributed coordination |
 | SCL-010 | Partial | vLLM metrics and EXP-018 |
 | SCL-011 | Partial | Application resource lifecycle |
-| SCL-012 | Partial | UUID generation identifiers |
+| SCL-012 | Partial | UUID identifiers and deterministic model and policy fingerprints |
 
 ## Model independence
 
@@ -33,17 +33,17 @@ Reviewed baseline: 5ff7f13
 | MDL-001 | Partial | GenerationService dependency inversion |
 | MDL-002 | Partial | Common REST schemas and normalized errors |
 | MDL-003 | Partial | InferenceProvider protocol and one live adapter |
-| MDL-004 | Partial | Environment-driven model configuration |
-| MDL-005 | Partial | Configured identity; revision verification pending |
-| MDL-006 | Planned | Versioned inference policy |
-| MDL-007 | Planned | Model capability profiles |
+| MDL-004 | Partial | External model profiles and configuration-driven provider factory |
+| MDL-005 | Partial | ModelIdentity and ModelProvenance contracts; runtime verification pending |
+| MDL-006 | Partial | Immutable versioned GenerationPolicy with deterministic fingerprint |
+| MDL-007 | Partial | ModelCapabilities and pre-inference compatibility validation |
 | MDL-008 | Planned | Model-aware cache identity |
 | MDL-009 | Planned | Provider-independent persistence |
 | MDL-010 | Partial | Normalized exceptions; completion outcomes pending |
-| MDL-011 | Partial | Versioned system prompt and template fingerprint |
+| MDL-011 | Partial | Independent prompt and generation policy versioning |
 | MDL-012 | Partial | Preliminary model performance experiments |
 | MDL-013 | Partial | Provider abstraction; controlled switching pending |
-| MDL-014 | Partial | Model metadata; effective provenance pending |
+| MDL-014 | Partial | Provenance contract implemented; adapter integration pending |
 
 ## Evidence
 
