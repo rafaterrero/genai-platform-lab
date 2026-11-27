@@ -1,0 +1,25 @@
+FROM postgres@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+
+USER root
+
+LABEL org.opencontainers.image.title="GenAI Platform PostgreSQL"
+LABEL org.opencontainers.image.description="Hardened non-root PostgreSQL runtime"
+
+# Apply targeted security updates.
+RUN apk add --no-cache --upgrade \
+        libxml2=2.13.9-r5 \
+        libcrypto3=3.5.9-r1 \
+        libssl3=3.5.9-r1
+
+# Remove the privilege-switching binary.
+# The container starts directly as the postgres user.
+RUN test "$(id -u postgres)" = "70" \
+    && test "$(id -g postgres)" = "70" \
+    && test -x /usr/local/bin/gosu \
+    && rm /usr/local/bin/gosu \
+    && mkdir -p "$PGDATA" /var/run/postgresql \
+    && chown 70:70 "$PGDATA" /var/run/postgresql \
+    && chmod 0700 "$PGDATA" \
+    && chmod 3775 /var/run/postgresql
+
+USER 70:70
