@@ -11,8 +11,12 @@ from genai_platform.domain.exceptions import (
     PersistenceTimeoutError,
     PersistenceUnavailableError,
 )
+from genai_platform.domain.generation_delivery import GenerationDelivery
 from genai_platform.domain.generation_record import GenerationRecord
-from genai_platform.infrastructure.persistence.models import GenerationRow
+from genai_platform.infrastructure.persistence.models import (
+    GenerationDeliveryRow,
+    GenerationRow,
+)
 
 
 def _record_values(record: GenerationRecord) -> dict:
@@ -71,6 +75,66 @@ def _normalize_error(exc: SQLAlchemyError) -> PersistenceError:
     return PersistenceError("Generation persistence failed")
 
 
+def _delivery_values(delivery: GenerationDelivery) -> dict:
+    """Map delivery domain values to relational columns."""
+
+    return {
+        "delivery_id": delivery.delivery_id,
+        "generation_id": delivery.generation_id,
+        "product_id": delivery.product_id,
+        "cache_status": delivery.cache_status.value,
+        "pre_persistence_latency_ms": delivery.pre_persistence_latency_ms,
+        "created_at": delivery.created_at,
+    }
+
+
+async def _save_statement(
+    engine: AsyncEngine,
+    statement: sa.Insert,
+) -> None:
+    """Execute an INSERT and return after commit and release."""
+
+    phase = "write"
+
+    try:
+        async with engine.connect() as connection:
+            await connection.execute(statement)
+
+            phase = "commit"
+            await connection.commit()
+
+            phase = "release"
+
+    except SQLAlchemyError as exc:
+        if phase == "commit":
+            raise PersistenceCommitUnknownError(
+                "Generation commit outcome could not be established"
+            ) from None
+
+        if phase == "release":
+            raise PersistenceError(
+                "Generation committed but connection cleanup failed"
+            ) from None
+
+        raise _normalize_error(exc) from None
+
+
+async def _check_table_access(
+    engine: AsyncEngine,
+    statement: sa.Select,
+) -> bool:
+    """Check database connectivity and access to a relation."""
+
+    try:
+        async with engine.connect() as connection:
+            await connection.execute(statement)
+
+    except SQLAlchemyError:
+        return False
+
+    return True
+
+
 class SQLAlchemyGenerationRepository:
     """Persist completed generations using an externally owned engine."""
 
@@ -82,40 +146,34 @@ class SQLAlchemyGenerationRepository:
 
         statement = sa.insert(GenerationRow.__table__).values(**_record_values(record))
 
-        phase = "write"
-
-        try:
-            async with self._engine.connect() as connection:
-                await connection.execute(statement)
-
-                phase = "commit"
-                await connection.commit()
-
-                phase = "release"
-
-        except SQLAlchemyError as exc:
-            if phase == "commit":
-                raise PersistenceCommitUnknownError(
-                    "Generation commit outcome could not be established"
-                ) from None
-
-            if phase == "release":
-                raise PersistenceError(
-                    "Generation committed but connection cleanup failed"
-                ) from None
-
-            raise _normalize_error(exc) from None
+        await _save_statement(self._engine, statement)
 
     async def health(self) -> bool:
         """Check database connectivity and generation table access."""
 
         statement = sa.select(GenerationRow.__table__.c.generation_id).limit(0)
 
-        try:
-            async with self._engine.connect() as connection:
-                await connection.execute(statement)
+        return await _check_table_access(self._engine, statement)
 
-        except SQLAlchemyError:
-            return False
 
-        return True
+class SQLAlchemyGenerationDeliveryRepository:
+    """Persist individual deliveries using an externally owned engine."""
+
+    def __init__(self, engine: AsyncEngine) -> None:
+        self._engine = engine
+
+    async def save(self, delivery: GenerationDelivery) -> None:
+        """Insert a delivery and return after commit and release."""
+
+        statement = sa.insert(GenerationDeliveryRow.__table__).values(
+            **_delivery_values(delivery)
+        )
+
+        await _save_statement(self._engine, statement)
+
+    async def health(self) -> bool:
+        """Check database connectivity and delivery table access."""
+
+        statement = sa.select(GenerationDeliveryRow.__table__.c.delivery_id).limit(0)
+
+        return await _check_table_access(self._engine, statement)

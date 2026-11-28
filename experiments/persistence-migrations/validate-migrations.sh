@@ -6,9 +6,15 @@ umask 077
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
 
+VALIDATE_DELIVERY=0
+
 case "${1:-}" in
     "") VALIDATE_REPOSITORY=0 ;;
     --repository) VALIDATE_REPOSITORY=1 ;;
+    --delivery-repository)
+        VALIDATE_REPOSITORY=1
+        VALIDATE_DELIVERY=1
+        ;;
     *) echo "Unsupported validation option" >&2; exit 2 ;;
 esac
 
@@ -326,6 +332,13 @@ if [ "$VALIDATE_REPOSITORY" = "1" ]; then
 
     client runtime - < \
         "$ROOT/experiments/persistence-repository/validate-repository.py"
+fi
+
+if [ "$VALIDATE_DELIVERY" = "1" ]; then
+    echo "=== ASYNC DELIVERY REPOSITORY VALIDATION ==="
+
+    client runtime - < \
+        "$ROOT/experiments/persistence-migrations/validate-delivery-repository.py"
 fi
 
 echo "=== ALEMBIC DOWNGRADE ==="
