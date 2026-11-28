@@ -122,6 +122,8 @@ class Settings(BaseSettings):
     )
 
     metrics_enabled: bool = False
+    tracing_enabled: bool = False
+    tracing_otlp_endpoint: str = "http://collector:4318/v1/traces"
 
     def model_profile(self) -> ModelProfile:
         """Build the configured inference profile."""

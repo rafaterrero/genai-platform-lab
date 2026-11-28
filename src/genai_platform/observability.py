@@ -22,6 +22,7 @@ from genai_platform.domain.prepared_inference import (
     PreparedInference,
     PreparedInferenceProvider,
 )
+from genai_platform.tracing import traced
 
 ROUTES = {
     "/v1/descriptions/generate": "v1",
@@ -152,14 +153,18 @@ class ObservedProvider:
     def __init__(
         self,
         provider: InferenceProvider,
-        telemetry: Telemetry,
+        telemetry: Telemetry | None,
         name: str,
     ):
         self.provider = provider
         self.telemetry = telemetry
         self.name = name
 
+    @traced("inference.execute")
     async def observe(self, operation: Awaitable[InferenceResult]) -> InferenceResult:
+        if self.telemetry is None:
+            return await operation
+
         started = time.perf_counter()
         outcome = "error"
 
@@ -208,7 +213,7 @@ class ObservedPreparedProvider(ObservedProvider):
 
 def observe_provider(
     provider: InferenceProvider,
-    telemetry: Telemetry,
+    telemetry: Telemetry | None,
     name: str,
 ) -> InferenceProvider:
     if isinstance(provider, PreparedInferenceProvider):

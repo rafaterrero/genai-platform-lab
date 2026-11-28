@@ -439,3 +439,72 @@ def test_application_metrics(environment):
         )
 
         assert len(environment.calls) == 3
+
+
+def test_application_tracing(environment, monkeypatch):
+    from opentelemetry.sdk.trace import TracerProvider
+    from opentelemetry.sdk.trace.export import SimpleSpanProcessor
+    from opentelemetry.sdk.trace.export.in_memory_span_exporter import (
+        InMemorySpanExporter,
+    )
+    from opentelemetry.trace import StatusCode
+
+    from genai_platform.domain.exceptions import PersistenceError
+
+    exporter = InMemorySpanExporter()
+    provider = TracerProvider(shutdown_on_exit=False)
+    provider.add_span_processor(SimpleSpanProcessor(exporter))
+
+    monkeypatch.setattr(
+        "genai_platform.main.create_trace_provider",
+        lambda endpoint: provider,
+    )
+
+    app = app_with(tracing_enabled=True, metrics_enabled=False)
+
+    with TestClient(app) as client:
+        assert client.get("/health/live").status_code == 200
+        assert client.get("/metrics").status_code == 404
+
+        first = client.post(PATH, json=PAYLOAD)
+        second = client.post(PATH, json=PAYLOAD)
+
+        assert first.status_code == second.status_code == 200
+
+        assert client.post(PATH, json={}).status_code == 422
+
+        environment.generations.save.side_effect = PersistenceError
+
+        failed = client.post(
+            PATH,
+            json={**PAYLOAD, "name": "Synthetic tracing failure"},
+        )
+
+        assert failed.status_code == 500
+
+        spans = exporter.get_finished_spans()
+        roots = [s for s in spans if s.name == "generation.request"]
+        inferences = [s for s in spans if s.name == "inference.execute"]
+
+        assert len(roots) == 4
+        assert len(inferences) == 2
+
+        assert sorted(s.attributes["http.response.status_code"] for s in roots) == [
+            200,
+            200,
+            422,
+            500,
+        ]
+
+        assert all(
+            s.status.status_code == StatusCode.ERROR
+            for s in roots
+            if s.attributes["http.response.status_code"] == 500
+        )
+
+        root_ids = {s.context.trace_id for s in roots}
+
+        assert all(s.context.trace_id in root_ids for s in inferences)
+        assert all(not s.events for s in spans)
+        assert PAYLOAD["name"] not in str(spans)
+        assert PAYLOAD["product_id"] not in str(spans)

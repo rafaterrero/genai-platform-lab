@@ -16,6 +16,7 @@ from genai_platform.domain.generation_cache import (
     CachedGeneration,
     CacheUnavailableError,
 )
+from genai_platform.tracing import traced
 
 KEY_PREFIX = "genai:l2:v1:"
 MAX_VALUE_BYTES = 32768
@@ -79,6 +80,7 @@ class RedisGenerationCache:
         self._timeout_seconds = timeout_seconds
         self._clock = clock
 
+    @traced("cache.l2.lookup")
     async def get(self, key: str) -> tuple[CachedGeneration, float] | None:
         storage_key = redis_key(key)
         started = self._clock()
@@ -115,6 +117,7 @@ class RedisGenerationCache:
 
         return entry, deadline
 
+    @traced("cache.l2.write")
     async def put(
         self,
         key: str,
@@ -139,6 +142,7 @@ class RedisGenerationCache:
 
         return admitted is True
 
+    @traced("coordination.lease.acquire")
     async def try_acquire(self, key: str, owner: str, ttl_ms: int) -> bool:
         """Atomically acquire an expiring producer lease."""
 
@@ -156,6 +160,7 @@ class RedisGenerationCache:
 
         return acquired is True
 
+    @traced("coordination.lease.release")
     async def release(self, key: str, owner: str) -> None:
         """Expire only the lease still owned by this producer."""
 

@@ -1,0 +1,35 @@
+name: genai-lab-telemetry
+
+services:
+  collector:
+    image: otel/opentelemetry-collector-contrib@sha256:3e18fe04181de50bdd72e23ad4a4d6214b54351e63d496f1c58127cc4541ad7f
+    pull_policy: never
+    restart: "no"
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 0.5
+    pids_limit: 128
+
+    command:
+      - --config=/etc/otelcol-contrib/config.yaml
+
+    volumes:
+      - ./deploy/observability/otel/config.yaml:/etc/otelcol-contrib/config.yaml:ro
+
+    networks:
+      - telemetry
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  telemetry:
+    name: genai-lab_telemetry
+    driver: bridge
+    internal: true

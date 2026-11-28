@@ -1,0 +1,12 @@
+services:
+  api:
+    environment:
+      GENAI_TRACING_ENABLED: "true"
+      GENAI_TRACING_OTLP_ENDPOINT: http://collector:4318/v1/traces
+    networks:
+      - telemetry
+
+networks:
+  telemetry:
+    external: true
+    name: genai-lab_telemetry

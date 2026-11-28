@@ -14,9 +14,11 @@ def main() -> int:
 
     parser.add_argument(
         "--profile",
-        choices=("python", "os"),
+        choices=("python", "os", "go"),
         default="python",
     )
+
+    parser.add_argument("--go-target", action="append", default=[])
 
     args = parser.parse_args()
 
@@ -26,7 +28,26 @@ def main() -> int:
 
     results = report.get("Results") or []
 
-    if not any(result.get("Class") == "os-pkgs" for result in results):
+    if args.profile == "go":
+        binaries = [
+            result
+            for result in results
+            if result.get("Class") == "lang-pkgs" and result.get("Type") == "gobinary"
+        ]
+
+        if not args.go_target:
+            raise RuntimeError("Expected Go binary targets are required")
+
+        if {item.get("Target") for item in binaries} != set(args.go_target):
+            raise RuntimeError("Unexpected Go binary inventory")
+
+        if not all(
+            isinstance(item.get("Packages"), list) and item["Packages"]
+            for item in binaries
+        ):
+            raise RuntimeError("Missing Go package inventory")
+
+    elif not any(result.get("Class") == "os-pkgs" for result in results):
         raise RuntimeError("Missing operating system scan")
 
     if args.profile == "python" and not any(

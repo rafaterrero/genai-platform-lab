@@ -50,6 +50,7 @@ from genai_platform.domain.prepared_inference import (
     PreparedInference,
     PreparedInferenceProvider,
 )
+from genai_platform.tracing import traced
 
 type Resolution = tuple[CachedGeneration, DeliveryCacheStatus]
 
@@ -164,6 +165,7 @@ class GenerationServiceV2:
 
         return entry
 
+    @traced("cache.l1.lookup")
     async def _lookup(
         self,
         cache: GenerationCache,
@@ -198,6 +200,7 @@ class GenerationServiceV2:
 
         return entry
 
+    @traced("generation.resolve")
     async def _resolve(
         self,
         request: InferenceRequest,
@@ -275,6 +278,7 @@ class GenerationServiceV2:
 
             return entry, DeliveryCacheStatus.MISS
 
+        @traced("coordination.producer")
         async def producer() -> Resolution:
             existing = await self._lookup(cache, key, prepared, max_words)
 

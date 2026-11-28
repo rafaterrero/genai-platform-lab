@@ -17,6 +17,7 @@ from genai_platform.infrastructure.persistence.models import (
     GenerationDeliveryRow,
     GenerationRow,
 )
+from genai_platform.tracing import traced
 
 
 def _record_values(record: GenerationRecord) -> dict:
@@ -141,6 +142,7 @@ class SQLAlchemyGenerationRepository:
     def __init__(self, engine: AsyncEngine) -> None:
         self._engine = engine
 
+    @traced("persistence.generation")
     async def save(self, record: GenerationRecord) -> None:
         """Insert a generation and return after commit and release."""
 
@@ -162,6 +164,7 @@ class SQLAlchemyGenerationDeliveryRepository:
     def __init__(self, engine: AsyncEngine) -> None:
         self._engine = engine
 
+    @traced("persistence.delivery")
     async def save(self, delivery: GenerationDelivery) -> None:
         """Insert a delivery and return after commit and release."""
 

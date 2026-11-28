@@ -1,5 +1,6 @@
 """FastAPI application factory and resource lifecycle."""
 
+import asyncio
 import math
 from collections.abc import AsyncIterator
 from contextlib import AsyncExitStack, asynccontextmanager
@@ -51,6 +52,10 @@ from genai_platform.observability import (
     Telemetry,
     observe_provider,
 )
+from genai_platform.tracing import (
+    TracingMiddleware,
+    create_trace_provider,
+)
 
 
 def create_app(
@@ -74,6 +79,13 @@ def create_app(
         builder = ProductDescriptionPromptBuilder(policy=profile.policy)
 
         async with AsyncExitStack() as resources:
+            if config.tracing_enabled:
+                trace_provider = create_trace_provider(config.tracing_otlp_endpoint)
+                resources.push_async_callback(
+                    asyncio.to_thread, trace_provider.shutdown
+                )
+                app.state.tracer = trace_provider.get_tracer("genai_platform")
+
             repository: GenerationRepository | None = None
             delivery_repository = None
 
@@ -95,7 +107,7 @@ def create_app(
 
                 inference_provider = create_inference_provider(client, config)
 
-            if telemetry is not None:
+            if telemetry is not None or config.tracing_enabled:
                 inference_provider = observe_provider(
                     inference_provider, telemetry, config.inference_provider
                 )
@@ -223,6 +235,9 @@ def create_app(
                 content=generate_latest(telemetry.registry),
                 headers={"Content-Type": CONTENT_TYPE_LATEST},
             )
+
+    if config.tracing_enabled:
+        app.add_middleware(TracingMiddleware)
 
     register_error_handlers(app)
     app.include_router(router)
