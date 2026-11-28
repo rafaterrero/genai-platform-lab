@@ -85,6 +85,34 @@ independently verified model revisions.
 Fallback providers must use their own effective
 identity and cache namespace.
 
+## Initial cache eligibility policy
+
+Cache reuse requires an explicit trusted server-side
+authorization of the configured deployment.
+
+Both configured model revision and deployment version
+must be present.
+
+Their presence alone does not establish deployment
+immutability or independently verified model weights.
+
+The initial conservative policy permits reuse only
+for zero-temperature requests with an explicit seed.
+
+This policy does not guarantee deterministic GPU
+execution or identical generated outputs.
+
+Missing trusted authorization context disables reuse.
+
+Persistence identity includes both the persistence
+mode and an explicit storage namespace.
+
+Different durable databases must not share cached
+generation references.
+
+An unavailable cache identity must bypass reuse
+without preventing ordinary inference.
+
 ## Authorization isolation
 
 Authorization scope must originate from trusted
