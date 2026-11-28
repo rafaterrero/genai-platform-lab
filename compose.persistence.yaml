@@ -1,12 +1,20 @@
 services:
   api:
-    image: genai-platform-api:94e6c5c
+    image: genai-platform-api:74bf1ec
 
     environment:
       GENAI_PERSISTENCE_ENABLED: "true"
 
       GENAI_V2_ENABLED: "true"
       GENAI_L1_CACHE_ENABLED: "true"
+      GENAI_L2_CACHE_ENABLED: "true"
+      GENAI_L2_CACHE_TTL_SECONDS: "900"
+      GENAI_REDIS_HOST: "redis"
+      GENAI_REDIS_PORT: "6379"
+      GENAI_REDIS_USER: "genai_runtime"
+      GENAI_REDIS_PASSWORD_FILE: "/run/secrets/redis_runtime_password"
+      GENAI_REDIS_MAX_CONNECTIONS: "8"
+      GENAI_REDIS_TIMEOUT_SECONDS: "0.5"
       GENAI_CACHE_DEPLOYMENT_REUSE_AUTHORIZED: "true"
       GENAI_CACHE_AUTHORIZATION_SCOPE: "laboratory"
       GENAI_CACHE_PERSISTENCE_NAMESPACE: "laboratory-database-v1"
@@ -34,13 +42,23 @@ services:
 
     secrets:
       - postgres_runtime_password
+      - redis_runtime_password
 
     stop_grace_period: 120s
 
     networks:
       - backend
       - database
+      - cache
 
 secrets:
   postgres_runtime_password:
     file: "${GENAI_DB_RUNTIME_PASSWORD_FILE:?Runtime credential required}"
+
+  redis_runtime_password:
+    file: "${GENAI_REDIS_PASSWORD_FILE:?Redis credential required}"
+
+networks:
+  cache:
+    external: true
+    name: genai-lab_cache

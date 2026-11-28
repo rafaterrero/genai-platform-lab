@@ -586,3 +586,25 @@ See [L1 validation evidence](../../experiments/l1-cache/README.md).
 
 ADR-008 remains Proposed pending distributed L2 implementation
 and multi-replica validation.
+
+## Phase 3.3 validation outcome
+
+Optional Redis L2 caching is implemented and promoted.
+
+Cross-replica reuse, remaining TTL promotion and
+dependency failure recovery have been validated.
+
+The initial concurrency benchmark exposed unnecessary
+inference operations under Redis connection contention.
+
+Bounded asynchronous connection acquisition resolved
+the observed benchmark deviation without increasing
+the connection limit.
+
+The corrected experiment completed 291 requests with
+98 inference operations and no unexpected cache misses.
+
+See [L2 validation evidence](../../experiments/l2-cache/README.md).
+
+ADR-008 remains Proposed pending distributed producer
+coordination and horizontal scaling validation.

@@ -1,0 +1,11 @@
+{
+  "requests": 291,
+  "actual_inferences": 103,
+  "new_deliveries": 291,
+  "total_generations": 3884,
+  "total_deliveries": 1361,
+  "issues": {
+    "Unexpected cache status: L2_HIT, C=16": 1,
+    "Cross-replica identity mismatch": 5
+  }
+}

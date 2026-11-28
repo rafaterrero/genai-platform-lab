@@ -1,0 +1,36 @@
+=== VULNERABILITY SUMMARY ===
+Total findings: 222
+Unique vulnerability IDs: 99
+CRITICAL: 0
+HIGH: 53
+MEDIUM: 79
+LOW: 77
+UNKNOWN: 13
+Available fixes: 0
+
+=== RESIDUAL HIGH FINDINGS ===
+bsdutils: 4
+libblkid1: 4
+liblastlog2-2: 4
+libmount1: 4
+libsmartcols1: 4
+libuuid1: 4
+login: 4
+mount: 4
+util-linux: 4
+libsqlite3-0: 3
+libssl3t64: 2
+openssl: 2
+openssl-provider-legacy: 2
+libacl1: 1
+libncursesw6: 1
+libsystemd0: 1
+libtinfo6: 1
+libudev1: 1
+ncurses-base: 1
+ncurses-bin: 1
+perl-base: 1
+
+=== SECURITY GATE ===
+Blocking findings: 0
+SECURITY GATE: PASS
