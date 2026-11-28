@@ -1,5 +1,7 @@
 """Integration tests for the FastAPI application."""
 
+import asyncio
+from unittest.mock import AsyncMock, Mock
 from uuid import UUID
 
 import pytest
@@ -17,6 +19,10 @@ from genai_platform.domain.exceptions import (
     InferenceResponseError,
     InferenceTimeoutError,
     InferenceUnavailableError,
+    PersistenceCommitUnknownError,
+    PersistenceError,
+    PersistenceTimeoutError,
+    PersistenceUnavailableError,
 )
 from genai_platform.domain.inference import (
     InferenceRequest,
@@ -65,6 +71,7 @@ class FakeProvider:
             input_tokens=100,
             output_tokens=12,
             latency_ms=500.0,
+            generation_fingerprint="a" * 64,
         )
 
 
@@ -243,3 +250,230 @@ def test_default_application_lifecycle():
         assert provider._client.is_closed is False
 
     assert provider._client.is_closed is True
+
+
+@pytest.fixture
+def persistence_dependencies(monkeypatch):
+    engine = Mock()
+    engine.dispose = AsyncMock()
+
+    repository = Mock()
+    repository.health = AsyncMock(return_value=True)
+    repository.save = AsyncMock()
+
+    engine_factory = Mock(return_value=engine)
+    repository_factory = Mock(return_value=repository)
+
+    monkeypatch.setattr(
+        "genai_platform.main.create_database_engine",
+        engine_factory,
+    )
+
+    monkeypatch.setattr(
+        "genai_platform.main.SQLAlchemyGenerationRepository",
+        repository_factory,
+    )
+
+    return engine, repository, engine_factory, repository_factory
+
+
+def build_persistent_app(provider, **settings):
+    return create_app(
+        settings=Settings(
+            _env_file=None,
+            persistence_enabled=True,
+            **settings,
+        ),
+        provider=provider,
+    )
+
+
+def test_disabled_persistence_creates_no_engine(
+    persistence_dependencies,
+):
+    engine, repository, factory, _ = persistence_dependencies
+
+    with TestClient(build_app(FakeProvider())) as client:
+        assert client.get("/health/ready").status_code == 200
+
+    factory.assert_not_called()
+    repository.health.assert_not_awaited()
+    engine.dispose.assert_not_awaited()
+
+
+def test_persistent_application_lifecycle(
+    persistence_dependencies,
+    payload,
+):
+    engine, repository, factory, repository_factory = persistence_dependencies
+
+    provider = FakeProvider()
+    app = build_persistent_app(provider)
+
+    with TestClient(app) as client:
+        assert client.get("/health/live").status_code == 200
+        assert client.get("/health/ready").status_code == 200
+
+        response = client.post(
+            "/v1/descriptions/generate",
+            json=payload,
+        )
+
+        assert response.status_code == 200
+
+        record = repository.save.call_args.args[0]
+
+        assert str(record.generation_id) == (response.json()["generation_id"])
+
+        assert record.description == response.json()["description"]
+
+        engine.dispose.assert_not_awaited()
+
+    factory.assert_called_once()
+    repository_factory.assert_called_once_with(engine)
+    repository.save.assert_awaited_once()
+    engine.dispose.assert_awaited_once()
+
+
+def test_persistence_with_default_provider(
+    persistence_dependencies,
+):
+    engine, _, _, _ = persistence_dependencies
+
+    app = build_persistent_app(None)
+
+    with TestClient(app) as client:
+        assert client.get("/health/live").status_code == 200
+
+        provider = app.state.inference_provider
+
+        assert not provider._client.is_closed
+
+    assert provider._client.is_closed
+    engine.dispose.assert_awaited_once()
+
+
+def test_engine_disposed_after_startup_failure(
+    persistence_dependencies,
+):
+    engine, _, _, repository_factory = persistence_dependencies
+
+    repository_factory.side_effect = RuntimeError("Synthetic startup failure")
+
+    app = build_persistent_app(FakeProvider())
+
+    with pytest.raises(RuntimeError, match="Synthetic startup failure"):
+        with TestClient(app):
+            pytest.fail("Application should not start")
+
+    engine.dispose.assert_awaited_once()
+
+
+def test_required_credential_prevents_startup():
+    app = build_persistent_app(FakeProvider())
+
+    with pytest.raises(RuntimeError, match="credential file is required"):
+        with TestClient(app):
+            pytest.fail("Application should not start")
+
+
+def test_database_unavailable_readiness(
+    persistence_dependencies,
+):
+    _, repository, _, _ = persistence_dependencies
+
+    repository.health.return_value = False
+
+    with TestClient(build_persistent_app(FakeProvider())) as client:
+        assert client.get("/health/live").status_code == 200
+
+        response = client.get("/health/ready")
+
+        assert response.status_code == 503
+        assert response.json() == {"status": "not_ready"}
+
+
+def test_inference_unavailable_skips_database_readiness(
+    persistence_dependencies,
+):
+    _, repository, _, _ = persistence_dependencies
+
+    provider = FakeProvider(healthy=False)
+
+    with TestClient(build_persistent_app(provider)) as client:
+        assert client.get("/health/ready").status_code == 503
+
+    repository.health.assert_not_awaited()
+
+
+def test_database_readiness_deadline(
+    persistence_dependencies,
+):
+    _, repository, _, _ = persistence_dependencies
+
+    async def blocked_health():
+        await asyncio.Event().wait()
+
+    repository.health.side_effect = blocked_health
+
+    app = build_persistent_app(
+        FakeProvider(),
+        persistence_readiness_timeout_seconds=0.01,
+    )
+
+    with TestClient(app) as client:
+        assert client.get("/health/ready").status_code == 503
+        assert client.get("/health/live").status_code == 200
+
+
+@pytest.mark.parametrize(
+    ("error_type", "status", "code"),
+    [
+        (
+            PersistenceUnavailableError,
+            503,
+            "PERSISTENCE_UNAVAILABLE",
+        ),
+        (
+            PersistenceTimeoutError,
+            503,
+            "PERSISTENCE_TIMEOUT",
+        ),
+        (
+            PersistenceCommitUnknownError,
+            500,
+            "PERSISTENCE_COMMIT_UNKNOWN",
+        ),
+        (
+            PersistenceError,
+            500,
+            "PERSISTENCE_ERROR",
+        ),
+    ],
+)
+def test_persistence_http_error_mapping(
+    persistence_dependencies,
+    payload,
+    error_type,
+    status,
+    code,
+):
+    _, repository, _, _ = persistence_dependencies
+
+    repository.save.side_effect = error_type("Synthetic private error detail")
+
+    provider = FakeProvider()
+
+    with TestClient(build_persistent_app(provider)) as client:
+        response = client.post(
+            "/v1/descriptions/generate",
+            json=payload,
+        )
+
+    assert response.status_code == status
+    assert response.json()["error"]["code"] == code
+
+    assert "Synthetic private error detail" not in response.text
+
+    assert provider.calls == 1
+    repository.save.assert_awaited_once()

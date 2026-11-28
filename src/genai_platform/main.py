@@ -1,7 +1,7 @@
 """FastAPI application factory and resource lifecycle."""
 
 from collections.abc import AsyncIterator
-from contextlib import asynccontextmanager
+from contextlib import AsyncExitStack, asynccontextmanager
 
 from fastapi import FastAPI
 
@@ -14,12 +14,19 @@ from genai_platform.application.prompt_builder import (
     ProductDescriptionPromptBuilder,
 )
 from genai_platform.config import Settings
+from genai_platform.domain.generation_repository import GenerationRepository
 from genai_platform.domain.inference import InferenceProvider
 from genai_platform.infrastructure.inference.factory import (
     create_inference_provider,
 )
 from genai_platform.infrastructure.inference.http_client import (
     create_inference_client,
+)
+from genai_platform.infrastructure.persistence.database import (
+    create_database_engine,
+)
+from genai_platform.infrastructure.persistence.repository import (
+    SQLAlchemyGenerationRepository,
 )
 
 
@@ -36,26 +43,37 @@ def create_app(
         profile = config.model_profile()
         builder = ProductDescriptionPromptBuilder(policy=profile.policy)
 
-        if provider is not None:
-            app.state.inference_provider = provider
-            app.state.generation_service = GenerationService(
-                provider=provider,
-                prompt_builder=builder,
-                timeout_seconds=config.generation_timeout_seconds,
-            )
+        async with AsyncExitStack() as resources:
+            repository: GenerationRepository | None = None
 
-            yield
-            return
+            if config.persistence_enabled:
+                engine = create_database_engine(config)
+                resources.push_async_callback(engine.dispose)
 
-        async with create_inference_client(config) as client:
-            inference_provider = create_inference_provider(client, config)
+                repository = SQLAlchemyGenerationRepository(engine)
+
+            if provider is not None:
+                inference_provider = provider
+            else:
+                client = await resources.enter_async_context(
+                    create_inference_client(config)
+                )
+
+                inference_provider = create_inference_provider(client, config)
 
             app.state.inference_provider = inference_provider
+            app.state.generation_repository = repository
+
+            app.state.persistence_readiness_timeout_seconds = (
+                config.persistence_readiness_timeout_seconds
+            )
 
             app.state.generation_service = GenerationService(
                 provider=inference_provider,
                 prompt_builder=builder,
                 timeout_seconds=config.generation_timeout_seconds,
+                repository=repository,
+                persistence_timeout_seconds=(config.persistence_timeout_seconds),
             )
 
             yield

@@ -14,6 +14,10 @@ from genai_platform.domain.exceptions import (
     InferenceResponseError,
     InferenceTimeoutError,
     InferenceUnavailableError,
+    PersistenceCommitUnknownError,
+    PersistenceError,
+    PersistenceTimeoutError,
+    PersistenceUnavailableError,
 )
 
 
@@ -110,6 +114,40 @@ async def generation_error_handler(
     )
 
 
+async def persistence_error_handler(
+    request: Request,
+    exc: PersistenceError,
+) -> JSONResponse:
+    """Translate durable storage failures into public API responses."""
+
+    if isinstance(exc, PersistenceCommitUnknownError):
+        return error_response(
+            500,
+            "PERSISTENCE_COMMIT_UNKNOWN",
+            "The persistence outcome could not be established.",
+        )
+
+    if isinstance(exc, PersistenceTimeoutError):
+        return error_response(
+            503,
+            "PERSISTENCE_TIMEOUT",
+            "The persistence operation timed out.",
+        )
+
+    if isinstance(exc, PersistenceUnavailableError):
+        return error_response(
+            503,
+            "PERSISTENCE_UNAVAILABLE",
+            "The persistence dependency is unavailable.",
+        )
+
+    return error_response(
+        500,
+        "PERSISTENCE_ERROR",
+        "The persistence operation failed.",
+    )
+
+
 async def validation_error_handler(
     request: Request,
     exc: RequestValidationError,
@@ -134,6 +172,11 @@ def register_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(
         GenerationError,
         generation_error_handler,
+    )
+
+    app.add_exception_handler(
+        PersistenceError,
+        persistence_error_handler,
     )
 
     app.add_exception_handler(

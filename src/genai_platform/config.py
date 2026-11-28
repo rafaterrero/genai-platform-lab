@@ -1,5 +1,7 @@
 """Application configuration."""
 
+from pathlib import Path
+
 from pydantic import Field, HttpUrl
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -64,6 +66,29 @@ class Settings(BaseSettings):
     generation_max_tokens: int = Field(default=512, ge=1)
     generation_use_seed: bool = True
     generation_seed: int = 42
+
+    # Optional durable persistence.
+    persistence_enabled: bool = False
+
+    db_host: str = Field(default="postgres", min_length=1)
+    db_port: int = Field(default=5432, ge=1, le=65535)
+    db_name: str = Field(default="genai_platform", min_length=1)
+    db_user: str = Field(default="genai_runtime", min_length=1)
+
+    db_password_file: Path | None = None
+
+    db_pool_size: int = Field(default=5, ge=1)
+    db_max_overflow: int = Field(default=2, ge=0)
+
+    db_pool_timeout: float = Field(default=5.0, gt=0, allow_inf_nan=False)
+    db_connect_timeout: int = Field(default=5, ge=2)
+    db_statement_timeout_ms: int = Field(default=5000, ge=1)
+    db_lock_timeout_ms: int = Field(default=3000, ge=1)
+
+    persistence_timeout_seconds: float = Field(default=15.0, gt=0, allow_inf_nan=False)
+    persistence_readiness_timeout_seconds: float = Field(
+        default=3.0, gt=0, allow_inf_nan=False
+    )
 
     def model_profile(self) -> ModelProfile:
         """Build the configured inference profile."""

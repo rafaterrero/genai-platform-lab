@@ -1,5 +1,7 @@
 """REST endpoints for the generation platform."""
 
+import asyncio
+
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 
@@ -10,6 +12,7 @@ from genai_platform.api.schemas import (
 from genai_platform.application.generation_service import (
     GenerationService,
 )
+from genai_platform.domain.generation_repository import GenerationRepository
 from genai_platform.domain.inference import InferenceProvider
 
 router = APIRouter()
@@ -24,11 +27,25 @@ async def liveness() -> dict[str, str]:
 
 @router.get("/health/ready", tags=["Health"])
 async def readiness(request: Request) -> JSONResponse:
-    """Check whether the inference dependency is available."""
+    """Check whether required application dependencies are available."""
 
     provider: InferenceProvider = request.app.state.inference_provider
 
-    if await provider.health():
+    repository: GenerationRepository | None = request.app.state.generation_repository
+
+    ready = await provider.health()
+
+    if ready and repository is not None:
+        try:
+            async with asyncio.timeout(
+                request.app.state.persistence_readiness_timeout_seconds
+            ):
+                ready = await repository.health()
+
+        except TimeoutError:
+            ready = False
+
+    if ready:
         return JSONResponse(
             status_code=200,
             content={"status": "ready"},
