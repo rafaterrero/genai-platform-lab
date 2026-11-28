@@ -6,7 +6,7 @@ import time
 from collections.abc import Callable
 
 from pydantic import TypeAdapter
-from redis.asyncio import Redis
+from redis.asyncio import BlockingConnectionPool, Redis
 from redis.asyncio.retry import Retry
 from redis.backoff import NoBackoff
 from redis.exceptions import RedisError
@@ -161,7 +161,7 @@ def create_redis_cache(config: Settings) -> RedisGenerationCache:
     if not password:
         raise RuntimeError("Redis credential is empty")
 
-    client = Redis(
+    pool = BlockingConnectionPool(
         host=config.redis_host,
         port=config.redis_port,
         username=config.redis_user,
@@ -169,13 +169,14 @@ def create_redis_cache(config: Settings) -> RedisGenerationCache:
         protocol=2,
         decode_responses=False,
         max_connections=config.redis_max_connections,
+        timeout=config.redis_timeout_seconds,
         socket_connect_timeout=config.redis_timeout_seconds,
         socket_timeout=config.redis_timeout_seconds,
         retry=Retry(NoBackoff(), 0),
     )
 
     return RedisGenerationCache(
-        client,
+        Redis.from_pool(pool),
         ttl_ms=config.l2_cache_ttl_seconds * 1000,
         timeout_seconds=config.redis_timeout_seconds,
     )

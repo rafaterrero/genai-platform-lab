@@ -307,3 +307,52 @@ async def test_oversized_promotion(entry):
     )
 
     assert not await cache.put_until(KEY, entry, 101.0)
+
+
+async def test_bounded_pool_waits_for_connection(tmp_path, monkeypatch):
+    from redis.asyncio import BlockingConnectionPool
+
+    path = tmp_path / "secret"
+    path.write_text("synthetic-test-credential")
+
+    cache = create_redis_cache(
+        Settings(
+            _env_file=None,
+            redis_password_file=path,
+            redis_max_connections=1,
+            redis_timeout_seconds=0.1,
+        )
+    )
+
+    pool = cache._client.connection_pool
+
+    assert isinstance(pool, BlockingConnectionPool)
+    assert pool.max_connections == 1
+    assert pool.timeout == 0.1
+
+    monkeypatch.setattr(pool, "ensure_connection", AsyncMock())
+
+    held = await pool.get_connection()
+    waiting = asyncio.create_task(pool.get_connection())
+
+    try:
+        await asyncio.sleep(0)
+        assert not waiting.done()
+
+        await pool.release(held)
+
+        acquired = await asyncio.wait_for(waiting, timeout=1)
+        assert acquired is held
+
+        try:
+            with pytest.raises(ConnectionError):
+                await pool.get_connection()
+        finally:
+            await pool.release(acquired)
+
+    finally:
+        if not waiting.done():
+            waiting.cancel()
+            await asyncio.gather(waiting, return_exceptions=True)
+
+        await cache.close()
