@@ -35,3 +35,19 @@ class GenerationOutputError(GenerationError):
 
 class GenerationTimeoutError(GenerationError):
     """Generation exceeded the application execution deadline."""
+
+
+class PersistenceError(Exception):
+    """Base exception for durable storage failures."""
+
+
+class PersistenceUnavailableError(PersistenceError):
+    """The persistence dependency is unavailable."""
+
+
+class PersistenceTimeoutError(PersistenceError):
+    """The persistence operation exceeded its deadline."""
+
+
+class PersistenceCommitUnknownError(PersistenceError):
+    """The transaction commit outcome could not be established."""
