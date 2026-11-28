@@ -3,10 +3,13 @@ name = "genai-platform-engineering-lab"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.14,<2",
     "fastapi>=0.165.0",
     "httpx>=0.29.0",
+    "psycopg[binary]>=3.2,<4",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.3",
+    "sqlalchemy[asyncio]>=2.0,<2.1",
     "uvicorn>=0.54.0",
 ]
 
