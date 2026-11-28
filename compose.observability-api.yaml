@@ -1,0 +1,15 @@
+services:
+  api:
+    image: genai-platform-api:1305f2e
+    environment:
+      GENAI_METRICS_ENABLED: "true"
+      GENAI_TRACING_ENABLED: "true"
+      GENAI_TRACING_SAMPLE_RATE: "0.1"
+      GENAI_TRACING_OTLP_ENDPOINT: http://collector:4318/v1/traces
+    networks:
+      - telemetry
+
+networks:
+  telemetry:
+    external: true
+    name: genai-lab_telemetry
