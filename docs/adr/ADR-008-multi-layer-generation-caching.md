@@ -369,6 +369,56 @@ for inference or single-flight completion.
 Process-local single-flight does not provide
 cross-replica coordination.
 
+## Local single-flight implementation
+
+The coordinator is independent of cache storage.
+
+Initial proposed limits:
+
+- 64 simultaneous producer keys.
+- 128 consumers per key, including the first consumer.
+- 95-second cooperative producer deadline.
+
+Admission and task registration do not suspend.
+
+Consumer cancellation must not cancel a shared
+producer or other consumers.
+
+A producer may complete after all consumers
+have cancelled, subject to its execution deadline.
+
+Completed producer tasks are collected and removed.
+Unobserved task failures must be retrieved.
+
+Capacity exhaustion causes an explicit rejection.
+
+Do not bypass admission limits by starting
+additional uncoordinated inference operations.
+
+Application shutdown must close the coordinator
+before disposing inference and database resources.
+
+The producer must include validated generation
+and confirmed original persistence where required.
+
+Cache publication must precede successful
+producer completion when admission succeeds.
+
+Each consumer persists its own delivery independently.
+
+Recheck cache availability inside the producer when
+integrating asynchronous distributed cache lookups.
+
+The first consumer may cancel before delivery.
+Therefore, delivery status alone cannot establish
+the number of actual inference operations.
+
+The coordinator is confined to one application
+event loop and provides no cross-replica guarantee.
+
+Execution deadlines and shutdown rely on
+cooperative cancellation by the underlying adapters.
+
 ## Cache failure policy
 
 The cache is an optimization.
