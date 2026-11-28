@@ -1,0 +1,55 @@
+{
+  "concurrency": 16,
+  "warmup_requests": 32,
+  "measured_requests": 128,
+  "peak_inflight_requests": {
+    "warmup": 16,
+    "measured": 16
+  },
+  "peak_connection_owners": {
+    "warmup": 7,
+    "measured": 6
+  },
+  "connection_capacity": 7,
+  "ownership_violations": 0,
+  "pool_checkouts": 160,
+  "inference_ms": {
+    "min": 598.3872100005101,
+    "mean": 725.1880474998416,
+    "p50": 735.9378119981557,
+    "p95": 787.6039880029566,
+    "p99": 793.6539350012026,
+    "max": 794.3557590006094
+  },
+  "repository_save_ms": {
+    "min": 3.539239001838723,
+    "mean": 10.888119132886231,
+    "p50": 10.64195000071777,
+    "p95": 17.851980999694206,
+    "p99": 21.08061900071334,
+    "max": 21.407618001830997
+  },
+  "pre_checkout_ms": {
+    "min": 0.42381000093882903,
+    "mean": 3.5563203828417045,
+    "p50": 2.672899998287903,
+    "p95": 10.00098800068372,
+    "p99": 12.71864700174774,
+    "max": 14.033618001121795
+  },
+  "connection_ownership_ms": {
+    "min": 2.417387000605231,
+    "mean": 6.967570491895003,
+    "p50": 6.687116998364218,
+    "p95": 11.070006999943871,
+    "p99": 15.165601998887723,
+    "max": 15.513268001086544
+  },
+  "checkouts_with_other_inferences_active": 146,
+  "engine_disposed": true,
+  "validation": "PASS",
+  "database_reconciliation": true,
+  "database_records_before": 2839,
+  "database_records_after": 2999,
+  "database_writes": 160
+}

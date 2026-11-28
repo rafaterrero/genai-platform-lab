@@ -1,0 +1,289 @@
+
+=== REPEATED-C1-R1-A ===
+Successful: 100 / 100
+Throughput: 2.533 req/s
+HTTP P95: 403.3781549987907 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== REPEATED-C1-R2-B ===
+Successful: 100 / 100
+Throughput: 2.508 req/s
+HTTP P95: 408.4057189993473 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== REPEATED-C1-R3-B ===
+Successful: 100 / 100
+Throughput: 2.501 req/s
+HTTP P95: 413.8197419997596 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== REPEATED-C1-R4-A ===
+Successful: 100 / 100
+Throughput: 2.538 req/s
+HTTP P95: 403.3224539998628 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== REPEATED-C2-R1-A ===
+Successful: 100 / 100
+Throughput: 4.758 req/s
+HTTP P95: 426.7351119997329 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== REPEATED-C2-R2-B ===
+Successful: 100 / 100
+Throughput: 4.726 req/s
+HTTP P95: 434.5626030008134 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== REPEATED-C2-R3-B ===
+Successful: 100 / 100
+Throughput: 4.696 req/s
+HTTP P95: 437.399081998592 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== REPEATED-C2-R4-A ===
+Successful: 100 / 100
+Throughput: 4.766 req/s
+HTTP P95: 428.3733280008164 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== REPEATED-C4-R1-A ===
+Successful: 100 / 100
+Throughput: 8.653 req/s
+HTTP P95: 468.24261599977035 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== REPEATED-C4-R2-B ===
+Successful: 100 / 100
+Throughput: 8.505 req/s
+HTTP P95: 477.3521539991634 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== REPEATED-C4-R3-B ===
+Successful: 100 / 100
+Throughput: 8.48 req/s
+HTTP P95: 481.2632970006234 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== REPEATED-C4-R4-A ===
+Successful: 100 / 100
+Throughput: 8.661 req/s
+HTTP P95: 469.22350600107166 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== REPEATED-C8-R1-A ===
+Successful: 100 / 100
+Throughput: 13.73 req/s
+HTTP P95: 578.5108110012516 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== REPEATED-C8-R2-B ===
+Successful: 100 / 100
+Throughput: 13.726 req/s
+HTTP P95: 593.5055610007112 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== REPEATED-C8-R3-B ===
+Successful: 100 / 100
+Throughput: 13.754 req/s
+HTTP P95: 595.8335089999309 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== REPEATED-C8-R4-A ===
+Successful: 100 / 100
+Throughput: 13.773 req/s
+HTTP P95: 577.5391850002052 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== REPEATED-C16-R1-A ===
+Successful: 100 / 100
+Throughput: 20.117 req/s
+HTTP P95: 766.1740380008268 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== REPEATED-C16-R2-B ===
+Successful: 100 / 100
+Throughput: 20.144 req/s
+HTTP P95: 780.826039999738 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== REPEATED-C16-R3-B ===
+Successful: 100 / 100
+Throughput: 20.02 req/s
+HTTP P95: 799.9480519993085 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== REPEATED-C16-R4-A ===
+Successful: 100 / 100
+Throughput: 20.408 req/s
+HTTP P95: 770.1111669994134 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== UNIQUE-C1-R1-A ===
+Successful: 100 / 100
+Throughput: 2.336 req/s
+HTTP P95: 439.538882999841 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== UNIQUE-C1-R2-B ===
+Successful: 100 / 100
+Throughput: 2.297 req/s
+HTTP P95: 451.582898000197 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== UNIQUE-C1-R3-B ===
+Successful: 100 / 100
+Throughput: 2.282 req/s
+HTTP P95: 453.7918010009889 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== UNIQUE-C1-R4-A ===
+Successful: 100 / 100
+Throughput: 2.332 req/s
+HTTP P95: 444.91777299845126 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== UNIQUE-C2-R1-A ===
+Successful: 100 / 100
+Throughput: 4.406 req/s
+HTTP P95: 469.8254819995782 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== UNIQUE-C2-R2-B ===
+Successful: 100 / 100
+Throughput: 4.371 req/s
+HTTP P95: 473.68515000016487 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== UNIQUE-C2-R3-B ===
+Successful: 100 / 100
+Throughput: 4.339 req/s
+HTTP P95: 475.7417170003464 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== UNIQUE-C2-R4-A ===
+Successful: 100 / 100
+Throughput: 4.399 req/s
+HTTP P95: 469.7001349995844 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== UNIQUE-C4-R1-A ===
+Successful: 100 / 100
+Throughput: 7.972 req/s
+HTTP P95: 517.4283260002994 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== UNIQUE-C4-R2-B ===
+Successful: 100 / 100
+Throughput: 7.911 req/s
+HTTP P95: 522.1805229994061 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== UNIQUE-C4-R3-B ===
+Successful: 100 / 100
+Throughput: 7.887 req/s
+HTTP P95: 530.632460000561 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== UNIQUE-C4-R4-A ===
+Successful: 100 / 100
+Throughput: 8.022 req/s
+HTTP P95: 513.229408999905 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== UNIQUE-C8-R1-A ===
+Successful: 100 / 100
+Throughput: 12.982 req/s
+HTTP P95: 619.4639090008422 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== UNIQUE-C8-R2-B ===
+Successful: 100 / 100
+Throughput: 12.872 req/s
+HTTP P95: 627.0241139991413 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== UNIQUE-C8-R3-B ===
+Successful: 100 / 100
+Throughput: 12.862 req/s
+HTTP P95: 633.3648599993467 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== UNIQUE-C8-R4-A ===
+Successful: 100 / 100
+Throughput: 12.896 req/s
+HTTP P95: 625.8114720003505 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== UNIQUE-C16-R1-A ===
+Successful: 100 / 100
+Throughput: 19.151 req/s
+HTTP P95: 810.5283099994267 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== UNIQUE-C16-R2-B ===
+Successful: 100 / 100
+Throughput: 18.917 req/s
+HTTP P95: 825.5651839990605 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== UNIQUE-C16-R3-B ===
+Successful: 100 / 100
+Throughput: 18.876 req/s
+HTTP P95: 827.9615439987538 ms
+Database writes: 132 / 132
+Database reconciliation: True
+
+=== UNIQUE-C16-R4-A ===
+Successful: 100 / 100
+Throughput: 19.171 req/s
+HTTP P95: 818.4394019990577 ms
+Database writes: 0 / 0
+Database reconciliation: True
+
+=== FINAL RECONCILIATION ===
+Measured requests: 4000
+Warmup requests: 1280
+Expected database writes: 2640
+Actual database writes: 2640
+Database relation growth: 1908736 bytes
+DATABASE RECONCILIATION: PASS
+ABBA BENCHMARK: PASS

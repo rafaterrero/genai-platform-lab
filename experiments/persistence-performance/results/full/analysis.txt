@@ -1,0 +1,21 @@
+REPEATED C1: throughput regression=1.213% | P95 increase=2.195% | PASS
+REPEATED C2: throughput regression=1.075% | P95 increase=2.256% | PASS
+REPEATED C4: throughput regression=1.906% | P95 increase=2.437% | PASS
+REPEATED C8: throughput regression=0.084% | P95 increase=2.919% | PASS
+REPEATED C16: throughput regression=0.887% | P95 increase=3.276% | PASS
+UNIQUE C1: throughput regression=1.891% | P95 increase=2.488% | PASS
+UNIQUE C2: throughput regression=1.083% | P95 increase=1.214% | PASS
+UNIQUE C4: throughput regression=1.225% | P95 increase=2.109% | PASS
+UNIQUE C8: throughput regression=0.555% | P95 increase=0.999% | PASS
+UNIQUE C16: throughput regression=1.378% | P95 increase=1.411% | PASS
+
+=== VALIDATION ===
+Validated runs: 40
+GPU telemetry samples: 4459
+Measured requests: 4000
+Database writes: 2640
+DATA INTEGRITY: PASS
+INFERENCE RECONCILIATION: PASS
+GPU TELEMETRY: PASS
+PERFORMANCE TARGETS: PASS
+PERSISTENCE BENCHMARK ANALYSIS: PASS

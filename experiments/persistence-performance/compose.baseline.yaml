@@ -1,0 +1,6 @@
+services:
+  api:
+    environment:
+      GENAI_PERSISTENCE_ENABLED: "false"
+
+    secrets: !reset []

@@ -1,0 +1,4377 @@
+{
+  "summary": {
+    "concurrency": 16,
+    "warmup_requests": 32,
+    "measured_requests": 128,
+    "peak_inflight_requests": {
+      "warmup": 16,
+      "measured": 16
+    },
+    "peak_connection_owners": {
+      "warmup": 7,
+      "measured": 6
+    },
+    "connection_capacity": 7,
+    "ownership_violations": 0,
+    "pool_checkouts": 160,
+    "inference_ms": {
+      "min": 598.3872100005101,
+      "mean": 725.1880474998416,
+      "p50": 735.9378119981557,
+      "p95": 787.6039880029566,
+      "p99": 793.6539350012026,
+      "max": 794.3557590006094
+    },
+    "repository_save_ms": {
+      "min": 3.539239001838723,
+      "mean": 10.888119132886231,
+      "p50": 10.64195000071777,
+      "p95": 17.851980999694206,
+      "p99": 21.08061900071334,
+      "max": 21.407618001830997
+    },
+    "pre_checkout_ms": {
+      "min": 0.42381000093882903,
+      "mean": 3.5563203828417045,
+      "p50": 2.672899998287903,
+      "p95": 10.00098800068372,
+      "p99": 12.71864700174774,
+      "max": 14.033618001121795
+    },
+    "connection_ownership_ms": {
+      "min": 2.417387000605231,
+      "mean": 6.967570491895003,
+      "p50": 6.687116998364218,
+      "p95": 11.070006999943871,
+      "p99": 15.165601998887723,
+      "max": 15.513268001086544
+    },
+    "checkouts_with_other_inferences_active": 146,
+    "engine_disposed": true,
+    "validation": "PASS"
+  },
+  "requests": [
+    {
+      "phase": "warmup",
+      "index": 0,
+      "product_id": "pool-2ca79ae4df36417ca819a2c5b4a9e9af",
+      "success": true,
+      "checkout_ms": 806.0216720004973,
+      "checkin_ms": 825.7493919991248,
+      "inference_start_ms": 17.720245999953477,
+      "inference_end_ms": 802.5517530004436,
+      "save_start_ms": 802.6002440019511,
+      "save_end_ms": 831.8526980001479,
+      "complete_ms": 831.8783389986493,
+      "generation_id": "8e86a98c-87e1-42ac-bd4c-38a1461a66cf"
+    },
+    {
+      "phase": "warmup",
+      "index": 1,
+      "product_id": "pool-3f75a93de19f40aaae445ace739e677f",
+      "success": true,
+      "checkout_ms": 792.4673230008921,
+      "checkin_ms": 800.7623349985806,
+      "inference_start_ms": 30.7223370000429,
+      "inference_end_ms": 765.1941229996737,
+      "save_start_ms": 765.4976939993503,
+      "save_end_ms": 800.7952480002132,
+      "complete_ms": 800.8307939999213,
+      "generation_id": "ace6ea74-7164-4bc2-8389-03482f4f8c47"
+    },
+    {
+      "phase": "warmup",
+      "index": 2,
+      "product_id": "pool-231a902f51d142adbee56782f28c4e37",
+      "success": true,
+      "checkout_ms": 825.3651019986137,
+      "checkin_ms": 836.3391790007881,
+      "inference_start_ms": 31.17377400121768,
+      "inference_end_ms": 804.2631970020011,
+      "save_start_ms": 804.2971520007995,
+      "save_end_ms": 836.4987690001726,
+      "complete_ms": 836.5253550000489,
+      "generation_id": "74c6d4c8-34ef-444b-917a-774ac2e33dcd"
+    },
+    {
+      "phase": "warmup",
+      "index": 3,
+      "product_id": "pool-101ad863c1ba4eb9ad8dbfa3a2aeca5a",
+      "success": true,
+      "checkout_ms": 831.2130759986758,
+      "checkin_ms": 840.9979470015969,
+      "inference_start_ms": 31.52232600041316,
+      "inference_end_ms": 806.4059729986184,
+      "save_start_ms": 806.465637000656,
+      "save_end_ms": 843.0538819993671,
+      "complete_ms": 843.067867001082,
+      "generation_id": "381cf430-be20-43a2-9876-884d7a7c7984"
+    },
+    {
+      "phase": "warmup",
+      "index": 4,
+      "product_id": "pool-ae3c55a3aed845089a57ac55d05efd3d",
+      "success": true,
+      "checkout_ms": 830.9114319999935,
+      "checkin_ms": 840.6704010012618,
+      "inference_start_ms": 31.84819599846378,
+      "inference_end_ms": 804.6619109991298,
+      "save_start_ms": 804.695441001968,
+      "save_end_ms": 841.627862999303,
+      "complete_ms": 841.6358239992405,
+      "generation_id": "460b0856-eae1-48cb-a73f-8b64450ee25f"
+    },
+    {
+      "phase": "warmup",
+      "index": 5,
+      "product_id": "pool-f66b621658a3498f8863f8b34a2dabda",
+      "success": true,
+      "checkout_ms": 831.5032749997044,
+      "checkin_ms": 840.6406889989739,
+      "inference_start_ms": 32.16701999917859,
+      "inference_end_ms": 807.490148999932,
+      "save_start_ms": 807.5261220001266,
+      "save_end_ms": 841.5911960000813,
+      "complete_ms": 841.6057210015424,
+      "generation_id": "4563c373-0fb9-4ffd-b9af-4c80427c00b6"
+    },
+    {
+      "phase": "warmup",
+      "index": 6,
+      "product_id": "pool-9769ec5cde5a4030a7dc262df4931fbb",
+      "success": true,
+      "checkout_ms": 832.0587580019492,
+      "checkin_ms": 841.0476460012433,
+      "inference_start_ms": 32.49080100067658,
+      "inference_end_ms": 808.1698720015993,
+      "save_start_ms": 808.205002998875,
+      "save_end_ms": 843.1175039986556,
+      "complete_ms": 843.1240470017656,
+      "generation_id": "05be02e2-55e0-4b2f-b8b6-6c80d6e8077d"
+    },
+    {
+      "phase": "warmup",
+      "index": 7,
+      "product_id": "pool-d7afab501dc0472796e81b1be99db7c5",
+      "success": true,
+      "checkout_ms": 845.661924999149,
+      "checkin_ms": 853.4449110011337,
+      "inference_start_ms": 32.81501200035564,
+      "inference_end_ms": 809.5105280008283,
+      "save_start_ms": 809.543413000938,
+      "save_end_ms": 855.1545359987358,
+      "complete_ms": 855.1713039996685,
+      "generation_id": "6e4260e0-5c1f-4bc3-b038-d5299d2f7ae7"
+    },
+    {
+      "phase": "warmup",
+      "index": 8,
+      "product_id": "pool-cc6d8839d05b44cea2f683329006fb33",
+      "success": true,
+      "checkout_ms": 832.8681710008823,
+      "checkin_ms": 841.0264359990833,
+      "inference_start_ms": 33.14043100181152,
+      "inference_end_ms": 825.9598830009054,
+      "save_start_ms": 826.0068000017782,
+      "save_end_ms": 843.0907990004926,
+      "complete_ms": 843.099161000282,
+      "generation_id": "f014d435-398f-4c9a-a198-c00482c9eb62"
+    },
+    {
+      "phase": "warmup",
+      "index": 9,
+      "product_id": "pool-4db5e63bba49401f8626a522c310e2b7",
+      "success": true,
+      "checkout_ms": 837.1638610005903,
+      "checkin_ms": 846.3414440011547,
+      "inference_start_ms": 33.458177000284195,
+      "inference_end_ms": 826.3676060014404,
+      "save_start_ms": 826.3997149988427,
+      "save_end_ms": 847.5092199987557,
+      "complete_ms": 847.534099000768,
+      "generation_id": "71654741-d18d-4709-a673-7d7d174872d9"
+    },
+    {
+      "phase": "warmup",
+      "index": 10,
+      "product_id": "pool-bf728f58f0424f3d8a71532add3d1b64",
+      "success": true,
+      "checkout_ms": 845.0843350001378,
+      "checkin_ms": 853.038151999499,
+      "inference_start_ms": 33.806587001890875,
+      "inference_end_ms": 827.9748169989034,
+      "save_start_ms": 828.0023070001334,
+      "save_end_ms": 853.9112329999625,
+      "complete_ms": 853.9310340020165,
+      "generation_id": "ebc0c7c2-b82f-4b0e-baee-f05afdf206b2"
+    },
+    {
+      "phase": "warmup",
+      "index": 11,
+      "product_id": "pool-f0ef71d154e441fa84b25ce46975d0a6",
+      "success": true,
+      "checkout_ms": 843.1776590005029,
+      "checkin_ms": 850.9115029992245,
+      "inference_start_ms": 34.125014000892406,
+      "inference_end_ms": 827.2216859986656,
+      "save_start_ms": 827.25127500089,
+      "save_end_ms": 851.8717070001003,
+      "complete_ms": 851.8897169997217,
+      "generation_id": "5682ac2f-639b-4738-b92b-29c1d743a14c"
+    },
+    {
+      "phase": "warmup",
+      "index": 12,
+      "product_id": "pool-0fb8e5bc7b8040ed90951bca3e3db39b",
+      "success": true,
+      "checkout_ms": 841.90071500052,
+      "checkin_ms": 850.2391910005827,
+      "inference_start_ms": 34.45125299913343,
+      "inference_end_ms": 826.7246930008696,
+      "save_start_ms": 826.7550240016135,
+      "save_end_ms": 850.844849999703,
+      "complete_ms": 850.8676269993884,
+      "generation_id": "b59719e2-c89e-4961-a65c-7dbb02c66cb9"
+    },
+    {
+      "phase": "warmup",
+      "index": 13,
+      "product_id": "pool-1fd0af2857b74dcabea8fe8836aa16f4",
+      "success": true,
+      "checkout_ms": 843.4847589996934,
+      "checkin_ms": 853.0715470005816,
+      "inference_start_ms": 34.76380299980519,
+      "inference_end_ms": 827.6072000007844,
+      "save_start_ms": 827.6367760008725,
+      "save_end_ms": 853.9541140016809,
+      "complete_ms": 853.961672000878,
+      "generation_id": "a7047567-2211-4672-8d43-a4a8e7ebd786"
+    },
+    {
+      "phase": "warmup",
+      "index": 14,
+      "product_id": "pool-742e8634472c47e69dc609703b4e364a",
+      "success": true,
+      "checkout_ms": 845.3654709992406,
+      "checkin_ms": 853.5450839990517,
+      "inference_start_ms": 35.07654599889065,
+      "inference_end_ms": 828.3143490007205,
+      "save_start_ms": 828.3436880010413,
+      "save_end_ms": 855.1960850018077,
+      "complete_ms": 855.2043220006453,
+      "generation_id": "4ee466f5-1e55-435c-9869-71ae00cdece6"
+    },
+    {
+      "phase": "warmup",
+      "index": 15,
+      "product_id": "pool-fcba72ad5efb41b6a3f16e2152409bfe",
+      "success": true,
+      "checkout_ms": 833.3539310006017,
+      "checkin_ms": 840.4236470014439,
+      "inference_start_ms": 35.39340299903415,
+      "inference_end_ms": 808.7337149991072,
+      "save_start_ms": 808.767890001036,
+      "save_end_ms": 840.7867989990336,
+      "complete_ms": 840.8098709987826,
+      "generation_id": "56ed2219-e122-4c09-9f03-884e679cf94f"
+    },
+    {
+      "phase": "warmup",
+      "index": 16,
+      "product_id": "pool-91b0c37f90444e94bb00d646805faec7",
+      "success": true,
+      "checkout_ms": 1516.1166309990222,
+      "checkin_ms": 1524.492635999195,
+      "inference_start_ms": 800.9112889994867,
+      "inference_end_ms": 1515.0655590005044,
+      "save_start_ms": 1515.1693170009821,
+      "save_end_ms": 1524.6061090001604,
+      "complete_ms": 1524.666982000781,
+      "generation_id": "63e1ece6-9c91-49a3-8ce7-721409f90d57"
+    },
+    {
+      "phase": "warmup",
+      "index": 17,
+      "product_id": "pool-1db98a07c1a9440e953082c60400ec18",
+      "success": true,
+      "checkout_ms": 1531.79011300017,
+      "checkin_ms": 1535.30745000171,
+      "inference_start_ms": 832.3544359991502,
+      "inference_end_ms": 1529.4957859987335,
+      "save_start_ms": 1529.5781640015775,
+      "save_end_ms": 1535.376694999286,
+      "complete_ms": 1535.426884998742,
+      "generation_id": "6f6ddd4d-5bf3-45db-b9b5-c43e4c189806"
+    },
+    {
+      "phase": "warmup",
+      "index": 18,
+      "product_id": "pool-398996f9317c4b9c99f9a0ed4c141083",
+      "success": true,
+      "checkout_ms": 1532.4563260001014,
+      "checkin_ms": 1536.3202250009635,
+      "inference_start_ms": 836.6092809992551,
+      "inference_end_ms": 1531.068932999915,
+      "save_start_ms": 1531.140717001108,
+      "save_end_ms": 1536.3784969995322,
+      "complete_ms": 1536.40638700017,
+      "generation_id": "ff5d641b-a4aa-4377-b929-439b008e2bdc"
+    },
+    {
+      "phase": "warmup",
+      "index": 19,
+      "product_id": "pool-e426efc0ca2a48108e278a583f17225b",
+      "success": true,
+      "checkout_ms": 1584.0404570008104,
+      "checkin_ms": 1588.8158699999622,
+      "inference_start_ms": 841.1241290014004,
+      "inference_end_ms": 1571.5814819996012,
+      "save_start_ms": 1571.6472589992918,
+      "save_end_ms": 1589.1020279996155,
+      "complete_ms": 1589.1075040017313,
+      "generation_id": "147de841-1e50-4344-bda5-cfac38853180"
+    },
+    {
+      "phase": "warmup",
+      "index": 20,
+      "product_id": "pool-0ca79e9995f64f83b4e419b309ba3735",
+      "success": true,
+      "checkout_ms": 1584.3118150005466,
+      "checkin_ms": 1588.7973079989024,
+      "inference_start_ms": 842.2415339991858,
+      "inference_end_ms": 1575.5910330008192,
+      "save_start_ms": 1575.6199040006322,
+      "save_end_ms": 1589.0832080003747,
+      "complete_ms": 1589.0894459989795,
+      "generation_id": "a5c15ecd-097c-4151-a008-c1bb0bcdcb76"
+    },
+    {
+      "phase": "warmup",
+      "index": 21,
+      "product_id": "pool-3c6bda22e4144ef8a61356f9da05e229",
+      "success": true,
+      "checkout_ms": 1583.632016001502,
+      "checkin_ms": 1588.7753649985825,
+      "inference_start_ms": 842.6919260018622,
+      "inference_end_ms": 1575.1660679998167,
+      "save_start_ms": 1575.1966140014702,
+      "save_end_ms": 1589.0573340002447,
+      "complete_ms": 1589.068279001367,
+      "generation_id": "be3f7408-98b8-4fc2-a76c-fd194808cf76"
+    },
+    {
+      "phase": "warmup",
+      "index": 22,
+      "product_id": "pool-0e1b6e41e4774414a3219d058ce6376d",
+      "success": true,
+      "checkout_ms": 1577.3777370013704,
+      "checkin_ms": 1584.9536079986137,
+      "inference_start_ms": 843.9030879999336,
+      "inference_end_ms": 1572.592396998516,
+      "save_start_ms": 1572.634732001461,
+      "save_end_ms": 1585.2560359999188,
+      "complete_ms": 1585.2708210004494,
+      "generation_id": "35cd69f1-8550-4399-b007-c6697f16a910"
+    },
+    {
+      "phase": "warmup",
+      "index": 23,
+      "product_id": "pool-76b101e7ccc4418cade8aff1e74323d1",
+      "success": true,
+      "checkout_ms": 1583.3320109995839,
+      "checkin_ms": 1588.6473520004074,
+      "inference_start_ms": 844.2903959985415,
+      "inference_end_ms": 1574.7996030004288,
+      "save_start_ms": 1574.8330499991425,
+      "save_end_ms": 1588.9227090010536,
+      "complete_ms": 1588.9358860003995,
+      "generation_id": "3cbaf01a-17ca-4724-9358-ae4d9910bb7f"
+    },
+    {
+      "phase": "warmup",
+      "index": 24,
+      "product_id": "pool-2291dd6faabb49b9829b00887645aaf3",
+      "success": true,
+      "checkout_ms": 1584.5550349986297,
+      "checkin_ms": 1588.995475001866,
+      "inference_start_ms": 844.680922000407,
+      "inference_end_ms": 1576.0956550002447,
+      "save_start_ms": 1576.126085001306,
+      "save_end_ms": 1589.1317899986461,
+      "complete_ms": 1589.1383179987315,
+      "generation_id": "d7ba4ca1-6811-4cd1-91d5-1d1ee42a525e"
+    },
+    {
+      "phase": "warmup",
+      "index": 25,
+      "product_id": "pool-06d668bf8e50430b958f0294bb8d524f",
+      "success": true,
+      "checkout_ms": 1568.1016749986156,
+      "checkin_ms": 1582.4309769996034,
+      "inference_start_ms": 847.9879799997434,
+      "inference_end_ms": 1560.3291320003336,
+      "save_start_ms": 1560.4506370000308,
+      "save_end_ms": 1583.0776399998285,
+      "complete_ms": 1583.085440001014,
+      "generation_id": "96bf0f25-e4b9-4e4f-8ba1-57fc2f2eb26d"
+    },
+    {
+      "phase": "warmup",
+      "index": 26,
+      "product_id": "pool-278abdca2c9f4634a2288131a0dc09d0",
+      "success": true,
+      "checkout_ms": 1567.3809940017236,
+      "checkin_ms": 1577.1110109999427,
+      "inference_start_ms": 851.1930870008655,
+      "inference_end_ms": 1555.989116001001,
+      "save_start_ms": 1556.1091900017345,
+      "save_end_ms": 1577.2529509995366,
+      "complete_ms": 1577.2799059996032,
+      "generation_id": "7158d518-f562-4344-86bd-ab35d2b57e40"
+    },
+    {
+      "phase": "warmup",
+      "index": 27,
+      "product_id": "pool-767c3b006ce943e7966ede8aba1e1c06",
+      "success": true,
+      "checkout_ms": 1585.5340529997193,
+      "checkin_ms": 1588.673029000347,
+      "inference_start_ms": 852.0577919989591,
+      "inference_end_ms": 1576.4854209992336,
+      "save_start_ms": 1576.5276540005289,
+      "save_end_ms": 1588.9536829999997,
+      "complete_ms": 1588.9609170008043,
+      "generation_id": "d76d7f09-a8b4-4145-8aa5-a4c57059c81c"
+    },
+    {
+      "phase": "warmup",
+      "index": 28,
+      "product_id": "pool-48779f308a0a4d9eaef5aa9ed9b6a9e7",
+      "success": true,
+      "checkout_ms": 1568.9846929999476,
+      "checkin_ms": 1583.1458440006827,
+      "inference_start_ms": 854.0753740016953,
+      "inference_end_ms": 1562.8409310011193,
+      "save_start_ms": 1562.939680999989,
+      "save_end_ms": 1583.9090139998007,
+      "complete_ms": 1583.9165750003303,
+      "generation_id": "65187fa4-797c-4a07-afe8-bb024b69f131"
+    },
+    {
+      "phase": "warmup",
+      "index": 29,
+      "product_id": "pool-c5182d1b3b5b4f19b0173c2c845dae1b",
+      "success": true,
+      "checkout_ms": 1568.5722950001946,
+      "checkin_ms": 1582.3953809995146,
+      "inference_start_ms": 854.696430000331,
+      "inference_end_ms": 1561.5567819986609,
+      "save_start_ms": 1561.6638009996677,
+      "save_end_ms": 1583.0395100019814,
+      "complete_ms": 1583.0570210018777,
+      "generation_id": "1694a60b-c532-4cce-8b19-2d1384f377b6"
+    },
+    {
+      "phase": "warmup",
+      "index": 30,
+      "product_id": "pool-7b8d0ddbb4c24c1985cf77750a4f0894",
+      "success": true,
+      "checkout_ms": 1569.9447020015214,
+      "checkin_ms": 1583.1179369997699,
+      "inference_start_ms": 855.3780709989951,
+      "inference_end_ms": 1565.223131001403,
+      "save_start_ms": 1565.3009660018142,
+      "save_end_ms": 1583.876117998443,
+      "complete_ms": 1583.8907469988044,
+      "generation_id": "40657f30-1b4b-414c-89a1-01f4e69c916c"
+    },
+    {
+      "phase": "warmup",
+      "index": 31,
+      "product_id": "pool-bf3c63652dd5484a82b7e8631603f459",
+      "success": true,
+      "checkout_ms": 1582.7703360009764,
+      "checkin_ms": 1587.521706998814,
+      "inference_start_ms": 855.896708999353,
+      "inference_end_ms": 1566.0579680006776,
+      "save_start_ms": 1566.1300110004959,
+      "save_end_ms": 1587.5507240016304,
+      "complete_ms": 1587.5643180006591,
+      "generation_id": "8996b520-9a5f-476e-abe0-abb558b40670"
+    },
+    {
+      "phase": "measured",
+      "index": 0,
+      "product_id": "pool-3b00f691c4e14ffeb15a23b6ae2ac482",
+      "success": true,
+      "checkout_ms": 4305.301642998529,
+      "checkin_ms": 4320.814910999616,
+      "inference_start_ms": 3593.0301699991105,
+      "inference_end_ms": 4304.35475899867,
+      "save_start_ms": 4304.460970000946,
+      "save_end_ms": 4320.901278999372,
+      "complete_ms": 4320.950763998553,
+      "generation_id": "e508165c-a4a9-4c1b-a097-9e9e24771e12"
+    },
+    {
+      "phase": "measured",
+      "index": 1,
+      "product_id": "pool-10dde7a75e254fa8916a23c848767fef",
+      "success": true,
+      "checkout_ms": 4354.777180000383,
+      "checkin_ms": 4362.913537999702,
+      "inference_start_ms": 3595.629021001514,
+      "inference_end_ms": 4349.194516998978,
+      "save_start_ms": 4349.26627599998,
+      "save_end_ms": 4363.4940310003,
+      "complete_ms": 4363.501904001168,
+      "generation_id": "65934bc6-5403-47c6-8bb6-1a63036cf89c"
+    },
+    {
+      "phase": "measured",
+      "index": 2,
+      "product_id": "pool-976efdb6e23049f2a63af30fbf242263",
+      "success": true,
+      "checkout_ms": 4389.1839450006955,
+      "checkin_ms": 4396.79766900008,
+      "inference_start_ms": 3596.8475740010035,
+      "inference_end_ms": 4386.375991001842,
+      "save_start_ms": 4386.409534999984,
+      "save_end_ms": 4397.529737001605,
+      "complete_ms": 4397.538892000739,
+      "generation_id": "a4313150-9076-46c0-ba72-6c28377f0547"
+    },
+    {
+      "phase": "measured",
+      "index": 3,
+      "product_id": "pool-03c867cdd9bf47e8be619e90c058ad10",
+      "success": true,
+      "checkout_ms": 4355.985178000992,
+      "checkin_ms": 4362.933274998795,
+      "inference_start_ms": 3597.192160999839,
+      "inference_end_ms": 4352.278015001502,
+      "save_start_ms": 4352.309857000364,
+      "save_end_ms": 4363.518345999182,
+      "complete_ms": 4363.524839998718,
+      "generation_id": "df1ea78a-cca5-453a-a97e-3e3447cb66f8"
+    },
+    {
+      "phase": "measured",
+      "index": 4,
+      "product_id": "pool-56e4e02345094023b65c82a3bc4dd238",
+      "success": true,
+      "checkout_ms": 4355.474161999155,
+      "checkin_ms": 4362.892129000102,
+      "inference_start_ms": 3597.536866000155,
+      "inference_end_ms": 4351.401377000002,
+      "save_start_ms": 4351.4611319988035,
+      "save_end_ms": 4363.467008999578,
+      "complete_ms": 4363.475898000615,
+      "generation_id": "0122cb65-ae4b-41b7-ab09-976768a5a918"
+    },
+    {
+      "phase": "measured",
+      "index": 5,
+      "product_id": "pool-dd00a042ed5d47b19810b7ebad848868",
+      "success": true,
+      "checkout_ms": 4388.152690000425,
+      "checkin_ms": 4396.769344999484,
+      "inference_start_ms": 3597.885287999816,
+      "inference_end_ms": 4384.407203000592,
+      "save_start_ms": 4384.455154999159,
+      "save_end_ms": 4397.482691001642,
+      "complete_ms": 4397.503641001094,
+      "generation_id": "fc924805-7375-4619-b8d6-134dd6ad92a6"
+    },
+    {
+      "phase": "measured",
+      "index": 6,
+      "product_id": "pool-a86359227d8d4a76831d480465d0f964",
+      "success": true,
+      "checkout_ms": 4365.430840000045,
+      "checkin_ms": 4372.148840000591,
+      "inference_start_ms": 3598.238610000408,
+      "inference_end_ms": 4355.180621998443,
+      "save_start_ms": 4355.214195998997,
+      "save_end_ms": 4372.862542000803,
+      "complete_ms": 4372.880431001249,
+      "generation_id": "4ab0c721-4eb2-49f5-92e2-5a04257b854a"
+    },
+    {
+      "phase": "measured",
+      "index": 7,
+      "product_id": "pool-55f6a7347f7d49909dff123fc1a91b91",
+      "success": true,
+      "checkout_ms": 4355.742158000794,
+      "checkin_ms": 4362.860178000119,
+      "inference_start_ms": 3598.5768950013153,
+      "inference_end_ms": 4351.807655999437,
+      "save_start_ms": 4351.840381001239,
+      "save_end_ms": 4363.400917998661,
+      "complete_ms": 4363.432940001076,
+      "generation_id": "f2e3893e-09ae-495f-8aa9-496ed0b39b01"
+    },
+    {
+      "phase": "measured",
+      "index": 8,
+      "product_id": "pool-9822e7353faa47ea936bccbce4f5a16c",
+      "success": true,
+      "checkout_ms": 4365.863587001513,
+      "checkin_ms": 4372.003319000214,
+      "inference_start_ms": 3598.9058179984568,
+      "inference_end_ms": 4354.3863049999345,
+      "save_start_ms": 4354.424010001821,
+      "save_end_ms": 4372.275991001516,
+      "complete_ms": 4372.297287998663,
+      "generation_id": "4d89eefd-30f0-4c44-8d20-a0d93f529254"
+    },
+    {
+      "phase": "measured",
+      "index": 9,
+      "product_id": "pool-53613c6f57b546639c74da96aa114097",
+      "success": true,
+      "checkout_ms": 4396.301709999534,
+      "checkin_ms": 4403.151270998933,
+      "inference_start_ms": 3599.3095929989067,
+      "inference_end_ms": 4386.913581001863,
+      "save_start_ms": 4386.963689001277,
+      "save_end_ms": 4403.2419139984995,
+      "complete_ms": 4403.268923000724,
+      "generation_id": "e405b97a-573f-436d-9ea0-ab6803c9dea7"
+    },
+    {
+      "phase": "measured",
+      "index": 10,
+      "product_id": "pool-424e52577c8d4384b83cbe883bede2a8",
+      "success": true,
+      "checkout_ms": 4388.730980001128,
+      "checkin_ms": 4396.818501998496,
+      "inference_start_ms": 3599.6577070000058,
+      "inference_end_ms": 4385.160648998863,
+      "save_start_ms": 4385.192421999818,
+      "save_end_ms": 4397.5580539990915,
+      "complete_ms": 4397.5652560002345,
+      "generation_id": "760819b6-b574-49b9-ba7c-ac3bea55482f"
+    },
+    {
+      "phase": "measured",
+      "index": 11,
+      "product_id": "pool-246c9ff68f4b467d8e119abebd179a9d",
+      "success": true,
+      "checkout_ms": 4387.337852000201,
+      "checkin_ms": 4393.269143001817,
+      "inference_start_ms": 3599.993177002034,
+      "inference_end_ms": 4382.649536000827,
+      "save_start_ms": 4382.696859000134,
+      "save_end_ms": 4395.658680001361,
+      "complete_ms": 4395.685825998953,
+      "generation_id": "14c61ed1-31ed-4f2f-874b-a6772c57634e"
+    },
+    {
+      "phase": "measured",
+      "index": 12,
+      "product_id": "pool-735ba79ef817401c989f8e3968601ffe",
+      "success": true,
+      "checkout_ms": 4356.66572899936,
+      "checkin_ms": 4362.951806000638,
+      "inference_start_ms": 3600.3225759995985,
+      "inference_end_ms": 4353.421034000348,
+      "save_start_ms": 4353.470419999212,
+      "save_end_ms": 4363.5404859996925,
+      "complete_ms": 4363.546171000053,
+      "generation_id": "c36b506c-c8a8-4784-8ebc-dc0451c25dc0"
+    },
+    {
+      "phase": "measured",
+      "index": 13,
+      "product_id": "pool-05b6059734e7466d913c2579268410e5",
+      "success": true,
+      "checkout_ms": 4363.108904999535,
+      "checkin_ms": 4370.791293000366,
+      "inference_start_ms": 3600.663400000485,
+      "inference_end_ms": 4353.9293610010645,
+      "save_start_ms": 4353.959127998678,
+      "save_end_ms": 4370.835502999398,
+      "complete_ms": 4370.862682000734,
+      "generation_id": "cc73dc09-cfc6-46a5-a336-381eff47586e"
+    },
+    {
+      "phase": "measured",
+      "index": 14,
+      "product_id": "pool-142e533649164a51916ca08902a5b416",
+      "success": true,
+      "checkout_ms": 4388.478815999406,
+      "checkin_ms": 4396.837845000846,
+      "inference_start_ms": 3601.006730001245,
+      "inference_end_ms": 4384.831216000748,
+      "save_start_ms": 4384.8642539996945,
+      "save_end_ms": 4397.582816000067,
+      "complete_ms": 4397.589432999666,
+      "generation_id": "8e6c8fa4-5240-4e55-9e2a-e1c25f11baaa"
+    },
+    {
+      "phase": "measured",
+      "index": 15,
+      "product_id": "pool-7f70a34503ff4cbeb094a8dba004b6f0",
+      "success": true,
+      "checkout_ms": 4397.038866001822,
+      "checkin_ms": 4405.604610001319,
+      "inference_start_ms": 3601.3423090007564,
+      "inference_end_ms": 4387.770329998602,
+      "save_start_ms": 4387.803640998754,
+      "save_end_ms": 4405.695434001245,
+      "complete_ms": 4405.720865001058,
+      "generation_id": "855b0701-ebc8-496b-a862-562988918b5f"
+    },
+    {
+      "phase": "measured",
+      "index": 16,
+      "product_id": "pool-374ce38ac16547d8a8b5066cef9a5dde",
+      "success": true,
+      "checkout_ms": 5045.042171001114,
+      "checkin_ms": 5051.800088000164,
+      "inference_start_ms": 4321.119462001661,
+      "inference_end_ms": 5043.996999000228,
+      "save_start_ms": 5044.100326998887,
+      "save_end_ms": 5051.884268999856,
+      "complete_ms": 5051.934015998995,
+      "generation_id": "2bb60e8b-efd6-4959-a777-7ce03b3b0f65"
+    },
+    {
+      "phase": "measured",
+      "index": 17,
+      "product_id": "pool-9c44b27449db4912895691f2959f83ac",
+      "success": true,
+      "checkout_ms": 5059.5228070014855,
+      "checkin_ms": 5062.097761001496,
+      "inference_start_ms": 4363.618346000294,
+      "inference_end_ms": 5057.655565000459,
+      "save_start_ms": 5057.741523000004,
+      "save_end_ms": 5062.130043999787,
+      "complete_ms": 5062.159919998521,
+      "generation_id": "72beaeed-2aa8-4224-8cd0-3273ee37e4dd"
+    },
+    {
+      "phase": "measured",
+      "index": 18,
+      "product_id": "pool-916514e3cc3e42748d98276598a84bc6",
+      "success": true,
+      "checkout_ms": 5060.0644090009155,
+      "checkin_ms": 5063.257952999265,
+      "inference_start_ms": 4364.088505000836,
+      "inference_end_ms": 5058.754442001373,
+      "save_start_ms": 5058.830198999203,
+      "save_end_ms": 5063.3435339987045,
+      "complete_ms": 5063.3606250012235,
+      "generation_id": "a18321da-471e-4cf1-aff7-4258ef0f8617"
+    },
+    {
+      "phase": "measured",
+      "index": 19,
+      "product_id": "pool-8feca725ce984d4d8e1afb9efdffafd4",
+      "success": true,
+      "checkout_ms": 5132.914981000795,
+      "checkin_ms": 5142.404447000445,
+      "inference_start_ms": 4364.447951000329,
+      "inference_end_ms": 5129.349209000793,
+      "save_start_ms": 5129.3887329993595,
+      "save_end_ms": 5142.568825998751,
+      "complete_ms": 5142.576291000296,
+      "generation_id": "a8efafa0-7b46-4dc9-9789-ccbd4b93191c"
+    },
+    {
+      "phase": "measured",
+      "index": 20,
+      "product_id": "pool-72051d27922641949b5fb99e3741a2df",
+      "success": true,
+      "checkout_ms": 5133.2735950018105,
+      "checkin_ms": 5138.234586000181,
+      "inference_start_ms": 4364.783348999481,
+      "inference_end_ms": 5129.734686001029,
+      "save_start_ms": 5129.766916001245,
+      "save_end_ms": 5140.478203000384,
+      "complete_ms": 5140.505299001234,
+      "generation_id": "836fdd95-da19-48c1-aebc-c4952153d34e"
+    },
+    {
+      "phase": "measured",
+      "index": 21,
+      "product_id": "pool-be95400091da4503b0b1f081e6569d49",
+      "success": true,
+      "checkout_ms": 5132.098725000105,
+      "checkin_ms": 5142.4314040014,
+      "inference_start_ms": 4365.094433000195,
+      "inference_end_ms": 5127.464801000315,
+      "save_start_ms": 5127.542932001234,
+      "save_end_ms": 5142.596194000362,
+      "complete_ms": 5142.6027470006375,
+      "generation_id": "f6d2d34a-4b9d-495e-9f2d-95edc56696f4"
+    },
+    {
+      "phase": "measured",
+      "index": 22,
+      "product_id": "pool-86d931a20c124c509f7b251caacf667e",
+      "success": true,
+      "checkout_ms": 5133.540277998691,
+      "checkin_ms": 5142.350958998577,
+      "inference_start_ms": 4370.939157000976,
+      "inference_end_ms": 5130.054575998656,
+      "save_start_ms": 5130.085535001854,
+      "save_end_ms": 5142.486044001998,
+      "complete_ms": 5142.510341000161,
+      "generation_id": "1731892b-ab4b-4a42-88e5-3d76bfeeb6c3"
+    },
+    {
+      "phase": "measured",
+      "index": 23,
+      "product_id": "pool-0a4c87e098b1407eb35b05784b80d5e2",
+      "success": true,
+      "checkout_ms": 5133.989810001367,
+      "checkin_ms": 5142.3811620006745,
+      "inference_start_ms": 4372.392001001572,
+      "inference_end_ms": 5130.978518998745,
+      "save_start_ms": 5131.009601002006,
+      "save_end_ms": 5142.538097999932,
+      "complete_ms": 5142.5468310008,
+      "generation_id": "d34f8add-e279-448a-b4bc-efd506982811"
+    },
+    {
+      "phase": "measured",
+      "index": 24,
+      "product_id": "pool-2ece579a8e56488095d17ddb9faa1344",
+      "success": true,
+      "checkout_ms": 5141.598034999333,
+      "checkin_ms": 5149.997496999276,
+      "inference_start_ms": 4373.054873998626,
+      "inference_end_ms": 5132.548148998467,
+      "save_start_ms": 5132.581902998936,
+      "save_end_ms": 5150.088777001656,
+      "complete_ms": 5150.113005001913,
+      "generation_id": "65723408-6b0e-4375-a34c-d0ce114b3609"
+    },
+    {
+      "phase": "measured",
+      "index": 25,
+      "product_id": "pool-f3672e4c8420477290decf8568b5b390",
+      "success": true,
+      "checkout_ms": 5141.102867000882,
+      "checkin_ms": 5147.074429998611,
+      "inference_start_ms": 4395.776796001883,
+      "inference_end_ms": 5131.714608000038,
+      "save_start_ms": 5131.747470000846,
+      "save_end_ms": 5147.164739999425,
+      "complete_ms": 5147.191169999132,
+      "generation_id": "40f26e7c-b783-4f5d-bed9-b859f98b0d13"
+    },
+    {
+      "phase": "measured",
+      "index": 26,
+      "product_id": "pool-8a0cf738b9d94f199c702ed03879bf21",
+      "success": true,
+      "checkout_ms": 5101.161997001327,
+      "checkin_ms": 5110.107928001526,
+      "inference_start_ms": 4397.721766999894,
+      "inference_end_ms": 5098.632859000645,
+      "save_start_ms": 5098.678505000862,
+      "save_end_ms": 5110.757575999742,
+      "complete_ms": 5110.765949000779,
+      "generation_id": "a4487d0d-2518-4abb-b62d-7920d3f68686"
+    },
+    {
+      "phase": "measured",
+      "index": 27,
+      "product_id": "pool-171648b446044cf3900ab20d8fde8504",
+      "success": true,
+      "checkout_ms": 5100.1293000008445,
+      "checkin_ms": 5107.02096499881,
+      "inference_start_ms": 4398.197868998977,
+      "inference_end_ms": 5096.037407001859,
+      "save_start_ms": 5096.092838000914,
+      "save_end_ms": 5107.060434998857,
+      "complete_ms": 5107.087323001906,
+      "generation_id": "15040e1f-7789-483f-858f-a246c01c0a6d"
+    },
+    {
+      "phase": "measured",
+      "index": 28,
+      "product_id": "pool-5329600b76524703bc78c7a8575ab583",
+      "success": true,
+      "checkout_ms": 5101.557967998815,
+      "checkin_ms": 5110.077862002072,
+      "inference_start_ms": 4398.606099999597,
+      "inference_end_ms": 5098.975361001067,
+      "save_start_ms": 5099.005166001007,
+      "save_end_ms": 5110.718225001619,
+      "complete_ms": 5110.734503999993,
+      "generation_id": "072e279d-e12a-4929-abbc-bb765f070908"
+    },
+    {
+      "phase": "measured",
+      "index": 29,
+      "product_id": "pool-7f2941407606434bae9132a41dbca9a7",
+      "success": true,
+      "checkout_ms": 5100.858866000635,
+      "checkin_ms": 5110.13059600009,
+      "inference_start_ms": 4398.955558001035,
+      "inference_end_ms": 5097.741266999947,
+      "save_start_ms": 5097.776852999232,
+      "save_end_ms": 5110.785037999449,
+      "complete_ms": 5110.79242499909,
+      "generation_id": "b20bac0c-217f-4467-bd6d-4473c17347ed"
+    },
+    {
+      "phase": "measured",
+      "index": 30,
+      "product_id": "pool-e20e067b798641c1b3cffa46758dcbee",
+      "success": true,
+      "checkout_ms": 5101.8272080000315,
+      "checkin_ms": 5109.873592999065,
+      "inference_start_ms": 4403.346167000564,
+      "inference_end_ms": 5099.700792001386,
+      "save_start_ms": 5099.732462000247,
+      "save_end_ms": 5110.0087400009215,
+      "complete_ms": 5110.0344590013265,
+      "generation_id": "020b9a06-1cf4-4d2b-a8f0-6a3800c6760d"
+    },
+    {
+      "phase": "measured",
+      "index": 31,
+      "product_id": "pool-98a875cfb95e47d7b00cce1bceceaaf7",
+      "success": true,
+      "checkout_ms": 5107.688517000497,
+      "checkin_ms": 5112.745392001671,
+      "inference_start_ms": 4405.801020999206,
+      "inference_end_ms": 5100.47144499913,
+      "save_start_ms": 5100.510587999452,
+      "save_end_ms": 5113.147815998673,
+      "complete_ms": 5113.166931001615,
+      "generation_id": "b0b0e6e5-533f-4a05-a542-375523eb6f75"
+    },
+    {
+      "phase": "measured",
+      "index": 32,
+      "product_id": "pool-90ec54efe0cc430e845bb7b69061ba2b",
+      "success": true,
+      "checkout_ms": 5760.715616001107,
+      "checkin_ms": 5767.802289999963,
+      "inference_start_ms": 5052.148663999105,
+      "inference_end_ms": 5759.651585001848,
+      "save_start_ms": 5759.753550999449,
+      "save_end_ms": 5767.887251000502,
+      "complete_ms": 5767.93460800036,
+      "generation_id": "ff8e6639-e57f-4f35-a8d1-942fa2c6a861"
+    },
+    {
+      "phase": "measured",
+      "index": 33,
+      "product_id": "pool-d7588e6f06904214b1102f8b6624291f",
+      "success": true,
+      "checkout_ms": 5820.335389998945,
+      "checkin_ms": 5828.673235999304,
+      "inference_start_ms": 5062.236213001597,
+      "inference_end_ms": 5819.157771999016,
+      "save_start_ms": 5819.206875999953,
+      "save_end_ms": 5828.709544999583,
+      "complete_ms": 5828.730131001066,
+      "generation_id": "e7f93c19-6f4e-41e8-a6f2-d3475e28b582"
+    },
+    {
+      "phase": "measured",
+      "index": 34,
+      "product_id": "pool-bb0e80f5be78496fa381eb7922ccaed3",
+      "success": true,
+      "checkout_ms": 5820.689984000637,
+      "checkin_ms": 5826.229924001382,
+      "inference_start_ms": 5063.485351001873,
+      "inference_end_ms": 5819.989925999835,
+      "save_start_ms": 5820.025486998929,
+      "save_end_ms": 5826.264663999609,
+      "complete_ms": 5826.287874999252,
+      "generation_id": "023dbfe4-eaba-407d-b51a-cf6ee0cc4db2"
+    },
+    {
+      "phase": "measured",
+      "index": 35,
+      "product_id": "pool-6f31b8b240af4b48a37b6cbbbc5bfa50",
+      "success": true,
+      "checkout_ms": 5791.758290000871,
+      "checkin_ms": 5796.5172289987095,
+      "inference_start_ms": 5107.166024001344,
+      "inference_end_ms": 5788.806302000012,
+      "save_start_ms": 5788.897370999621,
+      "save_end_ms": 5796.551875999285,
+      "complete_ms": 5796.574059000704,
+      "generation_id": "42f1de16-4abb-44e7-9b7a-d87c15fe7630"
+    },
+    {
+      "phase": "measured",
+      "index": 36,
+      "product_id": "pool-ea6ee66529c74ea2878086e79bbfacd1",
+      "success": true,
+      "checkout_ms": 5792.224010001519,
+      "checkin_ms": 5799.090087999502,
+      "inference_start_ms": 5110.203193999041,
+      "inference_end_ms": 5790.69490099937,
+      "save_start_ms": 5790.750420001132,
+      "save_end_ms": 5799.66751900065,
+      "complete_ms": 5799.683132001519,
+      "generation_id": "dd7faeae-5303-42f9-8d61-bab8d8b1b385"
+    },
+    {
+      "phase": "measured",
+      "index": 37,
+      "product_id": "pool-5f18bf6517de404880cffb5f6310517d",
+      "success": true,
+      "checkout_ms": 5888.715536999371,
+      "checkin_ms": 5892.909753001732,
+      "inference_start_ms": 5110.844711001846,
+      "inference_end_ms": 5885.315482999431,
+      "save_start_ms": 5885.363157001848,
+      "save_end_ms": 5892.942258000403,
+      "complete_ms": 5892.963604001125,
+      "generation_id": "c053c65d-e0a3-4603-82e0-4627a268bb5d"
+    },
+    {
+      "phase": "measured",
+      "index": 38,
+      "product_id": "pool-72d8d9dc9fe94d7f890e1e39427e356c",
+      "success": true,
+      "checkout_ms": 5792.546292999759,
+      "checkin_ms": 5798.952338998788,
+      "inference_start_ms": 5111.331373998837,
+      "inference_end_ms": 5791.235886001232,
+      "save_start_ms": 5791.285284998594,
+      "save_end_ms": 5799.031547001505,
+      "complete_ms": 5799.052559999836,
+      "generation_id": "932dd62f-1f02-4295-bd36-8c933b167117"
+    },
+    {
+      "phase": "measured",
+      "index": 39,
+      "product_id": "pool-1b86d3cb674e4d1880e93b190b4e3adf",
+      "success": true,
+      "checkout_ms": 5889.046787000552,
+      "checkin_ms": 5895.7339039989165,
+      "inference_start_ms": 5111.795527001959,
+      "inference_end_ms": 5886.943779998546,
+      "save_start_ms": 5886.978595000983,
+      "save_end_ms": 5895.8533110017015,
+      "complete_ms": 5895.871026001259,
+      "generation_id": "78682dcc-750e-4e7c-bf3e-bfbc8e83e7ea"
+    },
+    {
+      "phase": "measured",
+      "index": 40,
+      "product_id": "pool-44a85f8872f6433ab8f0198ae063c033",
+      "success": true,
+      "checkout_ms": 5889.310563001345,
+      "checkin_ms": 5895.954319999873,
+      "inference_start_ms": 5113.247847999446,
+      "inference_end_ms": 5887.583497999003,
+      "save_start_ms": 5887.616005999007,
+      "save_end_ms": 5897.3225519985135,
+      "complete_ms": 5897.335820001899,
+      "generation_id": "0c4d3c0a-e8aa-42db-afef-083bfb5f184c"
+    },
+    {
+      "phase": "measured",
+      "index": 41,
+      "product_id": "pool-a0e156f27bb64fcd8f10834a8bd332f4",
+      "success": true,
+      "checkout_ms": 5889.585470999009,
+      "checkin_ms": 5895.763142998476,
+      "inference_start_ms": 5140.588056001434,
+      "inference_end_ms": 5887.930484001117,
+      "save_start_ms": 5887.960822001332,
+      "save_end_ms": 5895.893026001431,
+      "complete_ms": 5895.900565999909,
+      "generation_id": "9c5e023c-2392-40b5-aec5-9b3b931b61ba"
+    },
+    {
+      "phase": "measured",
+      "index": 42,
+      "product_id": "pool-77f135694ad947e7a0a6eeb513ce9110",
+      "success": true,
+      "checkout_ms": 5889.832513999863,
+      "checkin_ms": 5895.783046998986,
+      "inference_start_ms": 5142.668894000963,
+      "inference_end_ms": 5888.356512001337,
+      "save_start_ms": 5888.386474998697,
+      "save_end_ms": 5895.918232999975,
+      "complete_ms": 5895.924534001097,
+      "generation_id": "99163a1b-c0be-4ea4-8f9c-a4443ae2389d"
+    },
+    {
+      "phase": "measured",
+      "index": 43,
+      "product_id": "pool-beecc10ff4484d69994db3d20b3f9f03",
+      "success": true,
+      "checkout_ms": 5939.260802999343,
+      "checkin_ms": 5944.119468000281,
+      "inference_start_ms": 5143.156091999117,
+      "inference_end_ms": 5936.174474001746,
+      "save_start_ms": 5936.22256999879,
+      "save_end_ms": 5944.154505999904,
+      "complete_ms": 5944.177966001007,
+      "generation_id": "971a27c9-c05a-418f-8b2e-40a2221de6d6"
+    },
+    {
+      "phase": "measured",
+      "index": 44,
+      "product_id": "pool-d1260678f9cb4b7eafbf62967c9ba22e",
+      "success": true,
+      "checkout_ms": 5940.216183000302,
+      "checkin_ms": 5945.490868001798,
+      "inference_start_ms": 5143.579110001156,
+      "inference_end_ms": 5937.934869001765,
+      "save_start_ms": 5937.965254001028,
+      "save_end_ms": 5945.649948000209,
+      "complete_ms": 5945.667324001988,
+      "generation_id": "965e0772-981f-4286-82f0-0aeb1621d932"
+    },
+    {
+      "phase": "measured",
+      "index": 45,
+      "product_id": "pool-9e24c4a59dca42149abd34c0d73fc4ad",
+      "success": true,
+      "checkout_ms": 5939.945512000122,
+      "checkin_ms": 5945.561268999882,
+      "inference_start_ms": 5143.9390539999295,
+      "inference_end_ms": 5937.592989001132,
+      "save_start_ms": 5937.628312000015,
+      "save_end_ms": 5945.735437999247,
+      "complete_ms": 5945.740879000368,
+      "generation_id": "79abd91f-4ecf-4695-a3d0-8bb3f0e80907"
+    },
+    {
+      "phase": "measured",
+      "index": 46,
+      "product_id": "pool-d9b7fce319a14eebabfb1876a8e7b181",
+      "success": true,
+      "checkout_ms": 5940.517440001713,
+      "checkin_ms": 5945.520125998883,
+      "inference_start_ms": 5147.263958999247,
+      "inference_end_ms": 5938.635787999374,
+      "save_start_ms": 5938.666852001916,
+      "save_end_ms": 5945.6890690016735,
+      "complete_ms": 5945.697336999729,
+      "generation_id": "422587bd-516f-4597-9c41-9471846d8b2c"
+    },
+    {
+      "phase": "measured",
+      "index": 47,
+      "product_id": "pool-caa1a48cd3e048f79b6017dce4b27706",
+      "success": true,
+      "checkout_ms": 5940.863564999745,
+      "checkin_ms": 5945.541550001508,
+      "inference_start_ms": 5150.185080001393,
+      "inference_end_ms": 5939.63976699888,
+      "save_start_ms": 5939.672028998757,
+      "save_end_ms": 5945.713354001782,
+      "complete_ms": 5945.719897001254,
+      "generation_id": "1e411bb0-dffa-4fa6-84e9-4cae777d74f9"
+    },
+    {
+      "phase": "measured",
+      "index": 48,
+      "product_id": "pool-1d5ba48e7032422aaaca9e313e9bb18f",
+      "success": true,
+      "checkout_ms": 6475.542273001338,
+      "checkin_ms": 6480.580439001642,
+      "inference_start_ms": 5768.141928001569,
+      "inference_end_ms": 6475.059445001534,
+      "save_start_ms": 6475.110563998896,
+      "save_end_ms": 6480.6141830013075,
+      "complete_ms": 6480.637494001712,
+      "generation_id": "61c740a2-c1a6-4192-b186-5dd81beacb6e"
+    },
+    {
+      "phase": "measured",
+      "index": 49,
+      "product_id": "pool-451099e6112047158e0badb56665c4b3",
+      "success": true,
+      "checkout_ms": 6490.55837600099,
+      "checkin_ms": 6494.117573001859,
+      "inference_start_ms": 5796.644817000924,
+      "inference_end_ms": 6488.530793001701,
+      "save_start_ms": 6488.579846001812,
+      "save_end_ms": 6494.153084000573,
+      "complete_ms": 6494.174431998545,
+      "generation_id": "8af1c24f-3270-42f6-8fc7-6c6cabd11ffd"
+    },
+    {
+      "phase": "measured",
+      "index": 50,
+      "product_id": "pool-143deac59bf741c18160c15824cfa984",
+      "success": true,
+      "checkout_ms": 6490.875813000457,
+      "checkin_ms": 6496.578927999508,
+      "inference_start_ms": 5799.159682999743,
+      "inference_end_ms": 6489.703770999768,
+      "save_start_ms": 6489.740819000872,
+      "save_end_ms": 6496.642645000975,
+      "complete_ms": 6496.663000998524,
+      "generation_id": "f9df6020-8ef1-4798-8d72-802477f89388"
+    },
+    {
+      "phase": "measured",
+      "index": 51,
+      "product_id": "pool-b69777e1f82c4ec1ab04648191ce6c82",
+      "success": true,
+      "checkout_ms": 6491.132654999092,
+      "checkin_ms": 6496.608782999829,
+      "inference_start_ms": 5799.736746001145,
+      "inference_end_ms": 6490.211358999659,
+      "save_start_ms": 6490.244634002011,
+      "save_end_ms": 6496.688342998823,
+      "complete_ms": 6496.696109999903,
+      "generation_id": "763d439c-0a65-47f2-9597-0d28eba4343d"
+    },
+    {
+      "phase": "measured",
+      "index": 52,
+      "product_id": "pool-05f665240db7475187c67da67f111b3e",
+      "success": true,
+      "checkout_ms": 6596.383969001181,
+      "checkin_ms": 6605.575975001557,
+      "inference_start_ms": 5826.359113001672,
+      "inference_end_ms": 6592.6007500020205,
+      "save_start_ms": 6592.742704000557,
+      "save_end_ms": 6605.673615998967,
+      "complete_ms": 6605.725050001638,
+      "generation_id": "2b70af87-9211-47dc-a5d7-24e3738770f4"
+    },
+    {
+      "phase": "measured",
+      "index": 53,
+      "product_id": "pool-f5f7b181cac74e1fb932ce6c241bbf5b",
+      "success": true,
+      "checkout_ms": 6597.443332000694,
+      "checkin_ms": 6608.640807000484,
+      "inference_start_ms": 5828.800587998558,
+      "inference_end_ms": 6595.225100998505,
+      "save_start_ms": 6595.346328002051,
+      "save_end_ms": 6608.8970950004295,
+      "complete_ms": 6608.943720999378,
+      "generation_id": "ecfc6af1-fd8b-4bde-8712-aba54a0deb2c"
+    },
+    {
+      "phase": "measured",
+      "index": 54,
+      "product_id": "pool-eb83f800c4ce4e8fa561351ae87c77c3",
+      "success": true,
+      "checkout_ms": 6625.092971000413,
+      "checkin_ms": 6633.054375000938,
+      "inference_start_ms": 5893.031075000181,
+      "inference_end_ms": 6621.5214709991415,
+      "save_start_ms": 6621.591201001138,
+      "save_end_ms": 6633.235175999289,
+      "complete_ms": 6633.256868000899,
+      "generation_id": "7384a621-6783-4b2d-b069-6b218c713071"
+    },
+    {
+      "phase": "measured",
+      "index": 55,
+      "product_id": "pool-222387a4aaa1421a82ad7dceac6dea3a",
+      "success": true,
+      "checkout_ms": 6626.111663001211,
+      "checkin_ms": 6634.449291999772,
+      "inference_start_ms": 5896.0194409992255,
+      "inference_end_ms": 6623.231354999007,
+      "save_start_ms": 6623.272068998631,
+      "save_end_ms": 6634.807210000872,
+      "complete_ms": 6634.8251849994995,
+      "generation_id": "1887c43e-015e-4d69-93f8-d6c0b114ad97"
+    },
+    {
+      "phase": "measured",
+      "index": 56,
+      "product_id": "pool-88bbb0cee3cc4b71bcb0c1a7c541dffc",
+      "success": true,
+      "checkout_ms": 6626.517371998489,
+      "checkin_ms": 6634.488554002019,
+      "inference_start_ms": 5896.467089001817,
+      "inference_end_ms": 6623.63625099897,
+      "save_start_ms": 6623.671662000561,
+      "save_end_ms": 6634.848727000644,
+      "complete_ms": 6634.857409000688,
+      "generation_id": "7491414f-5ae2-46e0-b7f4-4b3b6e589bb2"
+    },
+    {
+      "phase": "measured",
+      "index": 57,
+      "product_id": "pool-97c57e860d4d41babf5d834dc90cb297",
+      "success": true,
+      "checkout_ms": 6626.9021990010515,
+      "checkin_ms": 6642.067800999939,
+      "inference_start_ms": 5896.854766000615,
+      "inference_end_ms": 6624.3859179994615,
+      "save_start_ms": 6624.426227001095,
+      "save_end_ms": 6642.9244370010565,
+      "complete_ms": 6642.941452999366,
+      "generation_id": "97d82f23-fa82-4b3a-90f0-e53ae780221b"
+    },
+    {
+      "phase": "measured",
+      "index": 58,
+      "product_id": "pool-5d178d24751a4ad7a8c1b032487cbf64",
+      "success": true,
+      "checkout_ms": 6627.396334999503,
+      "checkin_ms": 6642.034011998476,
+      "inference_start_ms": 5897.389296002075,
+      "inference_end_ms": 6625.539190001291,
+      "save_start_ms": 6625.609765000263,
+      "save_end_ms": 6642.849019001005,
+      "complete_ms": 6642.881676001707,
+      "generation_id": "d132271f-1416-440d-852a-f7cdfb0b93d2"
+    },
+    {
+      "phase": "measured",
+      "index": 59,
+      "product_id": "pool-b2454db76dd149fb8e44d9e25bdc74eb",
+      "success": true,
+      "checkout_ms": 6642.478793000919,
+      "checkin_ms": 6649.02493900081,
+      "inference_start_ms": 5944.249921001756,
+      "inference_end_ms": 6629.81432900051,
+      "save_start_ms": 6629.850606001128,
+      "save_end_ms": 6649.5751479997125,
+      "complete_ms": 6649.598561001767,
+      "generation_id": "b4820575-f952-4507-be83-3dd05b988494"
+    },
+    {
+      "phase": "measured",
+      "index": 60,
+      "product_id": "pool-a15c359f06b54cb8b27c2b783e280f89",
+      "success": true,
+      "checkout_ms": 6644.356419001269,
+      "checkin_ms": 6651.259391001076,
+      "inference_start_ms": 5945.819812000991,
+      "inference_end_ms": 6630.280108001898,
+      "save_start_ms": 6630.322801000148,
+      "save_end_ms": 6651.730419001979,
+      "complete_ms": 6651.752770001622,
+      "generation_id": "27dd3821-3649-4a9f-a2cb-6c9a74e49a87"
+    },
+    {
+      "phase": "measured",
+      "index": 61,
+      "product_id": "pool-94cdf3e477a8417a9c7393993a1b758b",
+      "success": true,
+      "checkout_ms": 6633.780935000686,
+      "checkin_ms": 6642.998514998908,
+      "inference_start_ms": 5946.219616002054,
+      "inference_end_ms": 6630.82248900173,
+      "save_start_ms": 6630.855398001586,
+      "save_end_ms": 6644.709703999979,
+      "complete_ms": 6644.726479000383,
+      "generation_id": "70050761-a31c-498d-82bb-49c62c8d1a65"
+    },
+    {
+      "phase": "measured",
+      "index": 62,
+      "product_id": "pool-39bcf5b8350b42f189bfbe83b30de610",
+      "success": true,
+      "checkout_ms": 6635.902988000453,
+      "checkin_ms": 6645.887357000902,
+      "inference_start_ms": 5946.6326820002,
+      "inference_end_ms": 6631.934262000868,
+      "save_start_ms": 6631.965050000872,
+      "save_end_ms": 6646.280747001583,
+      "complete_ms": 6646.302032000676,
+      "generation_id": "b41cfc2c-7fcf-42a7-b2f3-33c7ee5f1e89"
+    },
+    {
+      "phase": "measured",
+      "index": 63,
+      "product_id": "pool-3be5e8c65167499ba89436addc3c7cf0",
+      "success": true,
+      "checkout_ms": 6636.208728999918,
+      "checkin_ms": 6645.921364000969,
+      "inference_start_ms": 5946.981768000114,
+      "inference_end_ms": 6632.266526001331,
+      "save_start_ms": 6632.296470001165,
+      "save_end_ms": 6646.330284002033,
+      "complete_ms": 6646.339343998989,
+      "generation_id": "573f40f4-8606-46cd-a2ce-6ab2bc763cde"
+    },
+    {
+      "phase": "measured",
+      "index": 64,
+      "product_id": "pool-8297631248794045a81b3360e0df0b05",
+      "success": true,
+      "checkout_ms": 7189.3224129999,
+      "checkin_ms": 7195.776404998469,
+      "inference_start_ms": 6480.711994001467,
+      "inference_end_ms": 7188.277958000981,
+      "save_start_ms": 7188.381918000232,
+      "save_end_ms": 7195.84844000201,
+      "complete_ms": 7195.890098999371,
+      "generation_id": "83cc10fc-46d0-4b37-8519-476038bb8962"
+    },
+    {
+      "phase": "measured",
+      "index": 65,
+      "product_id": "pool-88d5a57806704848ba072429b61f017a",
+      "success": true,
+      "checkout_ms": 7240.625275000639,
+      "checkin_ms": 7244.689751001715,
+      "inference_start_ms": 6494.243647000985,
+      "inference_end_ms": 7238.843692000955,
+      "save_start_ms": 7238.891788998444,
+      "save_end_ms": 7244.719320999138,
+      "complete_ms": 7244.73990900151,
+      "generation_id": "b2d129e4-8e5c-40f9-968b-365142a950b0"
+    },
+    {
+      "phase": "measured",
+      "index": 66,
+      "product_id": "pool-6bf537951e224927b4f6f4af8e897944",
+      "success": true,
+      "checkout_ms": 7241.229350998765,
+      "checkin_ms": 7247.121552998578,
+      "inference_start_ms": 6496.762162998493,
+      "inference_end_ms": 7240.257199999178,
+      "save_start_ms": 7240.2996130003885,
+      "save_end_ms": 7247.2298110005795,
+      "complete_ms": 7247.250691001682,
+      "generation_id": "80d56da0-ac2e-455b-b45d-14cddd3f707a"
+    },
+    {
+      "phase": "measured",
+      "index": 67,
+      "product_id": "pool-162a9100b6b84f40ad00ca86536f3c10",
+      "success": true,
+      "checkout_ms": 7240.951956999197,
+      "checkin_ms": 7247.19950600047,
+      "inference_start_ms": 6497.19761400047,
+      "inference_end_ms": 7239.921566000703,
+      "save_start_ms": 7239.954173001024,
+      "save_end_ms": 7247.73866599935,
+      "complete_ms": 7247.75263400079,
+      "generation_id": "19d239bb-8588-4944-ae35-8b269aaaa718"
+    },
+    {
+      "phase": "measured",
+      "index": 68,
+      "product_id": "pool-d4d8b216668641dcafd7c638e3b996d4",
+      "success": true,
+      "checkout_ms": 7367.106276000413,
+      "checkin_ms": 7373.594273998606,
+      "inference_start_ms": 6605.905127998994,
+      "inference_end_ms": 7364.714486000594,
+      "save_start_ms": 7364.807213998574,
+      "save_end_ms": 7373.633726001572,
+      "complete_ms": 7373.659119999502,
+      "generation_id": "b670ae92-42f9-4537-8910-eaf113944a48"
+    },
+    {
+      "phase": "measured",
+      "index": 69,
+      "product_id": "pool-b43fc427af3449e586a5a6cdb6957df8",
+      "success": true,
+      "checkout_ms": 7367.6283530003275,
+      "checkin_ms": 7377.553459999035,
+      "inference_start_ms": 6609.19985199871,
+      "inference_end_ms": 7366.391296000074,
+      "save_start_ms": 7366.491546999896,
+      "save_end_ms": 7380.154324000614,
+      "complete_ms": 7380.174616999284,
+      "generation_id": "3357492a-816d-4fbd-899a-9fb650e1fc5a"
+    },
+    {
+      "phase": "measured",
+      "index": 70,
+      "product_id": "pool-453a98a20901445b91fbeabc9db24bcc",
+      "success": true,
+      "checkout_ms": 7379.857791001996,
+      "checkin_ms": 7388.034155999776,
+      "inference_start_ms": 6633.33643200167,
+      "inference_end_ms": 7376.355909000267,
+      "save_start_ms": 7376.419539999915,
+      "save_end_ms": 7390.422896998643,
+      "complete_ms": 7390.4468120017555,
+      "generation_id": "4c2a897a-42ba-4a01-b876-a6a28280d1ba"
+    },
+    {
+      "phase": "measured",
+      "index": 71,
+      "product_id": "pool-1c22a0352461496d9177d72d2c7e6d36",
+      "success": true,
+      "checkout_ms": 7382.334985999478,
+      "checkin_ms": 7394.282242999907,
+      "inference_start_ms": 6635.069306001242,
+      "inference_end_ms": 7377.9824240009475,
+      "save_start_ms": 7378.019045001565,
+      "save_end_ms": 7395.105618001253,
+      "complete_ms": 7395.113893999223,
+      "generation_id": "ddba5ed5-3f0f-4d61-9dfd-5ee99b8c882a"
+    },
+    {
+      "phase": "measured",
+      "index": 72,
+      "product_id": "pool-8b24db061b3c4dd293b168901f2e0ff0",
+      "success": true,
+      "checkout_ms": 7382.735792001768,
+      "checkin_ms": 7394.2584969991,
+      "inference_start_ms": 6635.529078001127,
+      "inference_end_ms": 7378.672459999507,
+      "save_start_ms": 7378.7136739993,
+      "save_end_ms": 7395.07677200163,
+      "complete_ms": 7395.085606000066,
+      "generation_id": "8b565a9a-0456-4ec9-9470-58494088e7a8"
+    },
+    {
+      "phase": "measured",
+      "index": 73,
+      "product_id": "pool-0d2a240821fb488b9c259b334ed76527",
+      "success": true,
+      "checkout_ms": 7383.153920000041,
+      "checkin_ms": 7394.2239269999845,
+      "inference_start_ms": 6643.116997998732,
+      "inference_end_ms": 7380.246161999821,
+      "save_start_ms": 7380.278073000227,
+      "save_end_ms": 7395.025391000672,
+      "complete_ms": 7395.048379999935,
+      "generation_id": "01793232-c8dc-4f19-a1fc-8344f0393a5e"
+    },
+    {
+      "phase": "measured",
+      "index": 74,
+      "product_id": "pool-e76f26abf14d4bc3915058f2363b5ff9",
+      "success": true,
+      "checkout_ms": 7383.4172950009815,
+      "checkin_ms": 7394.302118998894,
+      "inference_start_ms": 6643.817644999217,
+      "inference_end_ms": 7380.728651998652,
+      "save_start_ms": 7380.759397001384,
+      "save_end_ms": 7395.131923000008,
+      "complete_ms": 7395.1383480016375,
+      "generation_id": "63a3cf1e-d127-404c-8a93-89bf192ad0d0"
+    },
+    {
+      "phase": "measured",
+      "index": 75,
+      "product_id": "pool-47ca8a294957402c86b3cca11b94a85d",
+      "success": true,
+      "checkout_ms": 7394.670563000545,
+      "checkin_ms": 7401.799358998687,
+      "inference_start_ms": 6645.010972999444,
+      "inference_end_ms": 7381.952067000384,
+      "save_start_ms": 7381.984330000705,
+      "save_end_ms": 7402.140163001604,
+      "complete_ms": 7402.164514998731,
+      "generation_id": "d4f74bda-4ce1-45be-81c8-7b39bcd1ed95"
+    },
+    {
+      "phase": "measured",
+      "index": 76,
+      "product_id": "pool-ad7627444db2426a8656a762834efce0",
+      "success": true,
+      "checkout_ms": 7393.858323001041,
+      "checkin_ms": 7401.853659001063,
+      "inference_start_ms": 6646.677938999346,
+      "inference_end_ms": 7381.10821599912,
+      "save_start_ms": 7381.139675999293,
+      "save_end_ms": 7402.220295000006,
+      "complete_ms": 7402.227152000705,
+      "generation_id": "5c03ce8e-2ec4-46cc-93d6-19a27c5ddb2e"
+    },
+    {
+      "phase": "measured",
+      "index": 77,
+      "product_id": "pool-1dc28a64c0bc4b18a9abaf63411faf36",
+      "success": true,
+      "checkout_ms": 7393.230074001622,
+      "checkin_ms": 7400.02269300021,
+      "inference_start_ms": 6647.377913999662,
+      "inference_end_ms": 7386.138480000227,
+      "save_start_ms": 7386.184443999809,
+      "save_end_ms": 7400.073582000914,
+      "complete_ms": 7400.098532998527,
+      "generation_id": "f2fe9b6a-da10-41a5-a73d-fb7750ba45c6"
+    },
+    {
+      "phase": "measured",
+      "index": 78,
+      "product_id": "pool-46251e2eab9b482081c1b7dea2853d3b",
+      "success": true,
+      "checkout_ms": 7396.821017999173,
+      "checkin_ms": 7401.927061000606,
+      "inference_start_ms": 6649.887708001188,
+      "inference_end_ms": 7386.90069400036,
+      "save_start_ms": 7386.9384190002165,
+      "save_end_ms": 7402.245799999946,
+      "complete_ms": 7402.252048999799,
+      "generation_id": "3ec8248e-c02b-4d0b-ad70-0ecf4ccfe210"
+    },
+    {
+      "phase": "measured",
+      "index": 79,
+      "product_id": "pool-e601dbf732f340d5870f3860c47f3559",
+      "success": true,
+      "checkout_ms": 7397.141191999253,
+      "checkin_ms": 7401.831610000954,
+      "inference_start_ms": 6651.825065000594,
+      "inference_end_ms": 7387.622219001059,
+      "save_start_ms": 7387.666931001149,
+      "save_end_ms": 7402.191239001695,
+      "complete_ms": 7402.199918000406,
+      "generation_id": "f146d854-963d-431d-8691-041dba280fc2"
+    },
+    {
+      "phase": "measured",
+      "index": 80,
+      "product_id": "pool-a165e1019ee7499d8749b881bb247879",
+      "success": true,
+      "checkout_ms": 7914.043458000378,
+      "checkin_ms": 7920.8594000010635,
+      "inference_start_ms": 7196.027154001058,
+      "inference_end_ms": 7912.9439540010935,
+      "save_start_ms": 7913.066911001806,
+      "save_end_ms": 7920.955518999108,
+      "complete_ms": 7921.012572998734,
+      "generation_id": "d96fa035-44c6-475a-a07f-5820c9ed0246"
+    },
+    {
+      "phase": "measured",
+      "index": 81,
+      "product_id": "pool-25948dca11984eac985d5b48df9bab0a",
+      "success": true,
+      "checkout_ms": 7989.2485279997345,
+      "checkin_ms": 7992.9931970000325,
+      "inference_start_ms": 7244.806159000291,
+      "inference_end_ms": 7987.172813998768,
+      "save_start_ms": 7987.220619001164,
+      "save_end_ms": 7993.033351998747,
+      "complete_ms": 7993.057822000992,
+      "generation_id": "a6506bd8-6b7c-45de-b1b2-40f165f74a46"
+    },
+    {
+      "phase": "measured",
+      "index": 82,
+      "product_id": "pool-3b8831d26e4d4b35aa00955928c60214",
+      "success": true,
+      "checkout_ms": 7989.582942002016,
+      "checkin_ms": 7995.646105999185,
+      "inference_start_ms": 7247.3203619993,
+      "inference_end_ms": 7988.568824999675,
+      "save_start_ms": 7988.603947000229,
+      "save_end_ms": 7996.592798001075,
+      "complete_ms": 7996.634350998647,
+      "generation_id": "d1bba3be-bf0c-4793-b2ba-152fd19a829b"
+    },
+    {
+      "phase": "measured",
+      "index": 83,
+      "product_id": "pool-03d97ea59d73499880f4f7f28364daa1",
+      "success": true,
+      "checkout_ms": 7989.874162001797,
+      "checkin_ms": 7995.422912001231,
+      "inference_start_ms": 7247.889712998585,
+      "inference_end_ms": 7988.91933699997,
+      "save_start_ms": 7988.961644001392,
+      "save_end_ms": 7995.55072899966,
+      "complete_ms": 7995.581870000024,
+      "generation_id": "b53fc62f-c670-447c-ad54-dc67317dd10d"
+    },
+    {
+      "phase": "measured",
+      "index": 84,
+      "product_id": "pool-a4da2eece1414866a69f51633d147df3",
+      "success": true,
+      "checkout_ms": 8088.076092000847,
+      "checkin_ms": 8094.278901000507,
+      "inference_start_ms": 7373.734662000061,
+      "inference_end_ms": 8086.381548000645,
+      "save_start_ms": 8086.692574001063,
+      "save_end_ms": 8094.376778000878,
+      "complete_ms": 8094.445752998581,
+      "generation_id": "1684a837-1178-4790-90c4-27b462edc960"
+    },
+    {
+      "phase": "measured",
+      "index": 85,
+      "product_id": "pool-3a9a62e283794769bb3737a66bafa20c",
+      "success": true,
+      "checkout_ms": 8160.430004001682,
+      "checkin_ms": 8168.82918400006,
+      "inference_start_ms": 7381.4874540003075,
+      "inference_end_ms": 8155.565708999347,
+      "save_start_ms": 8155.616846001067,
+      "save_end_ms": 8169.201076001627,
+      "complete_ms": 8169.22737799905,
+      "generation_id": "66ae03ca-f7d0-4636-a40c-22a2eb13014c"
+    },
+    {
+      "phase": "measured",
+      "index": 86,
+      "product_id": "pool-83ed431c51a84185af6fa4332180452c",
+      "success": true,
+      "checkout_ms": 8161.256178998883,
+      "checkin_ms": 8170.644114001334,
+      "inference_start_ms": 7390.522821999184,
+      "inference_end_ms": 8157.401312000729,
+      "save_start_ms": 8157.462234001287,
+      "save_end_ms": 8170.929387000797,
+      "complete_ms": 8170.937285001855,
+      "generation_id": "714f2013-9356-414b-a554-60bba9ec8b51"
+    },
+    {
+      "phase": "measured",
+      "index": 87,
+      "product_id": "pool-9d6ac47031514d7186b8e6d8308ef7f3",
+      "success": true,
+      "checkout_ms": 8161.6664249995665,
+      "checkin_ms": 8170.589508001285,
+      "inference_start_ms": 7395.211349001329,
+      "inference_end_ms": 8157.789400000183,
+      "save_start_ms": 8157.821264001541,
+      "save_end_ms": 8170.848047000618,
+      "complete_ms": 8170.870369998738,
+      "generation_id": "6d64d5ef-cea0-4f56-9317-2b2627d03766"
+    },
+    {
+      "phase": "measured",
+      "index": 88,
+      "product_id": "pool-5c29c9bfabe2477a9a67741777e1829a",
+      "success": true,
+      "checkout_ms": 8161.939649999113,
+      "checkin_ms": 8170.621332999872,
+      "inference_start_ms": 7395.69116200073,
+      "inference_end_ms": 8158.114886999101,
+      "save_start_ms": 8158.159732000058,
+      "save_end_ms": 8170.897864001745,
+      "complete_ms": 8170.907806001196,
+      "generation_id": "9cd92bc9-d88f-4e85-aa69-c29f55a08f50"
+    },
+    {
+      "phase": "measured",
+      "index": 89,
+      "product_id": "pool-15c667f635e1476984b6851a749ffdd2",
+      "success": true,
+      "checkout_ms": 8162.252623998938,
+      "checkin_ms": 8170.665269000892,
+      "inference_start_ms": 7396.075025000755,
+      "inference_end_ms": 8159.546416998637,
+      "save_start_ms": 8159.5797240006505,
+      "save_end_ms": 8170.956996000314,
+      "complete_ms": 8170.964281998749,
+      "generation_id": "7e7a5fac-b33f-43d8-8a42-b197f00e67ee"
+    },
+    {
+      "phase": "measured",
+      "index": 90,
+      "product_id": "pool-e5eaf0dc480c48348b10d36854b3e670",
+      "success": true,
+      "checkout_ms": 8168.905826998525,
+      "checkin_ms": 8175.148378999438,
+      "inference_start_ms": 7396.460959000251,
+      "inference_end_ms": 8160.898262001865,
+      "save_start_ms": 8160.931794001954,
+      "save_end_ms": 8175.2453629997035,
+      "complete_ms": 8175.269520001166,
+      "generation_id": "e2eaa103-a4eb-4f79-8905-03195bf37c36"
+    },
+    {
+      "phase": "measured",
+      "index": 91,
+      "product_id": "pool-e0a1f165f71c4d02acd843a3cc5aecf9",
+      "success": true,
+      "checkout_ms": 8170.078036000632,
+      "checkin_ms": 8175.865610999608,
+      "inference_start_ms": 7400.189414001943,
+      "inference_end_ms": 8160.046273998887,
+      "save_start_ms": 8160.077047999948,
+      "save_end_ms": 8176.033371000813,
+      "complete_ms": 8176.050160000159,
+      "generation_id": "b80e75ba-5556-48f4-8ea0-e449fa96ae23"
+    },
+    {
+      "phase": "measured",
+      "index": 92,
+      "product_id": "pool-40e1c65ece7d43c099d2a71b9d652395",
+      "success": true,
+      "checkout_ms": 8123.986800001148,
+      "checkin_ms": 8129.49946200024,
+      "inference_start_ms": 7402.452538000944,
+      "inference_end_ms": 8118.961942000169,
+      "save_start_ms": 8119.055332001153,
+      "save_end_ms": 8129.532491999271,
+      "complete_ms": 8129.560434001178,
+      "generation_id": "935f6b1c-98a1-4568-bc1b-933ad3cf2c17"
+    },
+    {
+      "phase": "measured",
+      "index": 93,
+      "product_id": "pool-f27e7987269848ec9e6643a8c759bbde",
+      "success": true,
+      "checkout_ms": 8124.475179000001,
+      "checkin_ms": 8132.099954000296,
+      "inference_start_ms": 7402.898947999347,
+      "inference_end_ms": 8121.893554001872,
+      "save_start_ms": 8121.9690120015,
+      "save_end_ms": 8132.652133001102,
+      "complete_ms": 8132.666284000152,
+      "generation_id": "96957aef-201c-460a-aa9d-b8bbf68500f0"
+    },
+    {
+      "phase": "measured",
+      "index": 94,
+      "product_id": "pool-4917f3adf0a8493097b34a18fcebb2d0",
+      "success": true,
+      "checkout_ms": 8124.8751530001755,
+      "checkin_ms": 8131.998905999353,
+      "inference_start_ms": 7403.312285001448,
+      "inference_end_ms": 8122.616699998616,
+      "save_start_ms": 8122.683481000422,
+      "save_end_ms": 8132.153302001825,
+      "complete_ms": 8132.174755999586,
+      "generation_id": "d83d9e50-fa62-4640-959a-febd6edc007c"
+    },
+    {
+      "phase": "measured",
+      "index": 95,
+      "product_id": "pool-cb4cf6e27794417a9c6b3a9f443aef09",
+      "success": true,
+      "checkout_ms": 8125.607360001595,
+      "checkin_ms": 8132.125587999326,
+      "inference_start_ms": 7403.682815001957,
+      "inference_end_ms": 8123.501909998595,
+      "save_start_ms": 8123.551519001921,
+      "save_end_ms": 8132.68995800172,
+      "complete_ms": 8132.697526998527,
+      "generation_id": "282c291a-2cf5-45f7-bb45-3213039beb9b"
+    },
+    {
+      "phase": "measured",
+      "index": 96,
+      "product_id": "pool-93c1638f13554ac2963fb795eaf09055",
+      "success": true,
+      "checkout_ms": 8641.759284000727,
+      "checkin_ms": 8647.783706001064,
+      "inference_start_ms": 7921.196228999179,
+      "inference_end_ms": 8640.705824000179,
+      "save_start_ms": 8640.815882001334,
+      "save_end_ms": 8647.87139100008,
+      "complete_ms": 8647.919702001673,
+      "generation_id": "a7672588-a8b5-47f5-8388-02728992dab2"
+    },
+    {
+      "phase": "measured",
+      "index": 97,
+      "product_id": "pool-bd36156f0bba43ffa730c4874e0806d7",
+      "success": true,
+      "checkout_ms": 8717.22291200058,
+      "checkin_ms": 8721.068490998732,
+      "inference_start_ms": 7993.138992002059,
+      "inference_end_ms": 8715.376201002073,
+      "save_start_ms": 8715.435359001276,
+      "save_end_ms": 8721.109914000408,
+      "complete_ms": 8721.135727999354,
+      "generation_id": "079f2e7f-d7b5-41eb-bc6c-4773af65075b"
+    },
+    {
+      "phase": "measured",
+      "index": 98,
+      "product_id": "pool-725c8afd1ea5484dabed7a16bf4feb7b",
+      "success": true,
+      "checkout_ms": 8717.564720001974,
+      "checkin_ms": 8723.555058000784,
+      "inference_start_ms": 7995.7580650007,
+      "inference_end_ms": 8716.559415999654,
+      "save_start_ms": 8716.599710001901,
+      "save_end_ms": 8723.695724002027,
+      "complete_ms": 8723.725979001756,
+      "generation_id": "2cbd8a37-0095-40ec-80ba-5e4e7eb21f30"
+    },
+    {
+      "phase": "measured",
+      "index": 99,
+      "product_id": "pool-3ecf91a68b664af0a55b5ec369f2a12d",
+      "success": true,
+      "checkout_ms": 8717.836299001647,
+      "checkin_ms": 8723.791671000072,
+      "inference_start_ms": 7996.745340999041,
+      "inference_end_ms": 8716.904545999569,
+      "save_start_ms": 8716.940354999679,
+      "save_end_ms": 8724.824552999053,
+      "complete_ms": 8724.84846700172,
+      "generation_id": "8c34092c-ffcb-43d0-bca2-18249a923b6b"
+    },
+    {
+      "phase": "measured",
+      "index": 100,
+      "product_id": "pool-b7abc7b690e840ae95fbc1ec0a08755c",
+      "success": true,
+      "checkout_ms": 8821.022610001819,
+      "checkin_ms": 8825.53399400058,
+      "inference_start_ms": 8094.640126000741,
+      "inference_end_ms": 8820.551119999436,
+      "save_start_ms": 8820.596713001578,
+      "save_end_ms": 8825.570232002065,
+      "complete_ms": 8825.59468099862,
+      "generation_id": "490e2342-9e52-4a84-88ea-58be0c206acf"
+    },
+    {
+      "phase": "measured",
+      "index": 101,
+      "product_id": "pool-7b3426ad4d6e4054b01d4e5b2f526a37",
+      "success": true,
+      "checkout_ms": 8833.393984001304,
+      "checkin_ms": 8842.917243000556,
+      "inference_start_ms": 8129.630014002032,
+      "inference_end_ms": 8827.658686001087,
+      "save_start_ms": 8827.754550999089,
+      "save_end_ms": 8842.982098001812,
+      "complete_ms": 8843.014147998474,
+      "generation_id": "9bcf7584-8997-4d30-9095-91db479dad65"
+    },
+    {
+      "phase": "measured",
+      "index": 102,
+      "product_id": "pool-602a59605ae54ddbb7e18a4aba266c82",
+      "success": true,
+      "checkout_ms": 8836.161158000323,
+      "checkin_ms": 8846.67351600001,
+      "inference_start_ms": 8132.245292999869,
+      "inference_end_ms": 8831.362537999667,
+      "save_start_ms": 8831.473579000885,
+      "save_end_ms": 8846.806460998778,
+      "complete_ms": 8846.83151200079,
+      "generation_id": "e8825a3e-89a2-4f26-9d84-98ef2c741b6d"
+    },
+    {
+      "phase": "measured",
+      "index": 103,
+      "product_id": "pool-7cde6ade480b404db4f85d4e6a740a67",
+      "success": true,
+      "checkout_ms": 8836.950491000607,
+      "checkin_ms": 8844.305034999707,
+      "inference_start_ms": 8132.81927099888,
+      "inference_end_ms": 8832.182480000483,
+      "save_start_ms": 8832.283448999078,
+      "save_end_ms": 8844.35788400151,
+      "complete_ms": 8844.382243001746,
+      "generation_id": "2f6693d7-5b62-4ab9-9801-a8d772472a2f"
+    },
+    {
+      "phase": "measured",
+      "index": 104,
+      "product_id": "pool-05a063b76fc448ddb2e96b6ac6b47498",
+      "success": true,
+      "checkout_ms": 8838.3159110017,
+      "checkin_ms": 8846.89182800139,
+      "inference_start_ms": 8133.3152110019,
+      "inference_end_ms": 8834.846746998664,
+      "save_start_ms": 8834.96462399853,
+      "save_end_ms": 8847.653143999196,
+      "complete_ms": 8847.6755269985,
+      "generation_id": "7c33c44b-ee47-4e83-b6d4-1a3c4d5bf39d"
+    },
+    {
+      "phase": "measured",
+      "index": 105,
+      "product_id": "pool-79025bcf1ba6430199b924a362e3b42c",
+      "success": true,
+      "checkout_ms": 8842.463747001602,
+      "checkin_ms": 8850.167455999326,
+      "inference_start_ms": 8169.307950000075,
+      "inference_end_ms": 8841.55138099959,
+      "save_start_ms": 8841.614273002051,
+      "save_end_ms": 8850.230592001026,
+      "complete_ms": 8850.260017999972,
+      "generation_id": "c2741bb3-76c5-4699-a439-af1d71ebc650"
+    },
+    {
+      "phase": "measured",
+      "index": 106,
+      "product_id": "pool-cd999c23b6d64fc6bb32ca06e2407c4a",
+      "success": true,
+      "checkout_ms": 8912.415700000565,
+      "checkin_ms": 8918.757504001405,
+      "inference_start_ms": 8171.0290369992435,
+      "inference_end_ms": 8908.968569001445,
+      "save_start_ms": 8909.017361998849,
+      "save_end_ms": 8918.790370000352,
+      "complete_ms": 8918.812878000608,
+      "generation_id": "df69ce74-1435-4974-bcbe-fc1a43d9a868"
+    },
+    {
+      "phase": "measured",
+      "index": 107,
+      "product_id": "pool-cd5a30bac68d4ca59d5f53607b5c07fe",
+      "success": true,
+      "checkout_ms": 8913.713679001376,
+      "checkin_ms": 8921.39582800155,
+      "inference_start_ms": 8171.505968999554,
+      "inference_end_ms": 8911.004871999467,
+      "save_start_ms": 8911.048730999028,
+      "save_end_ms": 8922.036990999914,
+      "complete_ms": 8922.045592000359,
+      "generation_id": "badd6a4c-88c3-4659-b437-e54248073af6"
+    },
+    {
+      "phase": "measured",
+      "index": 108,
+      "product_id": "pool-4cce6d5061a84d2086f97cf11392ce00",
+      "success": true,
+      "checkout_ms": 8913.351033999788,
+      "checkin_ms": 8921.187773001293,
+      "inference_start_ms": 8171.877924,
+      "inference_end_ms": 8910.664156999701,
+      "save_start_ms": 8910.698509000213,
+      "save_end_ms": 8921.311941001477,
+      "complete_ms": 8921.33231600019,
+      "generation_id": "f7ae931d-2e5d-413f-be91-3ca05d67ab43"
+    },
+    {
+      "phase": "measured",
+      "index": 109,
+      "product_id": "pool-9ab6db0845d84c05813055a970dd71d6",
+      "success": true,
+      "checkout_ms": 8913.962456001173,
+      "checkin_ms": 8921.369378000236,
+      "inference_start_ms": 8172.246672002075,
+      "inference_end_ms": 8911.326773999463,
+      "save_start_ms": 8911.356099000841,
+      "save_end_ms": 8921.998049001559,
+      "complete_ms": 8922.013217001222,
+      "generation_id": "3c1522de-b987-464b-87bd-0b529d21d4f7"
+    },
+    {
+      "phase": "measured",
+      "index": 110,
+      "product_id": "pool-d4f706b7c9814aefb12ddb95245fa8ee",
+      "success": true,
+      "checkout_ms": 8914.222023999173,
+      "checkin_ms": 8921.42128300111,
+      "inference_start_ms": 8175.400497999362,
+      "inference_end_ms": 8911.978570999054,
+      "save_start_ms": 8912.009476000094,
+      "save_end_ms": 8922.064269001567,
+      "complete_ms": 8922.07039799905,
+      "generation_id": "2b9594fe-6bff-4ac3-be6f-874cffd27745"
+    },
+    {
+      "phase": "measured",
+      "index": 111,
+      "product_id": "pool-d175cda900984710a30fd88da9e29615",
+      "success": true,
+      "checkout_ms": 8919.428655000956,
+      "checkin_ms": 8924.10024199853,
+      "inference_start_ms": 8176.1162980001245,
+      "inference_end_ms": 8912.768414000311,
+      "save_start_ms": 8912.811704001797,
+      "save_end_ms": 8924.315419000777,
+      "complete_ms": 8924.329565001244,
+      "generation_id": "1084411c-89ac-4df2-905a-5edbcef801e1"
+    },
+    {
+      "phase": "measured",
+      "index": 112,
+      "product_id": "pool-06ecb5be80d44ea68a246aff5010a001",
+      "success": true,
+      "checkout_ms": 9359.941564001929,
+      "checkin_ms": 9365.603783000552,
+      "inference_start_ms": 8648.082301999239,
+      "inference_end_ms": 9359.431067001424,
+      "save_start_ms": 9359.496567998576,
+      "save_end_ms": 9365.640045998589,
+      "complete_ms": 9365.66352400041,
+      "generation_id": "06153821-bea2-4d6f-a328-19b126c3f9f2"
+    },
+    {
+      "phase": "measured",
+      "index": 113,
+      "product_id": "pool-aa563e2d9dc34adabc3edd11c9b09334",
+      "success": true,
+      "checkout_ms": 9424.589677000768,
+      "checkin_ms": 9428.638600998966,
+      "inference_start_ms": 8721.22206000131,
+      "inference_end_ms": 9422.722534000059,
+      "save_start_ms": 9422.772914000234,
+      "save_end_ms": 9428.674496000895,
+      "complete_ms": 9428.697068000474,
+      "generation_id": "a4472969-5dd6-46c9-b369-355145cb1f15"
+    },
+    {
+      "phase": "measured",
+      "index": 114,
+      "product_id": "pool-c52e916c9bf2492cb27fd7841da9a8bd",
+      "success": true,
+      "checkout_ms": 9424.912278002012,
+      "checkin_ms": 9431.05131899938,
+      "inference_start_ms": 8723.908406998817,
+      "inference_end_ms": 9423.84730699996,
+      "save_start_ms": 9423.884025000007,
+      "save_end_ms": 9431.109515000571,
+      "complete_ms": 9431.124398000975,
+      "generation_id": "782dcff5-5e1f-484a-b91e-ddd5ff422a23"
+    },
+    {
+      "phase": "measured",
+      "index": 115,
+      "product_id": "pool-04ab2dfbb6b040eea75c45a2e312dd59",
+      "success": true,
+      "checkout_ms": 9425.173044000985,
+      "checkin_ms": 9431.07947899989,
+      "inference_start_ms": 8724.941091000801,
+      "inference_end_ms": 9424.225482998736,
+      "save_start_ms": 9424.257580001722,
+      "save_end_ms": 9431.144438000047,
+      "complete_ms": 9431.151980999857,
+      "generation_id": "8d2f487f-0ac9-43ef-b973-dc5b6bfdae09"
+    },
+    {
+      "phase": "measured",
+      "index": 116,
+      "product_id": "pool-39a4a5097ff142bf8f384f87f0bda6bf",
+      "success": true,
+      "checkout_ms": 9482.578911000019,
+      "checkin_ms": 9485.658076999243,
+      "inference_start_ms": 8825.667371002055,
+      "inference_end_ms": 9482.105032999243,
+      "save_start_ms": 9482.15510099908,
+      "save_end_ms": 9485.694340000919,
+      "complete_ms": 9485.718381998595,
+      "generation_id": "453039db-7ad4-4589-8908-54f937061151"
+    },
+    {
+      "phase": "measured",
+      "index": 117,
+      "product_id": "pool-7ba3053c52f74e2e841182c9fe064396",
+      "success": true,
+      "checkout_ms": 9499.779320998641,
+      "checkin_ms": 9503.148291998514,
+      "inference_start_ms": 8843.241500999284,
+      "inference_end_ms": 9496.484593000787,
+      "save_start_ms": 9496.547552000266,
+      "save_end_ms": 9503.187171001628,
+      "complete_ms": 9503.21362700197,
+      "generation_id": "230bb39e-6ada-40b7-b55b-b63c5cb8e842"
+    },
+    {
+      "phase": "measured",
+      "index": 118,
+      "product_id": "pool-5a253b42821c4ac18aced9cb54066ae1",
+      "success": true,
+      "checkout_ms": 9500.10239599942,
+      "checkin_ms": 9504.520365000644,
+      "inference_start_ms": 8844.486516998586,
+      "inference_end_ms": 9497.592601001088,
+      "save_start_ms": 9497.632062000775,
+      "save_end_ms": 9504.743067998788,
+      "complete_ms": 9504.75082399862,
+      "generation_id": "3ae1b77f-dfd2-4cfb-a2df-c330ddd67236"
+    },
+    {
+      "phase": "measured",
+      "index": 119,
+      "product_id": "pool-605f1afc26de4a10a9b1b55f4c4c2350",
+      "success": true,
+      "checkout_ms": 9500.376094001695,
+      "checkin_ms": 9504.350325001724,
+      "inference_start_ms": 8846.99900600026,
+      "inference_end_ms": 9498.046249002073,
+      "save_start_ms": 9498.081033001654,
+      "save_end_ms": 9504.591419001372,
+      "complete_ms": 9504.615949001163,
+      "generation_id": "aefa2639-f41f-4f10-9a83-bdeacee6a34e"
+    },
+    {
+      "phase": "measured",
+      "index": 120,
+      "product_id": "pool-49068bf5eb764ea7a2a8bba74982c704",
+      "success": true,
+      "checkout_ms": 9500.651484999253,
+      "checkin_ms": 9504.39565600027,
+      "inference_start_ms": 8847.751855999377,
+      "inference_end_ms": 9498.772864000784,
+      "save_start_ms": 9498.806075000175,
+      "save_end_ms": 9504.674478001107,
+      "complete_ms": 9504.683568000473,
+      "generation_id": "b5f85936-429b-4a34-b97c-89974b3f6cb2"
+    },
+    {
+      "phase": "measured",
+      "index": 121,
+      "product_id": "pool-4613e318a2db40b591b1a1b0962069a4",
+      "success": true,
+      "checkout_ms": 9501.184814998851,
+      "checkin_ms": 9504.43243799964,
+      "inference_start_ms": 8850.355865000893,
+      "inference_end_ms": 9499.445740999363,
+      "save_start_ms": 9499.4781839996,
+      "save_end_ms": 9504.705252998974,
+      "complete_ms": 9504.712817000836,
+      "generation_id": "59184703-57bb-48e8-bfc2-815929b37316"
+    },
+    {
+      "phase": "measured",
+      "index": 122,
+      "product_id": "pool-7c104f4cb92541918c72b6b2a03dce13",
+      "success": true,
+      "checkout_ms": 9523.618622999493,
+      "checkin_ms": 9528.771424000297,
+      "inference_start_ms": 8918.883214999369,
+      "inference_end_ms": 9519.545010000002,
+      "save_start_ms": 9519.590930001868,
+      "save_end_ms": 9528.805426001782,
+      "complete_ms": 9528.829039001721,
+      "generation_id": "c8250f73-edbe-406d-ba08-bdec755d4181"
+    },
+    {
+      "phase": "measured",
+      "index": 123,
+      "product_id": "pool-e81f339992f3437f986406ef2615adcf",
+      "success": true,
+      "checkout_ms": 9524.00877800028,
+      "checkin_ms": 9529.9280299987,
+      "inference_start_ms": 8921.486584000377,
+      "inference_end_ms": 9520.586115999322,
+      "save_start_ms": 9520.620761999453,
+      "save_end_ms": 9530.024586001673,
+      "complete_ms": 9530.040877998545,
+      "generation_id": "09d4c7a4-41e8-4917-99f5-cc2cb873a79c"
+    },
+    {
+      "phase": "measured",
+      "index": 124,
+      "product_id": "pool-c6c2c97f791a4dcfb8ba1a6bc98ca624",
+      "success": true,
+      "checkout_ms": 9524.265109001135,
+      "checkin_ms": 9529.954767000163,
+      "inference_start_ms": 8922.121546002018,
+      "inference_end_ms": 9521.036496000306,
+      "save_start_ms": 9521.06852200086,
+      "save_end_ms": 9530.060329001572,
+      "complete_ms": 9530.067693998717,
+      "generation_id": "f678fc7d-86ed-45b9-abdb-69d33446ffbe"
+    },
+    {
+      "phase": "measured",
+      "index": 125,
+      "product_id": "pool-34e1b67a87884694a17dd18c79321b76",
+      "success": true,
+      "checkout_ms": 9524.709936998988,
+      "checkin_ms": 9529.975773999467,
+      "inference_start_ms": 8922.804926998651,
+      "inference_end_ms": 9522.146997001983,
+      "save_start_ms": 9522.17789399947,
+      "save_end_ms": 9530.081521999819,
+      "complete_ms": 9530.087937000644,
+      "generation_id": "b8c86fc8-03af-4743-9441-e40f5caae77c"
+    },
+    {
+      "phase": "measured",
+      "index": 126,
+      "product_id": "pool-dff3265e06d149f19564f27abc6c937c",
+      "success": true,
+      "checkout_ms": 9524.969805999717,
+      "checkin_ms": 9529.994301999977,
+      "inference_start_ms": 8923.261900999933,
+      "inference_end_ms": 9522.6162450017,
+      "save_start_ms": 9522.647294001217,
+      "save_end_ms": 9530.101377000392,
+      "complete_ms": 9530.107162001514,
+      "generation_id": "eec6aeb6-c438-41fd-bbba-4b98a3699040"
+    },
+    {
+      "phase": "measured",
+      "index": 127,
+      "product_id": "pool-6fc7c80a95074fbeac9970fdfa707ca1",
+      "success": true,
+      "checkout_ms": 9529.472663998604,
+      "checkin_ms": 9531.890050999209,
+      "inference_start_ms": 8924.662303001242,
+      "inference_end_ms": 9523.049513001752,
+      "save_start_ms": 9523.078692000126,
+      "save_end_ms": 9531.957406001311,
+      "complete_ms": 9531.97018100036,
+      "generation_id": "e5b4c85f-a122-47e1-b970-a9ff0063d26a"
+    }
+  ],
+  "pool_events": [
+    {
+      "event": "checkout",
+      "request_id": "pool-3f75a93de19f40aaae445ace739e677f",
+      "elapsed_ms": 792.4673230008921,
+      "active_owners": 1,
+      "other_inferences_active": 15
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-3f75a93de19f40aaae445ace739e677f",
+      "elapsed_ms": 800.7623349985806,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-2ca79ae4df36417ca819a2c5b4a9e9af",
+      "elapsed_ms": 806.0216720004973,
+      "active_owners": 1,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-231a902f51d142adbee56782f28c4e37",
+      "elapsed_ms": 825.3651019986137,
+      "active_owners": 2,
+      "other_inferences_active": 8
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-2ca79ae4df36417ca819a2c5b4a9e9af",
+      "elapsed_ms": 825.7493919991248,
+      "active_owners": 1
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-ae3c55a3aed845089a57ac55d05efd3d",
+      "elapsed_ms": 830.9114319999935,
+      "active_owners": 2,
+      "other_inferences_active": 1
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-101ad863c1ba4eb9ad8dbfa3a2aeca5a",
+      "elapsed_ms": 831.2130759986758,
+      "active_owners": 3,
+      "other_inferences_active": 1
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-f66b621658a3498f8863f8b34a2dabda",
+      "elapsed_ms": 831.5032749997044,
+      "active_owners": 4,
+      "other_inferences_active": 1
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-9769ec5cde5a4030a7dc262df4931fbb",
+      "elapsed_ms": 832.0587580019492,
+      "active_owners": 5,
+      "other_inferences_active": 1
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-cc6d8839d05b44cea2f683329006fb33",
+      "elapsed_ms": 832.8681710008823,
+      "active_owners": 6,
+      "other_inferences_active": 2
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-fcba72ad5efb41b6a3f16e2152409bfe",
+      "elapsed_ms": 833.3539310006017,
+      "active_owners": 7,
+      "other_inferences_active": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-231a902f51d142adbee56782f28c4e37",
+      "elapsed_ms": 836.3391790007881,
+      "active_owners": 6
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-4db5e63bba49401f8626a522c310e2b7",
+      "elapsed_ms": 837.1638610005903,
+      "active_owners": 7,
+      "other_inferences_active": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-fcba72ad5efb41b6a3f16e2152409bfe",
+      "elapsed_ms": 840.4236470014439,
+      "active_owners": 6
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-f66b621658a3498f8863f8b34a2dabda",
+      "elapsed_ms": 840.6406889989739,
+      "active_owners": 5
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-ae3c55a3aed845089a57ac55d05efd3d",
+      "elapsed_ms": 840.6704010012618,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-101ad863c1ba4eb9ad8dbfa3a2aeca5a",
+      "elapsed_ms": 840.9979470015969,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-cc6d8839d05b44cea2f683329006fb33",
+      "elapsed_ms": 841.0264359990833,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-9769ec5cde5a4030a7dc262df4931fbb",
+      "elapsed_ms": 841.0476460012433,
+      "active_owners": 1
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-0fb8e5bc7b8040ed90951bca3e3db39b",
+      "elapsed_ms": 841.90071500052,
+      "active_owners": 2,
+      "other_inferences_active": 4
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-f0ef71d154e441fa84b25ce46975d0a6",
+      "elapsed_ms": 843.1776590005029,
+      "active_owners": 3,
+      "other_inferences_active": 6
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-1fd0af2857b74dcabea8fe8836aa16f4",
+      "elapsed_ms": 843.4847589996934,
+      "active_owners": 4,
+      "other_inferences_active": 6
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-bf728f58f0424f3d8a71532add3d1b64",
+      "elapsed_ms": 845.0843350001378,
+      "active_owners": 5,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-742e8634472c47e69dc609703b4e364a",
+      "elapsed_ms": 845.3654709992406,
+      "active_owners": 6,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-d7afab501dc0472796e81b1be99db7c5",
+      "elapsed_ms": 845.661924999149,
+      "active_owners": 7,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-4db5e63bba49401f8626a522c310e2b7",
+      "elapsed_ms": 846.3414440011547,
+      "active_owners": 6
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-0fb8e5bc7b8040ed90951bca3e3db39b",
+      "elapsed_ms": 850.2391910005827,
+      "active_owners": 5
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-f0ef71d154e441fa84b25ce46975d0a6",
+      "elapsed_ms": 850.9115029992245,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-bf728f58f0424f3d8a71532add3d1b64",
+      "elapsed_ms": 853.038151999499,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-1fd0af2857b74dcabea8fe8836aa16f4",
+      "elapsed_ms": 853.0715470005816,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-d7afab501dc0472796e81b1be99db7c5",
+      "elapsed_ms": 853.4449110011337,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-742e8634472c47e69dc609703b4e364a",
+      "elapsed_ms": 853.5450839990517,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-91b0c37f90444e94bb00d646805faec7",
+      "elapsed_ms": 1516.1166309990222,
+      "active_owners": 1,
+      "other_inferences_active": 15
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-91b0c37f90444e94bb00d646805faec7",
+      "elapsed_ms": 1524.492635999195,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-1db98a07c1a9440e953082c60400ec18",
+      "elapsed_ms": 1531.79011300017,
+      "active_owners": 1,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-398996f9317c4b9c99f9a0ed4c141083",
+      "elapsed_ms": 1532.4563260001014,
+      "active_owners": 2,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-1db98a07c1a9440e953082c60400ec18",
+      "elapsed_ms": 1535.30745000171,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-398996f9317c4b9c99f9a0ed4c141083",
+      "elapsed_ms": 1536.3202250009635,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-278abdca2c9f4634a2288131a0dc09d0",
+      "elapsed_ms": 1567.3809940017236,
+      "active_owners": 1,
+      "other_inferences_active": 7
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-06d668bf8e50430b958f0294bb8d524f",
+      "elapsed_ms": 1568.1016749986156,
+      "active_owners": 2,
+      "other_inferences_active": 7
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-c5182d1b3b5b4f19b0173c2c845dae1b",
+      "elapsed_ms": 1568.5722950001946,
+      "active_owners": 3,
+      "other_inferences_active": 7
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-48779f308a0a4d9eaef5aa9ed9b6a9e7",
+      "elapsed_ms": 1568.9846929999476,
+      "active_owners": 4,
+      "other_inferences_active": 7
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-7b8d0ddbb4c24c1985cf77750a4f0894",
+      "elapsed_ms": 1569.9447020015214,
+      "active_owners": 5,
+      "other_inferences_active": 7
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-278abdca2c9f4634a2288131a0dc09d0",
+      "elapsed_ms": 1577.1110109999427,
+      "active_owners": 4
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-0e1b6e41e4774414a3219d058ce6376d",
+      "elapsed_ms": 1577.3777370013704,
+      "active_owners": 5,
+      "other_inferences_active": 0
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-c5182d1b3b5b4f19b0173c2c845dae1b",
+      "elapsed_ms": 1582.3953809995146,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-06d668bf8e50430b958f0294bb8d524f",
+      "elapsed_ms": 1582.4309769996034,
+      "active_owners": 3
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-bf3c63652dd5484a82b7e8631603f459",
+      "elapsed_ms": 1582.7703360009764,
+      "active_owners": 4,
+      "other_inferences_active": 0
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-7b8d0ddbb4c24c1985cf77750a4f0894",
+      "elapsed_ms": 1583.1179369997699,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-48779f308a0a4d9eaef5aa9ed9b6a9e7",
+      "elapsed_ms": 1583.1458440006827,
+      "active_owners": 2
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-76b101e7ccc4418cade8aff1e74323d1",
+      "elapsed_ms": 1583.3320109995839,
+      "active_owners": 3,
+      "other_inferences_active": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-3c6bda22e4144ef8a61356f9da05e229",
+      "elapsed_ms": 1583.632016001502,
+      "active_owners": 4,
+      "other_inferences_active": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-e426efc0ca2a48108e278a583f17225b",
+      "elapsed_ms": 1584.0404570008104,
+      "active_owners": 5,
+      "other_inferences_active": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-0ca79e9995f64f83b4e419b309ba3735",
+      "elapsed_ms": 1584.3118150005466,
+      "active_owners": 6,
+      "other_inferences_active": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-2291dd6faabb49b9829b00887645aaf3",
+      "elapsed_ms": 1584.5550349986297,
+      "active_owners": 7,
+      "other_inferences_active": 0
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-0e1b6e41e4774414a3219d058ce6376d",
+      "elapsed_ms": 1584.9536079986137,
+      "active_owners": 6
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-767c3b006ce943e7966ede8aba1e1c06",
+      "elapsed_ms": 1585.5340529997193,
+      "active_owners": 7,
+      "other_inferences_active": 0
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-bf3c63652dd5484a82b7e8631603f459",
+      "elapsed_ms": 1587.521706998814,
+      "active_owners": 6
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-76b101e7ccc4418cade8aff1e74323d1",
+      "elapsed_ms": 1588.6473520004074,
+      "active_owners": 5
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-767c3b006ce943e7966ede8aba1e1c06",
+      "elapsed_ms": 1588.673029000347,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-3c6bda22e4144ef8a61356f9da05e229",
+      "elapsed_ms": 1588.7753649985825,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-0ca79e9995f64f83b4e419b309ba3735",
+      "elapsed_ms": 1588.7973079989024,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-e426efc0ca2a48108e278a583f17225b",
+      "elapsed_ms": 1588.8158699999622,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-2291dd6faabb49b9829b00887645aaf3",
+      "elapsed_ms": 1588.995475001866,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-3b00f691c4e14ffeb15a23b6ae2ac482",
+      "elapsed_ms": 4305.301642998529,
+      "active_owners": 1,
+      "other_inferences_active": 15
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-3b00f691c4e14ffeb15a23b6ae2ac482",
+      "elapsed_ms": 4320.814910999616,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-10dde7a75e254fa8916a23c848767fef",
+      "elapsed_ms": 4354.777180000383,
+      "active_owners": 1,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-56e4e02345094023b65c82a3bc4dd238",
+      "elapsed_ms": 4355.474161999155,
+      "active_owners": 2,
+      "other_inferences_active": 8
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-55f6a7347f7d49909dff123fc1a91b91",
+      "elapsed_ms": 4355.742158000794,
+      "active_owners": 3,
+      "other_inferences_active": 8
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-03c867cdd9bf47e8be619e90c058ad10",
+      "elapsed_ms": 4355.985178000992,
+      "active_owners": 4,
+      "other_inferences_active": 8
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-735ba79ef817401c989f8e3968601ffe",
+      "elapsed_ms": 4356.66572899936,
+      "active_owners": 5,
+      "other_inferences_active": 8
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-55f6a7347f7d49909dff123fc1a91b91",
+      "elapsed_ms": 4362.860178000119,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-56e4e02345094023b65c82a3bc4dd238",
+      "elapsed_ms": 4362.892129000102,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-10dde7a75e254fa8916a23c848767fef",
+      "elapsed_ms": 4362.913537999702,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-03c867cdd9bf47e8be619e90c058ad10",
+      "elapsed_ms": 4362.933274998795,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-735ba79ef817401c989f8e3968601ffe",
+      "elapsed_ms": 4362.951806000638,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-05b6059734e7466d913c2579268410e5",
+      "elapsed_ms": 4363.108904999535,
+      "active_owners": 1,
+      "other_inferences_active": 8
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-a86359227d8d4a76831d480465d0f964",
+      "elapsed_ms": 4365.430840000045,
+      "active_owners": 2,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-9822e7353faa47ea936bccbce4f5a16c",
+      "elapsed_ms": 4365.863587001513,
+      "active_owners": 3,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-05b6059734e7466d913c2579268410e5",
+      "elapsed_ms": 4370.791293000366,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-9822e7353faa47ea936bccbce4f5a16c",
+      "elapsed_ms": 4372.003319000214,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-a86359227d8d4a76831d480465d0f964",
+      "elapsed_ms": 4372.148840000591,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-246c9ff68f4b467d8e119abebd179a9d",
+      "elapsed_ms": 4387.337852000201,
+      "active_owners": 1,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-dd00a042ed5d47b19810b7ebad848868",
+      "elapsed_ms": 4388.152690000425,
+      "active_owners": 2,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-142e533649164a51916ca08902a5b416",
+      "elapsed_ms": 4388.478815999406,
+      "active_owners": 3,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-424e52577c8d4384b83cbe883bede2a8",
+      "elapsed_ms": 4388.730980001128,
+      "active_owners": 4,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-976efdb6e23049f2a63af30fbf242263",
+      "elapsed_ms": 4389.1839450006955,
+      "active_owners": 5,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-246c9ff68f4b467d8e119abebd179a9d",
+      "elapsed_ms": 4393.269143001817,
+      "active_owners": 4
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-53613c6f57b546639c74da96aa114097",
+      "elapsed_ms": 4396.301709999534,
+      "active_owners": 5,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-dd00a042ed5d47b19810b7ebad848868",
+      "elapsed_ms": 4396.769344999484,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-976efdb6e23049f2a63af30fbf242263",
+      "elapsed_ms": 4396.79766900008,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-424e52577c8d4384b83cbe883bede2a8",
+      "elapsed_ms": 4396.818501998496,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-142e533649164a51916ca08902a5b416",
+      "elapsed_ms": 4396.837845000846,
+      "active_owners": 1
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-7f70a34503ff4cbeb094a8dba004b6f0",
+      "elapsed_ms": 4397.038866001822,
+      "active_owners": 2,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-53613c6f57b546639c74da96aa114097",
+      "elapsed_ms": 4403.151270998933,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-7f70a34503ff4cbeb094a8dba004b6f0",
+      "elapsed_ms": 4405.604610001319,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-374ce38ac16547d8a8b5066cef9a5dde",
+      "elapsed_ms": 5045.042171001114,
+      "active_owners": 1,
+      "other_inferences_active": 15
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-374ce38ac16547d8a8b5066cef9a5dde",
+      "elapsed_ms": 5051.800088000164,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-9c44b27449db4912895691f2959f83ac",
+      "elapsed_ms": 5059.5228070014855,
+      "active_owners": 1,
+      "other_inferences_active": 14
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-916514e3cc3e42748d98276598a84bc6",
+      "elapsed_ms": 5060.0644090009155,
+      "active_owners": 2,
+      "other_inferences_active": 14
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-9c44b27449db4912895691f2959f83ac",
+      "elapsed_ms": 5062.097761001496,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-916514e3cc3e42748d98276598a84bc6",
+      "elapsed_ms": 5063.257952999265,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-171648b446044cf3900ab20d8fde8504",
+      "elapsed_ms": 5100.1293000008445,
+      "active_owners": 1,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-7f2941407606434bae9132a41dbca9a7",
+      "elapsed_ms": 5100.858866000635,
+      "active_owners": 2,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-8a0cf738b9d94f199c702ed03879bf21",
+      "elapsed_ms": 5101.161997001327,
+      "active_owners": 3,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-5329600b76524703bc78c7a8575ab583",
+      "elapsed_ms": 5101.557967998815,
+      "active_owners": 4,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-e20e067b798641c1b3cffa46758dcbee",
+      "elapsed_ms": 5101.8272080000315,
+      "active_owners": 5,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-171648b446044cf3900ab20d8fde8504",
+      "elapsed_ms": 5107.02096499881,
+      "active_owners": 4
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-98a875cfb95e47d7b00cce1bceceaaf7",
+      "elapsed_ms": 5107.688517000497,
+      "active_owners": 5,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-e20e067b798641c1b3cffa46758dcbee",
+      "elapsed_ms": 5109.873592999065,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-5329600b76524703bc78c7a8575ab583",
+      "elapsed_ms": 5110.077862002072,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-8a0cf738b9d94f199c702ed03879bf21",
+      "elapsed_ms": 5110.107928001526,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-7f2941407606434bae9132a41dbca9a7",
+      "elapsed_ms": 5110.13059600009,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-98a875cfb95e47d7b00cce1bceceaaf7",
+      "elapsed_ms": 5112.745392001671,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-be95400091da4503b0b1f081e6569d49",
+      "elapsed_ms": 5132.098725000105,
+      "active_owners": 1,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-8feca725ce984d4d8e1afb9efdffafd4",
+      "elapsed_ms": 5132.914981000795,
+      "active_owners": 2,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-72051d27922641949b5fb99e3741a2df",
+      "elapsed_ms": 5133.2735950018105,
+      "active_owners": 3,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-86d931a20c124c509f7b251caacf667e",
+      "elapsed_ms": 5133.540277998691,
+      "active_owners": 4,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-0a4c87e098b1407eb35b05784b80d5e2",
+      "elapsed_ms": 5133.989810001367,
+      "active_owners": 5,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-72051d27922641949b5fb99e3741a2df",
+      "elapsed_ms": 5138.234586000181,
+      "active_owners": 4
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-f3672e4c8420477290decf8568b5b390",
+      "elapsed_ms": 5141.102867000882,
+      "active_owners": 5,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-2ece579a8e56488095d17ddb9faa1344",
+      "elapsed_ms": 5141.598034999333,
+      "active_owners": 6,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-86d931a20c124c509f7b251caacf667e",
+      "elapsed_ms": 5142.350958998577,
+      "active_owners": 5
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-0a4c87e098b1407eb35b05784b80d5e2",
+      "elapsed_ms": 5142.3811620006745,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-8feca725ce984d4d8e1afb9efdffafd4",
+      "elapsed_ms": 5142.404447000445,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-be95400091da4503b0b1f081e6569d49",
+      "elapsed_ms": 5142.4314040014,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-f3672e4c8420477290decf8568b5b390",
+      "elapsed_ms": 5147.074429998611,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-2ece579a8e56488095d17ddb9faa1344",
+      "elapsed_ms": 5149.997496999276,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-90ec54efe0cc430e845bb7b69061ba2b",
+      "elapsed_ms": 5760.715616001107,
+      "active_owners": 1,
+      "other_inferences_active": 15
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-90ec54efe0cc430e845bb7b69061ba2b",
+      "elapsed_ms": 5767.802289999963,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-6f31b8b240af4b48a37b6cbbbc5bfa50",
+      "elapsed_ms": 5791.758290000871,
+      "active_owners": 1,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-ea6ee66529c74ea2878086e79bbfacd1",
+      "elapsed_ms": 5792.224010001519,
+      "active_owners": 2,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-72d8d9dc9fe94d7f890e1e39427e356c",
+      "elapsed_ms": 5792.546292999759,
+      "active_owners": 3,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-6f31b8b240af4b48a37b6cbbbc5bfa50",
+      "elapsed_ms": 5796.5172289987095,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-72d8d9dc9fe94d7f890e1e39427e356c",
+      "elapsed_ms": 5798.952338998788,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-ea6ee66529c74ea2878086e79bbfacd1",
+      "elapsed_ms": 5799.090087999502,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-d7588e6f06904214b1102f8b6624291f",
+      "elapsed_ms": 5820.335389998945,
+      "active_owners": 1,
+      "other_inferences_active": 14
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-bb0e80f5be78496fa381eb7922ccaed3",
+      "elapsed_ms": 5820.689984000637,
+      "active_owners": 2,
+      "other_inferences_active": 14
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-bb0e80f5be78496fa381eb7922ccaed3",
+      "elapsed_ms": 5826.229924001382,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-d7588e6f06904214b1102f8b6624291f",
+      "elapsed_ms": 5828.673235999304,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-5f18bf6517de404880cffb5f6310517d",
+      "elapsed_ms": 5888.715536999371,
+      "active_owners": 1,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-1b86d3cb674e4d1880e93b190b4e3adf",
+      "elapsed_ms": 5889.046787000552,
+      "active_owners": 2,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-44a85f8872f6433ab8f0198ae063c033",
+      "elapsed_ms": 5889.310563001345,
+      "active_owners": 3,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-a0e156f27bb64fcd8f10834a8bd332f4",
+      "elapsed_ms": 5889.585470999009,
+      "active_owners": 4,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-77f135694ad947e7a0a6eeb513ce9110",
+      "elapsed_ms": 5889.832513999863,
+      "active_owners": 5,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-5f18bf6517de404880cffb5f6310517d",
+      "elapsed_ms": 5892.909753001732,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-1b86d3cb674e4d1880e93b190b4e3adf",
+      "elapsed_ms": 5895.7339039989165,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-a0e156f27bb64fcd8f10834a8bd332f4",
+      "elapsed_ms": 5895.763142998476,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-77f135694ad947e7a0a6eeb513ce9110",
+      "elapsed_ms": 5895.783046998986,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-44a85f8872f6433ab8f0198ae063c033",
+      "elapsed_ms": 5895.954319999873,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-beecc10ff4484d69994db3d20b3f9f03",
+      "elapsed_ms": 5939.260802999343,
+      "active_owners": 1,
+      "other_inferences_active": 12
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-9e24c4a59dca42149abd34c0d73fc4ad",
+      "elapsed_ms": 5939.945512000122,
+      "active_owners": 2,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-d1260678f9cb4b7eafbf62967c9ba22e",
+      "elapsed_ms": 5940.216183000302,
+      "active_owners": 3,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-d9b7fce319a14eebabfb1876a8e7b181",
+      "elapsed_ms": 5940.517440001713,
+      "active_owners": 4,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-caa1a48cd3e048f79b6017dce4b27706",
+      "elapsed_ms": 5940.863564999745,
+      "active_owners": 5,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-beecc10ff4484d69994db3d20b3f9f03",
+      "elapsed_ms": 5944.119468000281,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-d1260678f9cb4b7eafbf62967c9ba22e",
+      "elapsed_ms": 5945.490868001798,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-d9b7fce319a14eebabfb1876a8e7b181",
+      "elapsed_ms": 5945.520125998883,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-caa1a48cd3e048f79b6017dce4b27706",
+      "elapsed_ms": 5945.541550001508,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-9e24c4a59dca42149abd34c0d73fc4ad",
+      "elapsed_ms": 5945.561268999882,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-1d5ba48e7032422aaaca9e313e9bb18f",
+      "elapsed_ms": 6475.542273001338,
+      "active_owners": 1,
+      "other_inferences_active": 15
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-1d5ba48e7032422aaaca9e313e9bb18f",
+      "elapsed_ms": 6480.580439001642,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-451099e6112047158e0badb56665c4b3",
+      "elapsed_ms": 6490.55837600099,
+      "active_owners": 1,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-143deac59bf741c18160c15824cfa984",
+      "elapsed_ms": 6490.875813000457,
+      "active_owners": 2,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-b69777e1f82c4ec1ab04648191ce6c82",
+      "elapsed_ms": 6491.132654999092,
+      "active_owners": 3,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-451099e6112047158e0badb56665c4b3",
+      "elapsed_ms": 6494.117573001859,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-143deac59bf741c18160c15824cfa984",
+      "elapsed_ms": 6496.578927999508,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-b69777e1f82c4ec1ab04648191ce6c82",
+      "elapsed_ms": 6496.608782999829,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-05f665240db7475187c67da67f111b3e",
+      "elapsed_ms": 6596.383969001181,
+      "active_owners": 1,
+      "other_inferences_active": 14
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-f5f7b181cac74e1fb932ce6c241bbf5b",
+      "elapsed_ms": 6597.443332000694,
+      "active_owners": 2,
+      "other_inferences_active": 14
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-05f665240db7475187c67da67f111b3e",
+      "elapsed_ms": 6605.575975001557,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-f5f7b181cac74e1fb932ce6c241bbf5b",
+      "elapsed_ms": 6608.640807000484,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-eb83f800c4ce4e8fa561351ae87c77c3",
+      "elapsed_ms": 6625.092971000413,
+      "active_owners": 1,
+      "other_inferences_active": 12
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-222387a4aaa1421a82ad7dceac6dea3a",
+      "elapsed_ms": 6626.111663001211,
+      "active_owners": 2,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-88bbb0cee3cc4b71bcb0c1a7c541dffc",
+      "elapsed_ms": 6626.517371998489,
+      "active_owners": 3,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-97c57e860d4d41babf5d834dc90cb297",
+      "elapsed_ms": 6626.9021990010515,
+      "active_owners": 4,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-5d178d24751a4ad7a8c1b032487cbf64",
+      "elapsed_ms": 6627.396334999503,
+      "active_owners": 5,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-eb83f800c4ce4e8fa561351ae87c77c3",
+      "elapsed_ms": 6633.054375000938,
+      "active_owners": 4
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-94cdf3e477a8417a9c7393993a1b758b",
+      "elapsed_ms": 6633.780935000686,
+      "active_owners": 5,
+      "other_inferences_active": 7
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-222387a4aaa1421a82ad7dceac6dea3a",
+      "elapsed_ms": 6634.449291999772,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-88bbb0cee3cc4b71bcb0c1a7c541dffc",
+      "elapsed_ms": 6634.488554002019,
+      "active_owners": 3
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-39bcf5b8350b42f189bfbe83b30de610",
+      "elapsed_ms": 6635.902988000453,
+      "active_owners": 4,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-3be5e8c65167499ba89436addc3c7cf0",
+      "elapsed_ms": 6636.208728999918,
+      "active_owners": 5,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-5d178d24751a4ad7a8c1b032487cbf64",
+      "elapsed_ms": 6642.034011998476,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-97c57e860d4d41babf5d834dc90cb297",
+      "elapsed_ms": 6642.067800999939,
+      "active_owners": 3
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-b2454db76dd149fb8e44d9e25bdc74eb",
+      "elapsed_ms": 6642.478793000919,
+      "active_owners": 4,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-94cdf3e477a8417a9c7393993a1b758b",
+      "elapsed_ms": 6642.998514998908,
+      "active_owners": 3
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-a15c359f06b54cb8b27c2b783e280f89",
+      "elapsed_ms": 6644.356419001269,
+      "active_owners": 4,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-39bcf5b8350b42f189bfbe83b30de610",
+      "elapsed_ms": 6645.887357000902,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-3be5e8c65167499ba89436addc3c7cf0",
+      "elapsed_ms": 6645.921364000969,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-b2454db76dd149fb8e44d9e25bdc74eb",
+      "elapsed_ms": 6649.02493900081,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-a15c359f06b54cb8b27c2b783e280f89",
+      "elapsed_ms": 6651.259391001076,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-8297631248794045a81b3360e0df0b05",
+      "elapsed_ms": 7189.3224129999,
+      "active_owners": 1,
+      "other_inferences_active": 15
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-8297631248794045a81b3360e0df0b05",
+      "elapsed_ms": 7195.776404998469,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-88d5a57806704848ba072429b61f017a",
+      "elapsed_ms": 7240.625275000639,
+      "active_owners": 1,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-162a9100b6b84f40ad00ca86536f3c10",
+      "elapsed_ms": 7240.951956999197,
+      "active_owners": 2,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-6bf537951e224927b4f6f4af8e897944",
+      "elapsed_ms": 7241.229350998765,
+      "active_owners": 3,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-88d5a57806704848ba072429b61f017a",
+      "elapsed_ms": 7244.689751001715,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-6bf537951e224927b4f6f4af8e897944",
+      "elapsed_ms": 7247.121552998578,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-162a9100b6b84f40ad00ca86536f3c10",
+      "elapsed_ms": 7247.19950600047,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-d4d8b216668641dcafd7c638e3b996d4",
+      "elapsed_ms": 7367.106276000413,
+      "active_owners": 1,
+      "other_inferences_active": 14
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-b43fc427af3449e586a5a6cdb6957df8",
+      "elapsed_ms": 7367.6283530003275,
+      "active_owners": 2,
+      "other_inferences_active": 14
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-d4d8b216668641dcafd7c638e3b996d4",
+      "elapsed_ms": 7373.594273998606,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-b43fc427af3449e586a5a6cdb6957df8",
+      "elapsed_ms": 7377.553459999035,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-453a98a20901445b91fbeabc9db24bcc",
+      "elapsed_ms": 7379.857791001996,
+      "active_owners": 1,
+      "other_inferences_active": 12
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-1c22a0352461496d9177d72d2c7e6d36",
+      "elapsed_ms": 7382.334985999478,
+      "active_owners": 2,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-8b24db061b3c4dd293b168901f2e0ff0",
+      "elapsed_ms": 7382.735792001768,
+      "active_owners": 3,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-0d2a240821fb488b9c259b334ed76527",
+      "elapsed_ms": 7383.153920000041,
+      "active_owners": 4,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-e76f26abf14d4bc3915058f2363b5ff9",
+      "elapsed_ms": 7383.4172950009815,
+      "active_owners": 5,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-453a98a20901445b91fbeabc9db24bcc",
+      "elapsed_ms": 7388.034155999776,
+      "active_owners": 4
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-1dc28a64c0bc4b18a9abaf63411faf36",
+      "elapsed_ms": 7393.230074001622,
+      "active_owners": 5,
+      "other_inferences_active": 7
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-ad7627444db2426a8656a762834efce0",
+      "elapsed_ms": 7393.858323001041,
+      "active_owners": 6,
+      "other_inferences_active": 7
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-0d2a240821fb488b9c259b334ed76527",
+      "elapsed_ms": 7394.2239269999845,
+      "active_owners": 5
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-8b24db061b3c4dd293b168901f2e0ff0",
+      "elapsed_ms": 7394.2584969991,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-1c22a0352461496d9177d72d2c7e6d36",
+      "elapsed_ms": 7394.282242999907,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-e76f26abf14d4bc3915058f2363b5ff9",
+      "elapsed_ms": 7394.302118998894,
+      "active_owners": 2
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-47ca8a294957402c86b3cca11b94a85d",
+      "elapsed_ms": 7394.670563000545,
+      "active_owners": 3,
+      "other_inferences_active": 7
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-46251e2eab9b482081c1b7dea2853d3b",
+      "elapsed_ms": 7396.821017999173,
+      "active_owners": 4,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-e601dbf732f340d5870f3860c47f3559",
+      "elapsed_ms": 7397.141191999253,
+      "active_owners": 5,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-1dc28a64c0bc4b18a9abaf63411faf36",
+      "elapsed_ms": 7400.02269300021,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-47ca8a294957402c86b3cca11b94a85d",
+      "elapsed_ms": 7401.799358998687,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-e601dbf732f340d5870f3860c47f3559",
+      "elapsed_ms": 7401.831610000954,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-ad7627444db2426a8656a762834efce0",
+      "elapsed_ms": 7401.853659001063,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-46251e2eab9b482081c1b7dea2853d3b",
+      "elapsed_ms": 7401.927061000606,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-a165e1019ee7499d8749b881bb247879",
+      "elapsed_ms": 7914.043458000378,
+      "active_owners": 1,
+      "other_inferences_active": 15
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-a165e1019ee7499d8749b881bb247879",
+      "elapsed_ms": 7920.8594000010635,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-25948dca11984eac985d5b48df9bab0a",
+      "elapsed_ms": 7989.2485279997345,
+      "active_owners": 1,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-3b8831d26e4d4b35aa00955928c60214",
+      "elapsed_ms": 7989.582942002016,
+      "active_owners": 2,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-03d97ea59d73499880f4f7f28364daa1",
+      "elapsed_ms": 7989.874162001797,
+      "active_owners": 3,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-25948dca11984eac985d5b48df9bab0a",
+      "elapsed_ms": 7992.9931970000325,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-03d97ea59d73499880f4f7f28364daa1",
+      "elapsed_ms": 7995.422912001231,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-3b8831d26e4d4b35aa00955928c60214",
+      "elapsed_ms": 7995.646105999185,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-a4da2eece1414866a69f51633d147df3",
+      "elapsed_ms": 8088.076092000847,
+      "active_owners": 1,
+      "other_inferences_active": 15
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-a4da2eece1414866a69f51633d147df3",
+      "elapsed_ms": 8094.278901000507,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-40e1c65ece7d43c099d2a71b9d652395",
+      "elapsed_ms": 8123.986800001148,
+      "active_owners": 1,
+      "other_inferences_active": 12
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-f27e7987269848ec9e6643a8c759bbde",
+      "elapsed_ms": 8124.475179000001,
+      "active_owners": 2,
+      "other_inferences_active": 12
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-4917f3adf0a8493097b34a18fcebb2d0",
+      "elapsed_ms": 8124.8751530001755,
+      "active_owners": 3,
+      "other_inferences_active": 12
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-cb4cf6e27794417a9c6b3a9f443aef09",
+      "elapsed_ms": 8125.607360001595,
+      "active_owners": 4,
+      "other_inferences_active": 12
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-40e1c65ece7d43c099d2a71b9d652395",
+      "elapsed_ms": 8129.49946200024,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-4917f3adf0a8493097b34a18fcebb2d0",
+      "elapsed_ms": 8131.998905999353,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-f27e7987269848ec9e6643a8c759bbde",
+      "elapsed_ms": 8132.099954000296,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-cb4cf6e27794417a9c6b3a9f443aef09",
+      "elapsed_ms": 8132.125587999326,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-3a9a62e283794769bb3737a66bafa20c",
+      "elapsed_ms": 8160.430004001682,
+      "active_owners": 1,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-83ed431c51a84185af6fa4332180452c",
+      "elapsed_ms": 8161.256178998883,
+      "active_owners": 2,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-9d6ac47031514d7186b8e6d8308ef7f3",
+      "elapsed_ms": 8161.6664249995665,
+      "active_owners": 3,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-5c29c9bfabe2477a9a67741777e1829a",
+      "elapsed_ms": 8161.939649999113,
+      "active_owners": 4,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-15c667f635e1476984b6851a749ffdd2",
+      "elapsed_ms": 8162.252623998938,
+      "active_owners": 5,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-3a9a62e283794769bb3737a66bafa20c",
+      "elapsed_ms": 8168.82918400006,
+      "active_owners": 4
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-e5eaf0dc480c48348b10d36854b3e670",
+      "elapsed_ms": 8168.905826998525,
+      "active_owners": 5,
+      "other_inferences_active": 9
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-e0a1f165f71c4d02acd843a3cc5aecf9",
+      "elapsed_ms": 8170.078036000632,
+      "active_owners": 6,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-9d6ac47031514d7186b8e6d8308ef7f3",
+      "elapsed_ms": 8170.589508001285,
+      "active_owners": 5
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-5c29c9bfabe2477a9a67741777e1829a",
+      "elapsed_ms": 8170.621332999872,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-83ed431c51a84185af6fa4332180452c",
+      "elapsed_ms": 8170.644114001334,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-15c667f635e1476984b6851a749ffdd2",
+      "elapsed_ms": 8170.665269000892,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-e5eaf0dc480c48348b10d36854b3e670",
+      "elapsed_ms": 8175.148378999438,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-e0a1f165f71c4d02acd843a3cc5aecf9",
+      "elapsed_ms": 8175.865610999608,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-93c1638f13554ac2963fb795eaf09055",
+      "elapsed_ms": 8641.759284000727,
+      "active_owners": 1,
+      "other_inferences_active": 15
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-93c1638f13554ac2963fb795eaf09055",
+      "elapsed_ms": 8647.783706001064,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-bd36156f0bba43ffa730c4874e0806d7",
+      "elapsed_ms": 8717.22291200058,
+      "active_owners": 1,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-725c8afd1ea5484dabed7a16bf4feb7b",
+      "elapsed_ms": 8717.564720001974,
+      "active_owners": 2,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-3ecf91a68b664af0a55b5ec369f2a12d",
+      "elapsed_ms": 8717.836299001647,
+      "active_owners": 3,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-bd36156f0bba43ffa730c4874e0806d7",
+      "elapsed_ms": 8721.068490998732,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-725c8afd1ea5484dabed7a16bf4feb7b",
+      "elapsed_ms": 8723.555058000784,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-3ecf91a68b664af0a55b5ec369f2a12d",
+      "elapsed_ms": 8723.791671000072,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-b7abc7b690e840ae95fbc1ec0a08755c",
+      "elapsed_ms": 8821.022610001819,
+      "active_owners": 1,
+      "other_inferences_active": 15
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-b7abc7b690e840ae95fbc1ec0a08755c",
+      "elapsed_ms": 8825.53399400058,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-7b3426ad4d6e4054b01d4e5b2f526a37",
+      "elapsed_ms": 8833.393984001304,
+      "active_owners": 1,
+      "other_inferences_active": 13
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-602a59605ae54ddbb7e18a4aba266c82",
+      "elapsed_ms": 8836.161158000323,
+      "active_owners": 2,
+      "other_inferences_active": 12
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-7cde6ade480b404db4f85d4e6a740a67",
+      "elapsed_ms": 8836.950491000607,
+      "active_owners": 3,
+      "other_inferences_active": 12
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-05a063b76fc448ddb2e96b6ac6b47498",
+      "elapsed_ms": 8838.3159110017,
+      "active_owners": 4,
+      "other_inferences_active": 12
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-79025bcf1ba6430199b924a362e3b42c",
+      "elapsed_ms": 8842.463747001602,
+      "active_owners": 5,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-7b3426ad4d6e4054b01d4e5b2f526a37",
+      "elapsed_ms": 8842.917243000556,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-7cde6ade480b404db4f85d4e6a740a67",
+      "elapsed_ms": 8844.305034999707,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-602a59605ae54ddbb7e18a4aba266c82",
+      "elapsed_ms": 8846.67351600001,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-05a063b76fc448ddb2e96b6ac6b47498",
+      "elapsed_ms": 8846.89182800139,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-79025bcf1ba6430199b924a362e3b42c",
+      "elapsed_ms": 8850.167455999326,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-cd999c23b6d64fc6bb32ca06e2407c4a",
+      "elapsed_ms": 8912.415700000565,
+      "active_owners": 1,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-4cce6d5061a84d2086f97cf11392ce00",
+      "elapsed_ms": 8913.351033999788,
+      "active_owners": 2,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-cd5a30bac68d4ca59d5f53607b5c07fe",
+      "elapsed_ms": 8913.713679001376,
+      "active_owners": 3,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-9ab6db0845d84c05813055a970dd71d6",
+      "elapsed_ms": 8913.962456001173,
+      "active_owners": 4,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-d4f706b7c9814aefb12ddb95245fa8ee",
+      "elapsed_ms": 8914.222023999173,
+      "active_owners": 5,
+      "other_inferences_active": 10
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-cd999c23b6d64fc6bb32ca06e2407c4a",
+      "elapsed_ms": 8918.757504001405,
+      "active_owners": 4
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-d175cda900984710a30fd88da9e29615",
+      "elapsed_ms": 8919.428655000956,
+      "active_owners": 5,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-4cce6d5061a84d2086f97cf11392ce00",
+      "elapsed_ms": 8921.187773001293,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-9ab6db0845d84c05813055a970dd71d6",
+      "elapsed_ms": 8921.369378000236,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-cd5a30bac68d4ca59d5f53607b5c07fe",
+      "elapsed_ms": 8921.39582800155,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-d4f706b7c9814aefb12ddb95245fa8ee",
+      "elapsed_ms": 8921.42128300111,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-d175cda900984710a30fd88da9e29615",
+      "elapsed_ms": 8924.10024199853,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-06ecb5be80d44ea68a246aff5010a001",
+      "elapsed_ms": 9359.941564001929,
+      "active_owners": 1,
+      "other_inferences_active": 15
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-06ecb5be80d44ea68a246aff5010a001",
+      "elapsed_ms": 9365.603783000552,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-aa563e2d9dc34adabc3edd11c9b09334",
+      "elapsed_ms": 9424.589677000768,
+      "active_owners": 1,
+      "other_inferences_active": 12
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-c52e916c9bf2492cb27fd7841da9a8bd",
+      "elapsed_ms": 9424.912278002012,
+      "active_owners": 2,
+      "other_inferences_active": 12
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-04ab2dfbb6b040eea75c45a2e312dd59",
+      "elapsed_ms": 9425.173044000985,
+      "active_owners": 3,
+      "other_inferences_active": 12
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-aa563e2d9dc34adabc3edd11c9b09334",
+      "elapsed_ms": 9428.638600998966,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-c52e916c9bf2492cb27fd7841da9a8bd",
+      "elapsed_ms": 9431.05131899938,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-04ab2dfbb6b040eea75c45a2e312dd59",
+      "elapsed_ms": 9431.07947899989,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-39a4a5097ff142bf8f384f87f0bda6bf",
+      "elapsed_ms": 9482.578911000019,
+      "active_owners": 1,
+      "other_inferences_active": 11
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-39a4a5097ff142bf8f384f87f0bda6bf",
+      "elapsed_ms": 9485.658076999243,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-7ba3053c52f74e2e841182c9fe064396",
+      "elapsed_ms": 9499.779320998641,
+      "active_owners": 1,
+      "other_inferences_active": 6
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-5a253b42821c4ac18aced9cb54066ae1",
+      "elapsed_ms": 9500.10239599942,
+      "active_owners": 2,
+      "other_inferences_active": 6
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-605f1afc26de4a10a9b1b55f4c4c2350",
+      "elapsed_ms": 9500.376094001695,
+      "active_owners": 3,
+      "other_inferences_active": 6
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-49068bf5eb764ea7a2a8bba74982c704",
+      "elapsed_ms": 9500.651484999253,
+      "active_owners": 4,
+      "other_inferences_active": 6
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-4613e318a2db40b591b1a1b0962069a4",
+      "elapsed_ms": 9501.184814998851,
+      "active_owners": 5,
+      "other_inferences_active": 6
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-7ba3053c52f74e2e841182c9fe064396",
+      "elapsed_ms": 9503.148291998514,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-605f1afc26de4a10a9b1b55f4c4c2350",
+      "elapsed_ms": 9504.350325001724,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-49068bf5eb764ea7a2a8bba74982c704",
+      "elapsed_ms": 9504.39565600027,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-4613e318a2db40b591b1a1b0962069a4",
+      "elapsed_ms": 9504.43243799964,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-5a253b42821c4ac18aced9cb54066ae1",
+      "elapsed_ms": 9504.520365000644,
+      "active_owners": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-7c104f4cb92541918c72b6b2a03dce13",
+      "elapsed_ms": 9523.618622999493,
+      "active_owners": 1,
+      "other_inferences_active": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-e81f339992f3437f986406ef2615adcf",
+      "elapsed_ms": 9524.00877800028,
+      "active_owners": 2,
+      "other_inferences_active": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-c6c2c97f791a4dcfb8ba1a6bc98ca624",
+      "elapsed_ms": 9524.265109001135,
+      "active_owners": 3,
+      "other_inferences_active": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-34e1b67a87884694a17dd18c79321b76",
+      "elapsed_ms": 9524.709936998988,
+      "active_owners": 4,
+      "other_inferences_active": 0
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-dff3265e06d149f19564f27abc6c937c",
+      "elapsed_ms": 9524.969805999717,
+      "active_owners": 5,
+      "other_inferences_active": 0
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-7c104f4cb92541918c72b6b2a03dce13",
+      "elapsed_ms": 9528.771424000297,
+      "active_owners": 4
+    },
+    {
+      "event": "checkout",
+      "request_id": "pool-6fc7c80a95074fbeac9970fdfa707ca1",
+      "elapsed_ms": 9529.472663998604,
+      "active_owners": 5,
+      "other_inferences_active": 0
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-e81f339992f3437f986406ef2615adcf",
+      "elapsed_ms": 9529.9280299987,
+      "active_owners": 4
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-c6c2c97f791a4dcfb8ba1a6bc98ca624",
+      "elapsed_ms": 9529.954767000163,
+      "active_owners": 3
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-34e1b67a87884694a17dd18c79321b76",
+      "elapsed_ms": 9529.975773999467,
+      "active_owners": 2
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-dff3265e06d149f19564f27abc6c937c",
+      "elapsed_ms": 9529.994301999977,
+      "active_owners": 1
+    },
+    {
+      "event": "checkin",
+      "request_id": "pool-6fc7c80a95074fbeac9970fdfa707ca1",
+      "elapsed_ms": 9531.890050999209,
+      "active_owners": 0
+    }
+  ]
+}
