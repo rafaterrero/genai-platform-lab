@@ -1,0 +1,243 @@
+"""Validate V2 integration and V1 compatibility."""
+
+from types import SimpleNamespace
+from unittest.mock import AsyncMock, Mock
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+from genai_platform.application.single_flight import (
+    SingleFlightCapacityError,
+    SingleFlightClosedError,
+)
+from genai_platform.config import Settings
+from genai_platform.main import create_app
+
+PATH = "/v2/descriptions/generate"
+
+PAYLOAD = {
+    "product_id": "SKU-A",
+    "name": "Sterling Silver Bracelet",
+    "category": "jewellery",
+    "attributes": {"material": "silver"},
+}
+
+
+@pytest.fixture
+def environment(monkeypatch):
+    engine = Mock()
+    engine.dispose = AsyncMock()
+
+    generations = SimpleNamespace(
+        health=AsyncMock(return_value=True),
+        save=AsyncMock(),
+    )
+    deliveries = SimpleNamespace(
+        health=AsyncMock(return_value=True),
+        save=AsyncMock(),
+    )
+
+    monkeypatch.setattr(
+        "genai_platform.main.create_database_engine",
+        Mock(return_value=engine),
+    )
+    monkeypatch.setattr(
+        "genai_platform.main.SQLAlchemyGenerationRepository",
+        Mock(return_value=generations),
+    )
+    monkeypatch.setattr(
+        "genai_platform.main.SQLAlchemyGenerationDeliveryRepository",
+        Mock(return_value=deliveries),
+    )
+
+    calls = []
+
+    def handler(request):
+        if request.url.path == "/health":
+            return httpx.Response(200)
+
+        calls.append(request)
+        return httpx.Response(
+            200,
+            json={
+                "model": "retail-description-model",
+                "choices": [
+                    {
+                        "message": {"content": "Generated description."},
+                        "finish_reason": "stop",
+                    }
+                ],
+                "usage": {
+                    "prompt_tokens": 277,
+                    "completion_tokens": 34,
+                },
+            },
+        )
+
+    def make_client(settings):
+        return httpx.AsyncClient(
+            base_url="http://localhost",
+            transport=httpx.MockTransport(handler),
+        )
+
+    monkeypatch.setattr(
+        "genai_platform.main.create_inference_client",
+        make_client,
+    )
+
+    return SimpleNamespace(
+        engine=engine,
+        generations=generations,
+        deliveries=deliveries,
+        calls=calls,
+    )
+
+
+def app_with(**overrides):
+    options = {
+        "v2_enabled": True,
+        "l1_cache_enabled": True,
+        "cache_deployment_reuse_authorized": True,
+        "cache_authorization_scope": "laboratory",
+        "cache_persistence_namespace": "database-v1",
+        "inference_model_revision": "revision-v1",
+        "inference_deployment_version": "deployment-v1",
+        "persistence_enabled": True,
+    }
+
+    options.update(overrides)
+
+    return create_app(Settings(_env_file=None, **options))
+
+
+def test_v2_disabled_by_default(environment):
+    app = create_app(Settings(_env_file=None))
+
+    with TestClient(app) as client:
+        assert client.post(PATH, json=PAYLOAD).status_code == 404
+        assert PATH not in client.get("/openapi.json").json()["paths"]
+
+
+def test_v2_and_v1_end_to_end(environment):
+    app = app_with()
+
+    with TestClient(app) as client:
+        assert client.get("/health/ready").status_code == 200
+
+        first = client.post(PATH, json=PAYLOAD)
+        second = client.post(
+            PATH,
+            json={**PAYLOAD, "product_id": "SKU-B"},
+        )
+
+        assert first.status_code == second.status_code == 200
+        a, b = first.json(), second.json()
+
+        assert a["metadata"]["cache_status"] == "MISS"
+        assert b["metadata"]["cache_status"] == "L1_HIT"
+        assert a["generation_id"] == b["generation_id"]
+        assert a["delivery_id"] != b["delivery_id"]
+        assert b["product_id"] == "SKU-B"
+        assert len(environment.calls) == 1
+
+        legacy = client.post(
+            "/v1/descriptions/generate",
+            json=PAYLOAD,
+        )
+
+        assert legacy.status_code == 200
+        assert legacy.json()["metadata"]["cache_status"] == "DISABLED"
+        assert "delivery_id" not in legacy.json()
+        assert len(environment.calls) == 2
+
+        assert environment.generations.save.await_count == 2
+        assert environment.deliveries.save.await_count == 2
+
+        provider = app.state.inference_provider
+        cache = app.state.generation_cache
+
+        assert cache.statistics().entries == 1
+
+    assert cache.statistics().entries == 0
+    assert provider._client.is_closed
+    assert app.state.single_flight.active_keys == 0
+    environment.engine.dispose.assert_awaited_once()
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"l1_cache_enabled": False},
+        {"cache_authorization_scope": None},
+        {"cache_persistence_namespace": None},
+    ],
+)
+def test_cache_configuration_bypass(environment, overrides):
+    with TestClient(app_with(**overrides)) as client:
+        response = client.post(PATH, json=PAYLOAD)
+
+    assert response.status_code == 200
+    assert response.json()["metadata"]["cache_status"] == "DISABLED"
+
+
+def test_v2_without_database(environment):
+    with TestClient(app_with(persistence_enabled=False)) as client:
+        assert client.get("/health/ready").status_code == 200
+
+        first = client.post(PATH, json=PAYLOAD)
+        second = client.post(PATH, json=PAYLOAD)
+
+        assert first.status_code == second.status_code == 200
+        assert second.json()["metadata"]["cache_status"] == "L1_HIT"
+
+    environment.generations.save.assert_not_awaited()
+    environment.deliveries.save.assert_not_awaited()
+
+
+@pytest.mark.parametrize(
+    ("generation_ready", "delivery_ready", "status"),
+    [(True, False, 503), (False, True, 503), (True, True, 200)],
+)
+def test_v2_readiness(environment, generation_ready, delivery_ready, status):
+    environment.generations.health.return_value = generation_ready
+    environment.deliveries.health.return_value = delivery_ready
+
+    with TestClient(app_with()) as client:
+        assert client.get("/health/ready").status_code == status
+        assert client.get("/health/live").status_code == 200
+
+    if not generation_ready:
+        environment.deliveries.health.assert_not_awaited()
+
+
+def test_invalid_product_id(environment):
+    with TestClient(app_with()) as client:
+        response = client.post(
+            PATH,
+            json={**PAYLOAD, "product_id": "SKU\x00INVALID"},
+        )
+
+    assert response.status_code == 422
+    assert not environment.calls
+
+
+@pytest.mark.parametrize(
+    ("error", "code"),
+    [
+        (SingleFlightCapacityError, "GENERATION_OVERLOADED"),
+        (SingleFlightClosedError, "GENERATION_UNAVAILABLE"),
+    ],
+)
+def test_coordination_error_mapping(environment, error, code):
+    app = app_with()
+
+    with TestClient(app) as client:
+        app.state.generation_service_v2.generate = AsyncMock(
+            side_effect=error("Synthetic internal detail")
+        )
+        response = client.post(PATH, json=PAYLOAD)
+
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == code
+    assert "Synthetic internal detail" not in response.text

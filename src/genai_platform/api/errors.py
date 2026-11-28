@@ -4,6 +4,10 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from genai_platform.application.single_flight import (
+    SingleFlightCapacityError,
+    SingleFlightClosedError,
+)
 from genai_platform.domain.exceptions import (
     GenerationError,
     GenerationOutputError,
@@ -161,6 +165,26 @@ async def validation_error_handler(
     )
 
 
+async def single_flight_error_handler(
+    request: Request,
+    exc: SingleFlightCapacityError | SingleFlightClosedError,
+) -> JSONResponse:
+    """Translate coordination failures without exposing internal details."""
+
+    if isinstance(exc, SingleFlightCapacityError):
+        return error_response(
+            503,
+            "GENERATION_OVERLOADED",
+            "Generation capacity is temporarily exhausted.",
+        )
+
+    return error_response(
+        503,
+        "GENERATION_UNAVAILABLE",
+        "Generation coordination is unavailable.",
+    )
+
+
 def register_error_handlers(app: FastAPI) -> None:
     """Register public exception handlers."""
 
@@ -177,6 +201,16 @@ def register_error_handlers(app: FastAPI) -> None:
     app.add_exception_handler(
         PersistenceError,
         persistence_error_handler,
+    )
+
+    app.add_exception_handler(
+        SingleFlightCapacityError,
+        single_flight_error_handler,
+    )
+
+    app.add_exception_handler(
+        SingleFlightClosedError,
+        single_flight_error_handler,
     )
 
     app.add_exception_handler(

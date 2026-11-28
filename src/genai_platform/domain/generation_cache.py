@@ -64,6 +64,10 @@ class CachedGeneration:
                 raise ValueError("Invalid cached token usage")
 
 
+class CacheUnavailableError(Exception):
+    """An optional cache dependency is unavailable."""
+
+
 class GenerationCache(Protocol):
     """Optional storage for reusable generation content."""
 

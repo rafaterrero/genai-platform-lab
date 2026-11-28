@@ -3,7 +3,7 @@
 import json
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Protocol, Self
+from typing import Protocol, Self, runtime_checkable
 
 from genai_platform.domain.generation_identity import (
     build_generation_fingerprint,
@@ -77,6 +77,7 @@ class PreparedInference:
         return payload
 
 
+@runtime_checkable
 class PreparedInferenceProvider(InferenceProvider, Protocol):
     """Optional capability of cache-compatible inference adapters."""
 

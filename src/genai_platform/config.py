@@ -90,6 +90,22 @@ class Settings(BaseSettings):
         default=3.0, gt=0, allow_inf_nan=False
     )
 
+    # Optional V2 and application-level caching.
+    v2_enabled: bool = False
+    l1_cache_enabled: bool = False
+    cache_deployment_reuse_authorized: bool = False
+    cache_authorization_scope: str | None = Field(
+        default=None, min_length=1, max_length=128
+    )
+    cache_persistence_namespace: str | None = Field(
+        default=None, min_length=1, max_length=128
+    )
+    l1_cache_max_entries: int = Field(default=10000, ge=1)
+    l1_cache_max_bytes: int = Field(default=64 * 1024 * 1024, ge=1)
+    l1_cache_ttl_seconds: float = Field(default=300.0, gt=0, allow_inf_nan=False)
+    single_flight_max_keys: int = Field(default=64, ge=1)
+    single_flight_max_consumers_per_key: int = Field(default=128, ge=1)
+
     def model_profile(self) -> ModelProfile:
         """Build the configured inference profile."""
 

@@ -42,6 +42,11 @@ async def readiness(request: Request) -> JSONResponse:
             ):
                 ready = await repository.health()
 
+                delivery = request.app.state.delivery_repository
+
+                if ready and delivery is not None:
+                    ready = await delivery.health()
+
         except TimeoutError:
             ready = False
 

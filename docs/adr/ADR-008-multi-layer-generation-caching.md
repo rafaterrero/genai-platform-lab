@@ -437,6 +437,49 @@ Do not cache:
 - Unconfirmed durable generations when persistence
   is required.
 
+## V2 application integration
+
+The V2 endpoint is explicitly enabled through configuration.
+V1 remains uncached and preserves its existing response contract.
+
+L1 caching and deployment reuse authorization are disabled
+by default. Reuse requires an explicit trusted laboratory
+scope and persistence namespace.
+
+The V2 service requires valid original generation provenance
+and a generation fingerprint. Providers without preparation
+support may generate without cache reuse.
+
+Cache entries are checked against the prepared fingerprint,
+configured model identity and output word limit.
+
+Cache dependency unavailability permits normal generation.
+Persistence failures do not permit successful responses.
+
+Original generation persistence precedes cache publication.
+Each consumer confirms its own independent delivery record.
+
+A failed delivery may leave a committed original generation
+available for subsequent requests.
+
+Cache hits and coalesced consumers report zero newly consumed
+inference tokens. Original usage remains separately available.
+
+Cache storage counters count storage accesses, including
+the producer's second lookup, rather than HTTP requests.
+
+The single-flight coordinator is closed before disposing
+the cache, inference HTTP client and database engine.
+
+The shared producer deadline is derived from the configured
+generation and original persistence deadlines plus five seconds.
+
+V2 readiness includes delivery repository read access when
+persistence is enabled.
+
+Live GPU validation and performance measurements remain
+required before promotion.
+
 ## Future Redis L2
 
 L2 must use the same canonical cache identity.

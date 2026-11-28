@@ -7,15 +7,24 @@ from fastapi import FastAPI
 
 from genai_platform.api.errors import register_error_handlers
 from genai_platform.api.routes import router
+from genai_platform.api.routes_v2 import router_v2
 from genai_platform.application.generation_service import (
     GenerationService,
+)
+from genai_platform.application.generation_service_v2 import (
+    GenerationServiceV2,
 )
 from genai_platform.application.prompt_builder import (
     ProductDescriptionPromptBuilder,
 )
+from genai_platform.application.single_flight import SingleFlightCoordinator
 from genai_platform.config import Settings
+from genai_platform.domain.cache_identity import CacheContext
 from genai_platform.domain.generation_repository import GenerationRepository
 from genai_platform.domain.inference import InferenceProvider
+from genai_platform.infrastructure.caching.memory import (
+    InMemoryGenerationCache,
+)
 from genai_platform.infrastructure.inference.factory import (
     create_inference_provider,
 )
@@ -26,6 +35,7 @@ from genai_platform.infrastructure.persistence.database import (
     create_database_engine,
 )
 from genai_platform.infrastructure.persistence.repository import (
+    SQLAlchemyGenerationDeliveryRepository,
     SQLAlchemyGenerationRepository,
 )
 
@@ -45,12 +55,16 @@ def create_app(
 
         async with AsyncExitStack() as resources:
             repository: GenerationRepository | None = None
+            delivery_repository = None
 
             if config.persistence_enabled:
                 engine = create_database_engine(config)
                 resources.push_async_callback(engine.dispose)
 
                 repository = SQLAlchemyGenerationRepository(engine)
+
+                if config.v2_enabled:
+                    delivery_repository = SQLAlchemyGenerationDeliveryRepository(engine)
 
             if provider is not None:
                 inference_provider = provider
@@ -63,6 +77,7 @@ def create_app(
 
             app.state.inference_provider = inference_provider
             app.state.generation_repository = repository
+            app.state.delivery_repository = delivery_repository
 
             app.state.persistence_readiness_timeout_seconds = (
                 config.persistence_readiness_timeout_seconds
@@ -75,6 +90,60 @@ def create_app(
                 repository=repository,
                 persistence_timeout_seconds=(config.persistence_timeout_seconds),
             )
+
+            if config.v2_enabled:
+                cache = None
+                context = None
+
+                if config.l1_cache_enabled:
+                    cache = InMemoryGenerationCache(
+                        max_entries=config.l1_cache_max_entries,
+                        max_bytes=config.l1_cache_max_bytes,
+                        ttl_seconds=config.l1_cache_ttl_seconds,
+                    )
+
+                    resources.callback(cache.clear)
+
+                    if (
+                        config.cache_authorization_scope is not None
+                        and config.cache_persistence_namespace is not None
+                    ):
+                        context = CacheContext(
+                            authorization_scope=config.cache_authorization_scope,
+                            persistence_enabled=config.persistence_enabled,
+                            persistence_namespace=config.cache_persistence_namespace,
+                        )
+
+                coordinator = SingleFlightCoordinator(
+                    max_keys=config.single_flight_max_keys,
+                    max_consumers_per_key=(config.single_flight_max_consumers_per_key),
+                    timeout_seconds=(
+                        config.generation_timeout_seconds
+                        + config.persistence_timeout_seconds
+                        + 5.0
+                    ),
+                )
+
+                # LIFO cleanup: producers finish before cache, HTTP and DB cleanup.
+                resources.push_async_callback(coordinator.close)
+
+                app.state.generation_service_v2 = GenerationServiceV2(
+                    provider=inference_provider,
+                    prompt_builder=builder,
+                    coordinator=coordinator,
+                    cache=cache,
+                    cache_context=context,
+                    deployment_reuse_authorized=(
+                        config.cache_deployment_reuse_authorized
+                    ),
+                    generation_repository=repository,
+                    delivery_repository=delivery_repository,
+                    generation_timeout_seconds=config.generation_timeout_seconds,
+                    persistence_timeout_seconds=config.persistence_timeout_seconds,
+                )
+
+                app.state.generation_cache = cache
+                app.state.single_flight = coordinator
 
             yield
 
@@ -90,5 +159,8 @@ def create_app(
 
     register_error_handlers(app)
     app.include_router(router)
+
+    if config.v2_enabled:
+        app.include_router(router_v2)
 
     return app
