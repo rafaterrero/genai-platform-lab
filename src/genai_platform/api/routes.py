@@ -76,4 +76,10 @@ async def generate_description(
 
     service: GenerationService = request.app.state.generation_service
 
-    return await service.generate(payload)
+    response = await service.generate(payload)
+    telemetry = request.app.state.telemetry
+
+    if telemetry is not None:
+        telemetry.record_response("v1", response.metadata.cache_status.value)
+
+    return response

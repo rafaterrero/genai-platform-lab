@@ -121,6 +121,8 @@ class Settings(BaseSettings):
         default=5.0, gt=0, le=30, allow_inf_nan=False
     )
 
+    metrics_enabled: bool = False
+
     def model_profile(self) -> ModelProfile:
         """Build the configured inference profile."""
 

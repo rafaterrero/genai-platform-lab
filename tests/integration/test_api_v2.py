@@ -322,3 +322,120 @@ def test_distributed_coordination_lifecycle(environment, monkeypatch):
         environment.deliveries.save.assert_awaited_once()
 
     shared.close.assert_awaited_once()
+
+
+def test_metrics_disabled(environment):
+    with TestClient(app_with()) as client:
+        assert client.get("/metrics").status_code == 404
+
+
+def test_application_metrics(environment):
+    from genai_platform.domain.exceptions import PersistenceError
+
+    app = app_with(metrics_enabled=True)
+
+    with TestClient(app) as client:
+        first = client.post(PATH, json=PAYLOAD)
+        second = client.post(PATH, json=PAYLOAD)
+
+        assert first.status_code == second.status_code == 200
+        assert first.json()["metadata"]["cache_status"] == "MISS"
+        assert second.json()["metadata"]["cache_status"] == "L1_HIT"
+
+        legacy = client.post("/v1/descriptions/generate", json=PAYLOAD)
+        assert legacy.status_code == 200
+
+        invalid = client.post(PATH, json={})
+        assert invalid.status_code == 422
+
+        environment.generations.save.side_effect = PersistenceError
+
+        failed = client.post(
+            PATH,
+            json={**PAYLOAD, "name": "Different synthetic product"},
+        )
+        assert failed.status_code == 500
+
+        scrape = client.get("/metrics")
+        assert scrape.status_code == 200
+        assert "genai_http_requests_total" in scrape.text
+        assert "process_resident_memory_bytes" in scrape.text
+        assert PAYLOAD["name"] not in scrape.text
+        assert PAYLOAD["product_id"] not in scrape.text
+
+        registry = app.state.telemetry.registry
+
+        def value(name, **labels):
+            return registry.get_sample_value(name, labels)
+
+        assert value("genai_http_requests_total", version="v2", status="200") == 2
+
+        assert value("genai_http_requests_total", version="v2", status="422") == 1
+
+        assert value("genai_http_requests_total", version="v2", status="500") == 1
+
+        assert (
+            value(
+                "genai_generation_responses_total",
+                version="v2",
+                cache_status="MISS",
+            )
+            == 1
+        )
+
+        assert (
+            value(
+                "genai_generation_responses_total",
+                version="v2",
+                cache_status="L1_HIT",
+            )
+            == 1
+        )
+
+        assert (
+            value(
+                "genai_generation_responses_total",
+                version="v1",
+                cache_status="DISABLED",
+            )
+            == 1
+        )
+
+        assert (
+            value(
+                "genai_inference_attempts_total",
+                provider="vllm",
+                outcome="completed",
+            )
+            == 3
+        )
+
+        assert (
+            value(
+                "genai_inference_tokens_total",
+                provider="vllm",
+                direction="input",
+            )
+            == 831
+        )
+
+        assert (
+            value(
+                "genai_inference_tokens_total",
+                provider="vllm",
+                direction="output",
+            )
+            == 102
+        )
+
+        assert value("genai_http_inflight", version="v2") == 0
+
+        assert (
+            value(
+                "genai_http_request_duration_seconds_count",
+                version="v2",
+            )
+            == 4
+        )
+
+        assert len(environment.calls) == 3

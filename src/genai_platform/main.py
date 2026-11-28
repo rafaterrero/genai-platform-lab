@@ -4,7 +4,8 @@ import math
 from collections.abc import AsyncIterator
 from contextlib import AsyncExitStack, asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Response
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
 from genai_platform.api.errors import register_error_handlers
 from genai_platform.api.routes import router
@@ -45,6 +46,11 @@ from genai_platform.infrastructure.persistence.repository import (
     SQLAlchemyGenerationDeliveryRepository,
     SQLAlchemyGenerationRepository,
 )
+from genai_platform.observability import (
+    MetricsMiddleware,
+    Telemetry,
+    observe_provider,
+)
 
 
 def create_app(
@@ -54,6 +60,7 @@ def create_app(
     """Create a configurable FastAPI application."""
 
     config = settings if settings is not None else Settings()
+    telemetry = Telemetry() if config.metrics_enabled else None
 
     if config.l2_cache_enabled and not (config.v2_enabled and config.l1_cache_enabled):
         raise ValueError("L2 requires V2 and L1 caching")
@@ -87,6 +94,11 @@ def create_app(
                 )
 
                 inference_provider = create_inference_provider(client, config)
+
+            if telemetry is not None:
+                inference_provider = observe_provider(
+                    inference_provider, telemetry, config.inference_provider
+                )
 
             app.state.inference_provider = inference_provider
             app.state.generation_repository = repository
@@ -199,6 +211,18 @@ def create_app(
         ),
         lifespan=lifespan,
     )
+
+    app.state.telemetry = telemetry
+
+    if telemetry is not None:
+        app.add_middleware(MetricsMiddleware, telemetry=telemetry)
+
+        @app.get("/metrics", include_in_schema=False)
+        async def metrics_endpoint() -> Response:
+            return Response(
+                content=generate_latest(telemetry.registry),
+                headers={"Content-Type": CONTENT_TYPE_LATEST},
+            )
 
     register_error_handlers(app)
     app.include_router(router)
