@@ -6,6 +6,12 @@ umask 077
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
 
+case "${1:-}" in
+    "") VALIDATE_REPOSITORY=0 ;;
+    --repository) VALIDATE_REPOSITORY=1 ;;
+    *) echo "Unsupported validation option" >&2; exit 2 ;;
+esac
+
 PG_IMAGE="sha256:38bc685e0dbcfe1021bf37d92cf0a803b19543515992f8c633c5aee5eaf91193"
 API_IMAGE="sha256:154145b48d0fb97e13748fe9e3f93a8afeba4e91f6300e4ccbf75e682e587d88"
 
@@ -314,6 +320,13 @@ finally:
 
 print("TABLE AUTHORIZATION AND INTEGRITY: PASS")
 PYTHON
+
+if [ "$VALIDATE_REPOSITORY" = "1" ]; then
+    echo "=== ASYNC REPOSITORY VALIDATION ==="
+
+    client runtime - < \
+        "$ROOT/experiments/persistence-repository/validate-repository.py"
+fi
 
 echo "=== ALEMBIC DOWNGRADE ==="
 
