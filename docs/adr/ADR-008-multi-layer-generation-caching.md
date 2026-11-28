@@ -297,6 +297,52 @@ Cache reads must not extend the configured lifetime.
 
 Expired entries must not be returned.
 
+## Local cache implementation details
+
+The cache storage contract is asynchronous to support
+both process-local and future distributed adapters.
+
+CachedGeneration retains the original generation
+identifier and normalized inference result.
+
+It does not contain product or delivery identifiers.
+
+Only completed and valid inference results
+are eligible for admission.
+
+The application remains responsible for confirming
+durable generation persistence before cache publication.
+
+The local adapter maintains separate LRU and expiration
+indexes using a fixed monotonic TTL.
+
+Reads update recency but do not renew expiration.
+
+Accepted replacements establish a new expiration.
+
+Expired entries are removed before capacity eviction.
+
+Oversized entries are rejected without evicting
+other entries or replacing an existing valid entry.
+
+Estimated memory accounting uses serialized UTF-8
+content plus a fixed per-entry overhead allowance.
+
+This accounting does not establish a hard bound
+on Python heap usage or process RSS.
+
+Local operations do not suspend and are confined
+to their owning application event loop.
+
+The local cache is not a cross-thread or
+cross-process synchronization mechanism.
+
+Counters distinguish hits, misses, evictions,
+expirations and rejected admissions.
+
+Single-flight coordination remains independent
+of the storage adapter.
+
 ## Concurrent access
 
 Implement process-local single-flight coordination
