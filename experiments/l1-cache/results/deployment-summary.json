@@ -1,0 +1,11 @@
+{
+  "application_revision": "94e6c5c83e1f883edf8d4b65048b372db2636676",
+  "image_id": "sha256:8fc0f85fe8a74df6ff165eb9ade59c4651d8e22eeaccdfd09a37bbaea76dab02",
+  "blocking_findings": 0,
+  "security_gate": "PASS",
+  "permanent_promotion": "PASS",
+  "dependencies_unchanged": true,
+  "candidate_retired": true,
+  "v1_and_v2_available": true,
+  "azure_resources_deployed": false
+}

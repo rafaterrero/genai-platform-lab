@@ -563,3 +563,26 @@ must be tested rather than assumed correct.
 - Redis implementation during the initial L1 phase.
 - Production capacity certification.
 - Azure deployment.
+
+## Phase 3.2 validation outcome
+
+The process-local implementation has passed functional,
+performance, persistence failure and promotion validation.
+
+EXP-023 demonstrated one inference for sixteen equivalent
+concurrent requests.
+
+EXP-024 demonstrated 73.05x and 27.06x repeated-workload
+throughput improvements at concurrency 1 and 16.
+
+The C16 P95 reduction of 89.77% is an explicitly accepted
+deviation from the 90% target.
+
+No material unique-workload regression was observed.
+
+The permanent API now exposes V1 and cache-aware V2.
+
+See [L1 validation evidence](../../experiments/l1-cache/README.md).
+
+ADR-008 remains Proposed pending distributed L2 implementation
+and multi-replica validation.

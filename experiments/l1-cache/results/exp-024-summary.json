@@ -1,0 +1,75 @@
+{
+  "measured_requests": 768,
+  "total_requests_including_warmup": 1024,
+  "actual_inferences": 772,
+  "new_generations": 772,
+  "new_deliveries": 1024,
+  "total_generations": 3774,
+  "total_deliveries": 1042,
+  "comparisons": [
+    {
+      "workload": "repeated",
+      "concurrency": 1,
+      "without_l1": {
+        "requests_per_second": 2.4561761307244954,
+        "p50_ms": 406.7653390011401,
+        "p95_ms": 419.80270500062034
+      },
+      "with_l1": {
+        "requests_per_second": 179.4301802122895,
+        "p50_ms": 5.232413501289557,
+        "p95_ms": 9.620819000701886
+      },
+      "throughput_multiplier": 73.05265203410441,
+      "p95_reduction_percent": 97.70825226085962
+    },
+    {
+      "workload": "repeated",
+      "concurrency": 16,
+      "without_l1": {
+        "requests_per_second": 20.645306902989674,
+        "p50_ms": 771.0990505001973,
+        "p95_ms": 810.3464699997858
+      },
+      "with_l1": {
+        "requests_per_second": 558.7418537315513,
+        "p50_ms": 14.491829000689904,
+        "p95_ms": 82.91081999777816
+      },
+      "throughput_multiplier": 27.063867655590002,
+      "p95_reduction_percent": 89.76847273761801
+    },
+    {
+      "workload": "unique",
+      "concurrency": 1,
+      "without_l1": {
+        "requests_per_second": 2.0926103336543753,
+        "p50_ms": 478.3623950006586,
+        "p95_ms": 492.4086350001744
+      },
+      "with_l1": {
+        "requests_per_second": 2.0922793211774553,
+        "p50_ms": 478.62454149981204,
+        "p95_ms": 492.37826600074186
+      },
+      "throughput_multiplier": 0.999841818387496,
+      "p95_reduction_percent": 0.00616743843911971
+    },
+    {
+      "workload": "unique",
+      "concurrency": 16,
+      "without_l1": {
+        "requests_per_second": 18.958169051484884,
+        "p50_ms": 825.9699120008008,
+        "p95_ms": 1040.0340999985929
+      },
+      "with_l1": {
+        "requests_per_second": 19.137974331390332,
+        "p50_ms": 814.1347280015907,
+        "p95_ms": 1037.0495679999294
+      },
+      "throughput_multiplier": 1.009484316730015,
+      "p95_reduction_percent": 0.28696482150608604
+    }
+  ]
+}

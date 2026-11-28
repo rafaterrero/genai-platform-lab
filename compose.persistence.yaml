@@ -1,9 +1,20 @@
 services:
   api:
-    image: genai-platform-api:5c3aba4
+    image: genai-platform-api:94e6c5c
 
     environment:
       GENAI_PERSISTENCE_ENABLED: "true"
+
+      GENAI_V2_ENABLED: "true"
+      GENAI_L1_CACHE_ENABLED: "true"
+      GENAI_CACHE_DEPLOYMENT_REUSE_AUTHORIZED: "true"
+      GENAI_CACHE_AUTHORIZATION_SCOPE: "laboratory"
+      GENAI_CACHE_PERSISTENCE_NAMESPACE: "laboratory-database-v1"
+      GENAI_L1_CACHE_MAX_ENTRIES: "10000"
+      GENAI_L1_CACHE_MAX_BYTES: "67108864"
+      GENAI_L1_CACHE_TTL_SECONDS: "300"
+      GENAI_SINGLE_FLIGHT_MAX_KEYS: "64"
+      GENAI_SINGLE_FLIGHT_MAX_CONSUMERS_PER_KEY: "128"
 
       GENAI_DB_HOST: "postgres"
       GENAI_DB_PORT: "5432"
