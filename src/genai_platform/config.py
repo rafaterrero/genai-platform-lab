@@ -47,6 +47,7 @@ class Settings(BaseSettings):
     )
 
     inference_provider: str = "vllm"
+    foundry_auth_mode: str | None = None
     inference_profile_id: str = "retail-fast"
 
     inference_deployment_version: str | None = None

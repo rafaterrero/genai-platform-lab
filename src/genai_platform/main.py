@@ -34,6 +34,9 @@ from genai_platform.infrastructure.caching.memory import (
 from genai_platform.infrastructure.caching.redis_cache import (
     create_redis_cache,
 )
+from genai_platform.infrastructure.inference.azure_auth import (
+    create_foundry_token_provider,
+)
 from genai_platform.infrastructure.inference.factory import (
     create_inference_provider,
 )
@@ -107,7 +110,17 @@ def create_app(
                     create_inference_client(config)
                 )
 
-                inference_provider = create_inference_provider(client, config)
+                if config.inference_provider == "foundry":
+                    token_provider = create_foundry_token_provider(config)
+                    resources.push_async_callback(token_provider.close)
+
+                    inference_provider = create_inference_provider(
+                        client,
+                        config,
+                        token_provider=token_provider,
+                    )
+                else:
+                    inference_provider = create_inference_provider(client, config)
 
             if telemetry is not None or config.tracing_enabled:
                 inference_provider = observe_provider(
