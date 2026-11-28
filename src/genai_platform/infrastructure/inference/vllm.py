@@ -9,7 +9,6 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from genai_platform.config import Settings
 from genai_platform.domain.enums import CompletionOutcome
 from genai_platform.domain.exceptions import (
-    InferenceRateLimitError,
     InferenceRequestError,
     InferenceResponseError,
     InferenceTimeoutError,
@@ -21,6 +20,7 @@ from genai_platform.domain.inference import (
 )
 from genai_platform.domain.model_identity import ModelProvenance
 from genai_platform.domain.prepared_inference import PreparedInference
+from genai_platform.infrastructure.inference.http_status import validate_status
 
 ADAPTER_VERSION = "vllm-chat-completions-v1"
 
@@ -208,22 +208,4 @@ class VLLMProvider:
         except httpx.RequestError:
             return False
 
-    @staticmethod
-    def _validate_status(status_code: int) -> None:
-        """Normalize upstream HTTP status codes."""
-
-        if 200 <= status_code < 300:
-            return
-
-        if status_code == 429:
-            raise InferenceRateLimitError("Inference provider rate limit exceeded")
-
-        if status_code >= 500:
-            raise InferenceUnavailableError(
-                "Inference provider returned a server error"
-            )
-
-        if 400 <= status_code < 500:
-            raise InferenceRequestError("Inference provider rejected the request")
-
-        raise InferenceResponseError("Unexpected inference response status")
+    _validate_status = staticmethod(validate_status)
