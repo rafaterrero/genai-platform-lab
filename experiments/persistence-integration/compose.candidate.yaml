@@ -1,0 +1,67 @@
+name: genai-persistence-candidate
+
+services:
+  api:
+    image: genai-platform-api:5c3aba4
+    pull_policy: never
+    restart: "no"
+
+    user: "10001:10001"
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    environment:
+      GENAI_INFERENCE_BASE_URL: "http://inference:8000"
+      GENAI_INFERENCE_PROVIDER: "vllm"
+      GENAI_INFERENCE_PROFILE_ID: "retail-fast"
+      GENAI_INFERENCE_MODEL_ID: "Qwen/Qwen3.5-4B"
+      GENAI_INFERENCE_MODEL_REVISION: "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+      GENAI_INFERENCE_DEPLOYMENT_VERSION: "exp-019-qwen35-pinned-v1"
+
+      GENAI_PERSISTENCE_ENABLED: "true"
+
+      GENAI_DB_HOST: "postgres"
+      GENAI_DB_PORT: "5432"
+      GENAI_DB_NAME: "genai_platform"
+      GENAI_DB_USER: "genai_runtime"
+      GENAI_DB_PASSWORD_FILE: "/run/secrets/postgres_runtime_password"
+
+      GENAI_DB_POOL_SIZE: "5"
+      GENAI_DB_MAX_OVERFLOW: "2"
+      GENAI_DB_POOL_TIMEOUT: "5"
+      GENAI_DB_CONNECT_TIMEOUT: "5"
+      GENAI_DB_STATEMENT_TIMEOUT_MS: "5000"
+      GENAI_DB_LOCK_TIMEOUT_MS: "3000"
+
+      GENAI_PERSISTENCE_TIMEOUT_SECONDS: "15"
+      GENAI_PERSISTENCE_READINESS_TIMEOUT_SECONDS: "3"
+
+    secrets:
+      - postgres_runtime_password
+
+    ports:
+      - "127.0.0.1:18002:8000"
+
+    stop_grace_period: 120s
+
+    networks:
+      - backend
+      - database
+
+networks:
+  backend:
+    external: true
+    name: genai-lab_backend
+
+  database:
+    external: true
+    name: genai-lab_database
+
+secrets:
+  postgres_runtime_password:
+    file: "${GENAI_DB_RUNTIME_PASSWORD_FILE:?Runtime credential required}"

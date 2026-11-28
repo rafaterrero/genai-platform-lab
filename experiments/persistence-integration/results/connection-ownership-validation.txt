@@ -1,0 +1,18 @@
+ Container genai-persistence-candidate-api-run-342bdc61d544 Creating
+ Container genai-persistence-candidate-api-run-342bdc61d544 Created
+    17.994 ms | inference:start
+   374.733 ms | inference:end
+   391.987 ms | database:checkout
+   399.004 ms | database:checkin
+   399.099 ms | generation:complete
+
+=== TIMING SUMMARY ===
+Inference duration: 356.739 ms
+Database connection held: 7.017 ms
+Generation UUID: ed2802ad-244c-452f-bc3f-898604774af9
+REAL INFERENCE: PASS
+NO CONNECTION HELD DURING INFERENCE: PASS
+DATABASE ACQUISITION AFTER INFERENCE: PASS
+CONNECTION RELEASE BEFORE RESPONSE: PASS
+ENGINE DISPOSAL: PASS
+CONNECTION OWNERSHIP VALIDATION: PASS
