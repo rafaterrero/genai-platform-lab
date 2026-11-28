@@ -97,3 +97,60 @@ class GenerationRow(Base):
         ),
         schema="genai",
     )
+
+
+class GenerationDeliveryRow(Base):
+    """Relational representation of an individual content delivery."""
+
+    __table__ = sa.Table(
+        "generation_deliveries",
+        Base.metadata,
+        sa.Column("delivery_id", sa.Uuid(), primary_key=True),
+        sa.Column("generation_id", sa.Uuid(), nullable=False),
+        sa.Column("product_id", sa.String(64), nullable=False),
+        sa.Column("cache_status", sa.String(16), nullable=False),
+        sa.Column(
+            "pre_persistence_latency_ms",
+            sa.Double(),
+            nullable=False,
+        ),
+        sa.Column(
+            "created_at",
+            sa.DateTime(timezone=True),
+            nullable=False,
+        ),
+        sa.ForeignKeyConstraint(
+            ["generation_id"],
+            ["genai.generations.generation_id"],
+            name="fk_generation_deliveries_generation",
+            ondelete="RESTRICT",
+        ),
+        sa.CheckConstraint(
+            "delivery_id <> generation_id",
+            name="ck_generation_deliveries_independent_ids",
+        ),
+        sa.CheckConstraint(
+            "char_length(product_id) BETWEEN 1 AND 64 AND "
+            "product_id !~ '^[[:space:]]|[[:space:]]$'",
+            name="ck_generation_deliveries_product_id",
+        ),
+        sa.CheckConstraint(
+            "cache_status IN ('DISABLED', 'MISS', 'L1_HIT', 'L2_HIT', 'COALESCED')",
+            name="ck_generation_deliveries_cache_status",
+        ),
+        sa.CheckConstraint(
+            "pre_persistence_latency_ms >= 0 AND "
+            "pre_persistence_latency_ms < 'Infinity'::double precision",
+            name="ck_generation_deliveries_latency",
+        ),
+        sa.CheckConstraint(
+            "isfinite(created_at)",
+            name="ck_generation_deliveries_created_at",
+        ),
+        sa.Index(
+            "ix_generation_deliveries_generation_id",
+            "generation_id",
+            unique=False,
+        ),
+        schema="genai",
+    )

@@ -150,7 +150,7 @@ client migrator -m alembic current
 
 test "$(admin_sql -Atc \
     'SELECT version_num FROM genai.alembic_version')" \
-    = "0001_generations"
+    = "0002_generation_deliveries"
 
 echo "ALEMBIC UPGRADE: PASS"
 
@@ -335,6 +335,9 @@ client migrator -m alembic downgrade base
 test "$(admin_sql -Atc \
     "SELECT to_regclass('genai.generations') IS NULL")" = "t"
 
+test "$(admin_sql -Atc \
+    "SELECT to_regclass('genai.generation_deliveries') IS NULL")" = "t"
+
 echo "ALEMBIC DOWNGRADE: PASS"
 
 echo "=== ALEMBIC RE-UPGRADE ==="
@@ -347,7 +350,10 @@ test "$(admin_sql -Atc \
 
 test "$(admin_sql -Atc \
     'SELECT version_num FROM genai.alembic_version')" \
-    = "0001_generations"
+    = "0002_generation_deliveries"
+
+test "$(admin_sql -Atc \
+    'SELECT count(*) FROM genai.generation_deliveries')" = "0"
 
 echo "ALEMBIC RE-UPGRADE: PASS"
 

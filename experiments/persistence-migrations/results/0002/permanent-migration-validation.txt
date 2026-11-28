@@ -1,0 +1,36 @@
+=== PRE-MIGRATION VALIDATION ===
+genai_platform.dump: La suma coincide
+VERIFIED BACKUP MATCHES CURRENT DATA: PASS
+PRE-MIGRATION VALIDATION: PASS
+=== PERMANENT ADDITIVE MIGRATION ===
+0002_generation_deliveries (head)
+No new upgrade operations detected.
+ALEMBIC REVISION: PASS
+SCHEMA DRIFT CHECK: PASS
+=== HISTORICAL DATA VALIDATION ===
+ALL HISTORICAL GENERATIONS PRESERVED: PASS
+ORIGINAL GENERATIONS SCHEMA UNCHANGED: PASS
+NO HISTORICAL DELIVERY BACKFILL: PASS
+=== RUNTIME PRIVILEGES ===
+DO
+DELIVERY RUNTIME PRIVILEGES: PASS
+=== FINAL DATABASE STATE ===
+        version_num
+----------------------------
+ 0002_generation_deliveries
+(1 row)
+
+ generations
+-------------
+        2999
+(1 row)
+
+ deliveries
+------------
+          0
+(1 row)
+
+=== SERVICE CONTINUITY ===
+{"status":"ready"}
+PERMANENT CONTAINERS UNCHANGED: PASS
+PERMANENT MIGRATION 0002: PASS

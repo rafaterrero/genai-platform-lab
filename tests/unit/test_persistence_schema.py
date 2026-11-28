@@ -107,7 +107,7 @@ def offline_migration(*arguments):
 
 
 def test_initial_upgrade_sql():
-    ddl = offline_migration("upgrade", "head")
+    ddl = offline_migration("upgrade", "0001_generations")
 
     assert "CREATE TABLE genai.alembic_version" in ddl
     assert "CREATE TABLE genai.generations" in ddl
