@@ -25,6 +25,9 @@ from genai_platform.domain.inference import InferenceProvider
 from genai_platform.infrastructure.caching.memory import (
     InMemoryGenerationCache,
 )
+from genai_platform.infrastructure.caching.redis_cache import (
+    create_redis_cache,
+)
 from genai_platform.infrastructure.inference.factory import (
     create_inference_provider,
 )
@@ -47,6 +50,9 @@ def create_app(
     """Create a configurable FastAPI application."""
 
     config = settings if settings is not None else Settings()
+
+    if config.l2_cache_enabled and not (config.v2_enabled and config.l1_cache_enabled):
+        raise ValueError("L2 requires V2 and L1 caching")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -114,6 +120,12 @@ def create_app(
                             persistence_namespace=config.cache_persistence_namespace,
                         )
 
+                l2_cache = None
+
+                if config.l2_cache_enabled:
+                    l2_cache = create_redis_cache(config)
+                    resources.push_async_callback(l2_cache.close)
+
                 coordinator = SingleFlightCoordinator(
                     max_keys=config.single_flight_max_keys,
                     max_consumers_per_key=(config.single_flight_max_consumers_per_key),
@@ -132,6 +144,7 @@ def create_app(
                     prompt_builder=builder,
                     coordinator=coordinator,
                     cache=cache,
+                    l2_cache=l2_cache,
                     cache_context=context,
                     deployment_reuse_authorized=(
                         config.cache_deployment_reuse_authorized
@@ -143,6 +156,7 @@ def create_app(
                 )
 
                 app.state.generation_cache = cache
+                app.state.shared_generation_cache = l2_cache
                 app.state.single_flight = coordinator
 
             yield

@@ -106,6 +106,16 @@ class Settings(BaseSettings):
     single_flight_max_keys: int = Field(default=64, ge=1)
     single_flight_max_consumers_per_key: int = Field(default=128, ge=1)
 
+    # Optional shared cache.
+    l2_cache_enabled: bool = False
+    l2_cache_ttl_seconds: int = Field(default=900, ge=1, le=86400)
+    redis_host: str = "redis"
+    redis_port: int = Field(default=6379, ge=1, le=65535)
+    redis_user: str = "genai_runtime"
+    redis_password_file: Path | None = None
+    redis_max_connections: int = Field(default=8, ge=1, le=64)
+    redis_timeout_seconds: float = Field(default=0.5, gt=0, le=2, allow_inf_nan=False)
+
     def model_profile(self) -> ModelProfile:
         """Build the configured inference profile."""
 

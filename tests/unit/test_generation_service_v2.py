@@ -470,3 +470,98 @@ async def test_producer_rechecks_cache(harness, payload):
     h.provider.execute.assert_not_awaited()
     h.generations.save.assert_not_awaited()
     h.deliveries.save.assert_awaited_once()
+
+
+async def test_l2_shared_hit_promotes_to_l1(harness, payload):
+    import time
+
+    shared = AsyncMock()
+    h = harness(l2_cache=shared)
+
+    prepared = h.provider.prepare(h.builder.build(payload))
+    entry = CachedGeneration(
+        uuid4(),
+        await h.provider.result(prepared),
+    )
+
+    shared.get.return_value = (entry, time.monotonic() + 30)
+
+    first = await h.service.generate(payload)
+    second = await h.service.generate(payload)
+
+    assert first.metadata.cache_status is Status.L2_HIT
+    assert second.metadata.cache_status is Status.L1_HIT
+    assert first.generation_id == second.generation_id
+    assert first.delivery_id != second.delivery_id
+    assert first.metadata.output_tokens == 0
+
+    shared.get.assert_awaited_once()
+    shared.put.assert_not_awaited()
+    h.provider.execute.assert_not_awaited()
+    h.generations.save.assert_not_awaited()
+    assert h.deliveries.save.await_count == 2
+
+
+@pytest.mark.parametrize("mode", ["miss", "corrupt", "unavailable"])
+async def test_l2_fallback_and_publication(harness, payload, mode):
+    import time
+
+    shared = AsyncMock()
+    shared.get.return_value = None
+
+    h = harness(l2_cache=shared)
+
+    if mode == "corrupt":
+        prepared = h.provider.prepare(h.builder.build(payload))
+        result = replace(
+            await h.provider.result(prepared),
+            generation_fingerprint="f" * 64,
+        )
+        shared.get.return_value = (
+            CachedGeneration(uuid4(), result),
+            time.monotonic() + 30,
+        )
+    elif mode == "unavailable":
+        shared.get.side_effect = CacheUnavailableError
+        shared.put.side_effect = CacheUnavailableError
+
+    events = []
+
+    async def persist(record):
+        events.append("generation")
+
+    async def publish(key, entry):
+        assert events == ["generation"]
+        events.append("publish")
+        return True
+
+    h.generations.save.side_effect = persist
+
+    if mode != "unavailable":
+        shared.put.side_effect = publish
+
+    first = await h.service.generate(payload)
+    second = await h.service.generate(payload)
+
+    assert first.metadata.cache_status is Status.MISS
+    assert second.metadata.cache_status is Status.L1_HIT
+
+    shared.put.assert_awaited_once()
+    h.generations.save.assert_awaited_once()
+    h.provider.execute.assert_awaited_once()
+    assert h.deliveries.save.await_count == 2
+
+
+async def test_failed_original_never_published_to_l2(harness, payload):
+    shared = AsyncMock()
+    shared.get.return_value = None
+
+    h = harness(l2_cache=shared)
+
+    h.generations.save.side_effect = PersistenceCommitUnknownError
+
+    with pytest.raises(PersistenceCommitUnknownError):
+        await h.service.generate(payload)
+
+    shared.put.assert_not_awaited()
+    h.deliveries.save.assert_not_awaited()

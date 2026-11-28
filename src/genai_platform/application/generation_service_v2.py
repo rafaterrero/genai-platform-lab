@@ -27,6 +27,7 @@ from genai_platform.domain.generation_cache import (
     CachedGeneration,
     CacheUnavailableError,
     GenerationCache,
+    SharedGenerationCache,
 )
 from genai_platform.domain.generation_delivery import (
     DeliveryCacheStatus,
@@ -60,6 +61,7 @@ class GenerationServiceV2:
         coordinator: SingleFlightCoordinator[Resolution],
         *,
         cache: GenerationCache | None = None,
+        l2_cache: SharedGenerationCache | None = None,
         cache_context: CacheContext | None = None,
         deployment_reuse_authorized: bool = False,
         generation_repository: GenerationRepository | None = None,
@@ -79,6 +81,7 @@ class GenerationServiceV2:
         self._builder = prompt_builder
         self._coordinator = coordinator
         self._cache = cache
+        self._l2 = l2_cache
         self._context = cache_context
         self._reuse_authorized = deployment_reuse_authorized
         self._generations = generation_repository
@@ -168,6 +171,14 @@ class GenerationServiceV2:
         except CacheUnavailableError:
             return None
 
+        return self._validate_entry(entry, prepared, max_words)
+
+    @staticmethod
+    def _validate_entry(
+        entry: CachedGeneration | None,
+        prepared: PreparedInference,
+        max_words: int,
+    ) -> CachedGeneration | None:
         if not isinstance(entry, CachedGeneration):
             return None
 
@@ -233,7 +244,29 @@ class GenerationServiceV2:
             if existing is not None:
                 return existing, DeliveryCacheStatus.L1_HIT
 
+            if self._l2 is not None:
+                try:
+                    shared = await self._l2.get(key)
+                except CacheUnavailableError:
+                    shared = None
+
+                if shared is not None:
+                    candidate, deadline = shared
+
+                    entry = self._validate_entry(candidate, prepared, max_words)
+
+                    if entry is not None:
+                        await cache.put_until(key, entry, deadline)
+
+                        return entry, DeliveryCacheStatus.L2_HIT
+
             entry = await generate()
+
+            if self._l2 is not None:
+                try:
+                    await self._l2.put(key, entry)
+                except CacheUnavailableError:
+                    pass
 
             # Required original persistence has completed before publication.
             try:

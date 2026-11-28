@@ -82,3 +82,24 @@ class GenerationCache(Protocol):
     ) -> bool:
         """Return whether the entry was admitted to the cache."""
         ...
+
+    async def put_until(
+        self,
+        key: str,
+        value: CachedGeneration,
+        deadline: float,
+    ) -> bool:
+        """Admit an entry without exceeding a monotonic deadline."""
+        ...
+
+
+class SharedGenerationCache(Protocol):
+    """Shared cache preserving the remaining lifetime of entries."""
+
+    async def get(self, key: str) -> tuple[CachedGeneration, float] | None:
+        """Return content and its conservative monotonic deadline."""
+        ...
+
+    async def put(self, key: str, value: CachedGeneration) -> bool:
+        """Publish a reusable generation."""
+        ...

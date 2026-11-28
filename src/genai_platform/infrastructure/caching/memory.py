@@ -175,6 +175,34 @@ class InMemoryGenerationCache:
 
         return True
 
+    async def put_until(
+        self,
+        key: str,
+        value: CachedGeneration,
+        deadline: float,
+    ) -> bool:
+        """Promote an entry without extending its remaining lifetime."""
+
+        if not math.isfinite(deadline) or deadline <= self._clock():
+            return False
+
+        if not await self.put(key, value):
+            return False
+
+        self._deadlines[key] = min(
+            self._deadlines[key],
+            deadline,
+        )
+
+        self._deadlines = OrderedDict(
+            sorted(
+                self._deadlines.items(),
+                key=lambda item: item[1],
+            )
+        )
+
+        return True
+
     def statistics(self) -> CacheStatistics:
         """Expire stale entries and return current local statistics."""
 

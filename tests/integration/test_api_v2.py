@@ -241,3 +241,42 @@ def test_coordination_error_mapping(environment, error, code):
     assert response.status_code == 503
     assert response.json()["error"]["code"] == code
     assert "Synthetic internal detail" not in response.text
+
+
+@pytest.mark.parametrize(
+    ("v2_enabled", "l1_cache_enabled"),
+    [(False, True), (True, False)],
+)
+def test_l2_requires_l1_and_v2(v2_enabled, l1_cache_enabled):
+    with pytest.raises(ValueError, match="L2 requires"):
+        create_app(
+            Settings(
+                _env_file=None,
+                l2_cache_enabled=True,
+                v2_enabled=v2_enabled,
+                l1_cache_enabled=l1_cache_enabled,
+            )
+        )
+
+
+def test_l2_optional_dependency_lifecycle(environment, monkeypatch):
+    shared = AsyncMock()
+    shared.get.return_value = None
+
+    monkeypatch.setattr(
+        "genai_platform.main.create_redis_cache",
+        Mock(return_value=shared),
+    )
+
+    app = app_with(l2_cache_enabled=True)
+
+    with TestClient(app) as client:
+        response = client.post(PATH, json=PAYLOAD)
+
+        assert response.status_code == 200
+        assert response.json()["metadata"]["cache_status"] == "MISS"
+
+        shared.put.assert_awaited_once()
+        shared.close.assert_not_awaited()
+
+    shared.close.assert_awaited_once()
