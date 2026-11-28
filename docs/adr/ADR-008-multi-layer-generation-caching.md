@@ -220,6 +220,58 @@ entries must not be shared.
 A future distributed cache must also isolate
 independent durable database namespaces.
 
+## Delivery domain invariants
+
+V2 delivery identifiers must be independent
+of original generation identifiers.
+
+Multiple deliveries may reference the same
+original generation.
+
+Each delivery must retain the current product
+identifier rather than the original product identity.
+
+Delivery cache outcomes are defined independently
+from the historical V1 cache status contract.
+
+Supported V2 outcomes:
+
+- DISABLED.
+- MISS.
+- L1_HIT.
+- L2_HIT.
+- COALESCED.
+
+COALESCED identifies a consumer that joined an
+existing in-flight generation operation.
+
+Coalesced deliveries must not be reported as
+ordinary cache hits or additional model inference.
+
+Actual inference counts must be derived from
+original generation and provider telemetry,
+not delivery cache status alone.
+
+Delivery records store pre-persistence latency.
+
+This duration excludes the delivery record's own
+persistence operation and HTTP response transmission.
+
+End-to-end delivery latency must be measured
+independently.
+
+Original inference token usage remains associated
+with the original generation.
+
+Delivery timestamps must be timezone-aware
+and normalized to UTC.
+
+The delivery persistence contract must return only
+after confirmed transaction commit and resource release.
+
+The initial laboratory scope does not implement
+authenticated multi-tenant delivery authorization.
+
 ## L1 implementation
 
 Use an in-process bounded cache with:
