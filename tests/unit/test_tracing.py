@@ -77,3 +77,40 @@ async def test_tracing_disabled():
         return 42
 
     assert await operation() == 42
+
+
+@pytest.mark.parametrize(
+    ("rate", "expected_spans"),
+    [(0.0, 0), (1.0, 2)],
+)
+def test_trace_sampling(monkeypatch, rate, expected_spans):
+    exporter = InMemorySpanExporter()
+
+    monkeypatch.setattr(
+        "genai_platform.tracing.OTLPSpanExporter",
+        lambda **kwargs: exporter,
+    )
+
+    provider = create_trace_provider("http://collector:4318/v1/traces", rate)
+
+    try:
+        tracer = provider.get_tracer("test")
+
+        with tracer.start_as_current_span("parent"):
+            with tracer.start_as_current_span("child"):
+                pass
+
+        assert provider.force_flush()
+        assert len(exporter.get_finished_spans()) == expected_spans
+    finally:
+        provider.shutdown()
+
+
+@pytest.mark.parametrize("rate", [-0.1, 1.1])
+def test_invalid_sampling_configuration(rate):
+    from pydantic import ValidationError
+
+    from genai_platform.config import Settings
+
+    with pytest.raises(ValidationError):
+        Settings(tracing_sample_rate=rate)

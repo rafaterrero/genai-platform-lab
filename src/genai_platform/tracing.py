@@ -10,7 +10,7 @@ from opentelemetry.exporter.otlp.proto.http.trace_exporter import (
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
-from opentelemetry.sdk.trace.sampling import ALWAYS_ON
+from opentelemetry.sdk.trace.sampling import ParentBasedTraceIdRatio
 from opentelemetry.trace import SpanKind, StatusCode, Tracer
 
 _active_tracer: ContextVar[Tracer | None] = ContextVar(
@@ -23,10 +23,10 @@ TRACE_ROUTES = {
 }
 
 
-def create_trace_provider(endpoint: str) -> TracerProvider:
+def create_trace_provider(endpoint: str, sample_rate: float = 1.0) -> TracerProvider:
     provider = TracerProvider(
         resource=Resource({"service.name": "genai-platform-api"}),
-        sampler=ALWAYS_ON,
+        sampler=ParentBasedTraceIdRatio(sample_rate),
         shutdown_on_exit=False,
     )
 

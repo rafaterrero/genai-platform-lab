@@ -457,7 +457,7 @@ def test_application_tracing(environment, monkeypatch):
 
     monkeypatch.setattr(
         "genai_platform.main.create_trace_provider",
-        lambda endpoint: provider,
+        lambda endpoint, sample_rate: provider,
     )
 
     app = app_with(tracing_enabled=True, metrics_enabled=False)

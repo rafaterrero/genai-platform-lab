@@ -123,6 +123,7 @@ class Settings(BaseSettings):
 
     metrics_enabled: bool = False
     tracing_enabled: bool = False
+    tracing_sample_rate: float = Field(default=1.0, ge=0.0, le=1.0)
     tracing_otlp_endpoint: str = "http://collector:4318/v1/traces"
 
     def model_profile(self) -> ModelProfile:

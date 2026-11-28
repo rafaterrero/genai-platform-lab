@@ -80,7 +80,9 @@ def create_app(
 
         async with AsyncExitStack() as resources:
             if config.tracing_enabled:
-                trace_provider = create_trace_provider(config.tracing_otlp_endpoint)
+                trace_provider = create_trace_provider(
+                    config.tracing_otlp_endpoint, config.tracing_sample_rate
+                )
                 resources.push_async_callback(
                     asyncio.to_thread, trace_provider.shutdown
                 )

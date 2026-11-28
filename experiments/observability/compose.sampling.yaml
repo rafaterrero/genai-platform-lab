@@ -1,0 +1,4 @@
+services:
+  api:
+    environment:
+      GENAI_TRACING_SAMPLE_RATE: "0.1"
