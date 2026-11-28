@@ -1,6 +1,6 @@
 services:
   api:
-    image: genai-platform-api:74bf1ec
+    image: genai-platform-api:a147e85
 
     environment:
       GENAI_PERSISTENCE_ENABLED: "true"
@@ -8,6 +8,8 @@ services:
       GENAI_V2_ENABLED: "true"
       GENAI_L1_CACHE_ENABLED: "true"
       GENAI_L2_CACHE_ENABLED: "true"
+      GENAI_DISTRIBUTED_SINGLE_FLIGHT_ENABLED: "true"
+      GENAI_DISTRIBUTED_WAIT_TIMEOUT_SECONDS: "5"
       GENAI_L2_CACHE_TTL_SECONDS: "900"
       GENAI_REDIS_HOST: "redis"
       GENAI_REDIS_PORT: "6379"

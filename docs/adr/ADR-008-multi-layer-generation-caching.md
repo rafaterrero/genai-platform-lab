@@ -608,3 +608,24 @@ See [L2 validation evidence](../../experiments/l2-cache/README.md).
 
 ADR-008 remains Proposed pending distributed producer
 coordination and horizontal scaling validation.
+
+## Phase 3.4 validation outcome
+
+Distributed best-effort producer coordination is implemented,
+validated and promoted in the Local GPU Lab.
+
+EXP-027 completed 112 equivalent requests with three
+actual inference operations across one to four replicas.
+
+EXP-028 validated bounded contention, synthetic orphaned
+lease recovery and unique-workload scaling.
+
+API scaling alone did not materially improve unique-workload
+throughput with the shared inference backend.
+
+Exactly-once inference is not guaranteed.
+
+Cloud compatibility of conditional Redis commands remains
+an explicit deployment requirement.
+
+See [distributed validation evidence](../../experiments/distributed-single-flight/README.md).

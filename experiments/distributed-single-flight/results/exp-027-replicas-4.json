@@ -1,0 +1,12 @@
+{
+  "replicas": 4,
+  "requests": 64,
+  "generations": 1,
+  "deliveries": 64,
+  "statuses": {
+    "MISS": 1,
+    "L2_HIT": 48,
+    "COALESCED": 15
+  },
+  "duration_seconds": 0.5193986759986728
+}

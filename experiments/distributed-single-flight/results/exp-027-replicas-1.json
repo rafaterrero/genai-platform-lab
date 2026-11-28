@@ -1,0 +1,11 @@
+{
+  "replicas": 1,
+  "requests": 16,
+  "generations": 1,
+  "deliveries": 16,
+  "statuses": {
+    "COALESCED": 15,
+    "MISS": 1
+  },
+  "duration_seconds": 0.47701496700028656
+}

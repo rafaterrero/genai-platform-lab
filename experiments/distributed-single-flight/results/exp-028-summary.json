@@ -1,0 +1,37 @@
+{
+  "successful_requests": 194,
+  "controlled_rejections": 1,
+  "actual_inferences": 194,
+  "new_deliveries": 194,
+  "total_generations": 4187,
+  "total_deliveries": 1977,
+  "unique_workloads": [
+    {
+      "replicas": 1,
+      "concurrency": 16,
+      "requests": 64,
+      "requests_per_second": 16.294829702779168,
+      "p50_ms": 959.1638060010155,
+      "p95_ms": 1034.3169890002173,
+      "max_ms": 1266.6253829993366
+    },
+    {
+      "replicas": 2,
+      "concurrency": 32,
+      "requests": 64,
+      "requests_per_second": 16.96038615713703,
+      "p50_ms": 1798.398658498627,
+      "p95_ms": 2174.2836899975373,
+      "max_ms": 2340.465273002337
+    },
+    {
+      "replicas": 4,
+      "concurrency": 64,
+      "requests": 64,
+      "requests_per_second": 16.47667565579207,
+      "p50_ms": 2491.9628825009568,
+      "p95_ms": 3778.7230430003547,
+      "max_ms": 3874.4454700026836
+    }
+  ]
+}

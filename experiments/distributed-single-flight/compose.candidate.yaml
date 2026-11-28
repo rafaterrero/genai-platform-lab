@@ -1,0 +1,5 @@
+services:
+  api:
+    environment:
+      GENAI_DISTRIBUTED_SINGLE_FLIGHT_ENABLED: "true"
+      GENAI_DISTRIBUTED_WAIT_TIMEOUT_SECONDS: "5"
