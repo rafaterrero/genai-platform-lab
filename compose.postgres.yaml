@@ -1,0 +1,69 @@
+services:
+  postgres:
+    image: genai-platform-postgres:17.12-hardened
+    pull_policy: never
+    restart: "no"
+
+    user: "70:70"
+    read_only: true
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    environment:
+      POSTGRES_USER: lab_admin
+      POSTGRES_DB: genai_platform
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_admin_password
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_INITDB_ARGS: >-
+        --auth-local=scram-sha-256
+        --auth-host=scram-sha-256
+
+    secrets:
+      - postgres_admin_password
+
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,mode=1777
+      - /var/run/postgresql:rw,noexec,nosuid,nodev,uid=70,gid=70,mode=3775
+
+    shm_size: "128mb"
+
+    healthcheck:
+      test:
+        - CMD
+        - pg_isready
+        - -h
+        - "127.0.0.1"
+        - -U
+        - lab_admin
+        - -d
+        - genai_platform
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 30s
+
+    stop_grace_period: 60s
+
+    networks:
+      - database
+
+networks:
+  database:
+    driver: bridge
+    internal: true
+
+volumes:
+  postgres-data:
+    external: true
+    name: genai-lab-postgres-data
+
+secrets:
+  postgres_admin_password:
+    file: "${GENAI_DB_ADMIN_PASSWORD_FILE:?Database secret file required}"
