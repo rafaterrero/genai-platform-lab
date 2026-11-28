@@ -12,6 +12,9 @@ from genai_platform.api.schemas_v2 import (
     ProductDescriptionRequestV2,
     ProductDescriptionResponseV2,
 )
+from genai_platform.application.distributed_single_flight import (
+    DistributedSingleFlight,
+)
 from genai_platform.application.prompt_builder import (
     ProductDescriptionPromptBuilder,
 )
@@ -62,6 +65,7 @@ class GenerationServiceV2:
         *,
         cache: GenerationCache | None = None,
         l2_cache: SharedGenerationCache | None = None,
+        distributed: DistributedSingleFlight[Resolution] | None = None,
         cache_context: CacheContext | None = None,
         deployment_reuse_authorized: bool = False,
         generation_repository: GenerationRepository | None = None,
@@ -82,6 +86,7 @@ class GenerationServiceV2:
         self._coordinator = coordinator
         self._cache = cache
         self._l2 = l2_cache
+        self._distributed = distributed
         self._context = cache_context
         self._reuse_authorized = deployment_reuse_authorized
         self._generations = generation_repository
@@ -237,29 +242,24 @@ class GenerationServiceV2:
         if existing is not None:
             return existing, DeliveryCacheStatus.L1_HIT
 
-        async def producer() -> Resolution:
-            # Recheck after admission, including future asynchronous adapters.
-            existing = await self._lookup(cache, key, prepared, max_words)
+        async def lookup_shared() -> Resolution | None:
+            shared = await self._l2.get(key)
 
-            if existing is not None:
-                return existing, DeliveryCacheStatus.L1_HIT
+            if shared is None:
+                return None
 
-            if self._l2 is not None:
-                try:
-                    shared = await self._l2.get(key)
-                except CacheUnavailableError:
-                    shared = None
+            candidate, deadline = shared
 
-                if shared is not None:
-                    candidate, deadline = shared
+            entry = self._validate_entry(candidate, prepared, max_words)
 
-                    entry = self._validate_entry(candidate, prepared, max_words)
+            if entry is None:
+                return None
 
-                    if entry is not None:
-                        await cache.put_until(key, entry, deadline)
+            await cache.put_until(key, entry, deadline)
 
-                        return entry, DeliveryCacheStatus.L2_HIT
+            return entry, DeliveryCacheStatus.L2_HIT
 
+        async def produce() -> Resolution:
             entry = await generate()
 
             if self._l2 is not None:
@@ -268,13 +268,34 @@ class GenerationServiceV2:
                 except CacheUnavailableError:
                     pass
 
-            # Required original persistence has completed before publication.
             try:
                 await cache.put(key, entry)
             except CacheUnavailableError:
                 pass
 
             return entry, DeliveryCacheStatus.MISS
+
+        async def producer() -> Resolution:
+            existing = await self._lookup(cache, key, prepared, max_words)
+
+            if existing is not None:
+                return existing, DeliveryCacheStatus.L1_HIT
+
+            if self._l2 is None:
+                return await produce()
+
+            if self._distributed is not None:
+                return await self._distributed.run(key, lookup_shared, produce)
+
+            try:
+                shared = await lookup_shared()
+            except CacheUnavailableError:
+                shared = None
+
+            if shared is not None:
+                return shared
+
+            return await produce()
 
         try:
             (entry, status), joined = await self._coordinator.run(key, producer)

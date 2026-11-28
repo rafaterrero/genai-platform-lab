@@ -280,3 +280,45 @@ def test_l2_optional_dependency_lifecycle(environment, monkeypatch):
         shared.close.assert_not_awaited()
 
     shared.close.assert_awaited_once()
+
+
+def test_distributed_requires_l2():
+    with pytest.raises(ValueError, match="requires L2"):
+        create_app(
+            Settings(
+                _env_file=None,
+                distributed_single_flight_enabled=True,
+            )
+        )
+
+
+def test_distributed_coordination_lifecycle(environment, monkeypatch):
+    shared = AsyncMock()
+    shared.get.return_value = None
+    shared.try_acquire.return_value = True
+
+    monkeypatch.setattr(
+        "genai_platform.main.create_redis_cache",
+        Mock(return_value=shared),
+    )
+
+    app = app_with(
+        l2_cache_enabled=True,
+        distributed_single_flight_enabled=True,
+    )
+
+    with TestClient(app) as client:
+        response = client.post(PATH, json=PAYLOAD)
+
+        assert response.status_code == 200
+        assert response.json()["metadata"]["cache_status"] == "MISS"
+
+        shared.try_acquire.assert_awaited_once()
+        shared.release.assert_awaited_once()
+        shared.put.assert_awaited_once()
+
+        assert len(environment.calls) == 1
+        environment.generations.save.assert_awaited_once()
+        environment.deliveries.save.assert_awaited_once()
+
+    shared.close.assert_awaited_once()

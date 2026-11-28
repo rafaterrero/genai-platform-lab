@@ -116,6 +116,11 @@ class Settings(BaseSettings):
     redis_max_connections: int = Field(default=8, ge=1, le=64)
     redis_timeout_seconds: float = Field(default=0.5, gt=0, le=2, allow_inf_nan=False)
 
+    distributed_single_flight_enabled: bool = False
+    distributed_wait_timeout_seconds: float = Field(
+        default=5.0, gt=0, le=30, allow_inf_nan=False
+    )
+
     def model_profile(self) -> ModelProfile:
         """Build the configured inference profile."""
 

@@ -356,3 +356,38 @@ async def test_bounded_pool_waits_for_connection(tmp_path, monkeypatch):
             await asyncio.gather(waiting, return_exceptions=True)
 
         await cache.close()
+
+
+@pytest.mark.parametrize("acquired", [True, None])
+async def test_distributed_lease_commands(client, acquired):
+    redis, _ = client
+    redis.set.return_value = acquired
+    redis.execute_command = AsyncMock()
+
+    cache = RedisGenerationCache(redis)
+    key = f"genai:l2:v1:lease:{KEY}"
+
+    assert await cache.try_acquire(KEY, "owner", 100000) is (acquired is True)
+
+    redis.set.assert_awaited_once_with(key, "owner", nx=True, px=100000)
+
+    await cache.release(KEY, "owner")
+
+    redis.execute_command.assert_awaited_once_with(
+        "SET", key, "owner", "IFEQ", "owner", "PX", 1
+    )
+
+
+@pytest.mark.parametrize("error", [ConnectionError, TimeoutError])
+async def test_distributed_lease_unavailable(client, error):
+    redis, _ = client
+    redis.set.side_effect = error
+    redis.execute_command = AsyncMock(side_effect=error)
+
+    cache = RedisGenerationCache(redis)
+
+    with pytest.raises(CacheUnavailableError):
+        await cache.try_acquire(KEY, "owner", 100000)
+
+    with pytest.raises(CacheUnavailableError):
+        await cache.release(KEY, "owner")

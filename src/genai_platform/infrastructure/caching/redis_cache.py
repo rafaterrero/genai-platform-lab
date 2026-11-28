@@ -139,6 +139,38 @@ class RedisGenerationCache:
 
         return admitted is True
 
+    async def try_acquire(self, key: str, owner: str, ttl_ms: int) -> bool:
+        """Atomically acquire an expiring producer lease."""
+
+        storage_key = KEY_PREFIX + "lease:" + redis_key(key)[len(KEY_PREFIX) :]
+
+        try:
+            async with asyncio.timeout(self._timeout_seconds):
+                acquired = await self._client.set(
+                    storage_key, owner, nx=True, px=ttl_ms
+                )
+        except (RedisError, TimeoutError):
+            raise CacheUnavailableError(
+                "Distributed lease acquisition unavailable"
+            ) from None
+
+        return acquired is True
+
+    async def release(self, key: str, owner: str) -> None:
+        """Expire only the lease still owned by this producer."""
+
+        storage_key = KEY_PREFIX + "lease:" + redis_key(key)[len(KEY_PREFIX) :]
+
+        try:
+            async with asyncio.timeout(self._timeout_seconds):
+                await self._client.execute_command(
+                    "SET", storage_key, owner, "IFEQ", owner, "PX", 1
+                )
+        except (RedisError, TimeoutError):
+            raise CacheUnavailableError(
+                "Distributed lease release unavailable"
+            ) from None
+
     async def close(self) -> None:
         """Release Redis connections."""
 

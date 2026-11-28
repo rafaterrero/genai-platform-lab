@@ -1,5 +1,6 @@
 """FastAPI application factory and resource lifecycle."""
 
+import math
 from collections.abc import AsyncIterator
 from contextlib import AsyncExitStack, asynccontextmanager
 
@@ -8,6 +9,9 @@ from fastapi import FastAPI
 from genai_platform.api.errors import register_error_handlers
 from genai_platform.api.routes import router
 from genai_platform.api.routes_v2 import router_v2
+from genai_platform.application.distributed_single_flight import (
+    DistributedSingleFlight,
+)
 from genai_platform.application.generation_service import (
     GenerationService,
 )
@@ -53,6 +57,9 @@ def create_app(
 
     if config.l2_cache_enabled and not (config.v2_enabled and config.l1_cache_enabled):
         raise ValueError("L2 requires V2 and L1 caching")
+
+    if config.distributed_single_flight_enabled and not config.l2_cache_enabled:
+        raise ValueError("Distributed coordination requires L2")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
@@ -126,6 +133,22 @@ def create_app(
                     l2_cache = create_redis_cache(config)
                     resources.push_async_callback(l2_cache.close)
 
+                distributed = None
+
+                if config.distributed_single_flight_enabled:
+                    distributed = DistributedSingleFlight(
+                        l2_cache,
+                        lease_ms=math.ceil(
+                            (
+                                config.generation_timeout_seconds
+                                + config.persistence_timeout_seconds
+                                + 10
+                            )
+                            * 1000
+                        ),
+                        wait_seconds=config.distributed_wait_timeout_seconds,
+                    )
+
                 coordinator = SingleFlightCoordinator(
                     max_keys=config.single_flight_max_keys,
                     max_consumers_per_key=(config.single_flight_max_consumers_per_key),
@@ -133,6 +156,11 @@ def create_app(
                         config.generation_timeout_seconds
                         + config.persistence_timeout_seconds
                         + 5.0
+                        + (
+                            config.distributed_wait_timeout_seconds
+                            if config.distributed_single_flight_enabled
+                            else 0
+                        )
                     ),
                 )
 
@@ -145,6 +173,7 @@ def create_app(
                     coordinator=coordinator,
                     cache=cache,
                     l2_cache=l2_cache,
+                    distributed=distributed,
                     cache_context=context,
                     deployment_reuse_authorized=(
                         config.cache_deployment_reuse_authorized
