@@ -15,14 +15,12 @@ from genai_platform.domain.exceptions import (
     InferenceTimeoutError,
     InferenceUnavailableError,
 )
-from genai_platform.domain.generation_identity import (
-    build_generation_fingerprint,
-)
 from genai_platform.domain.inference import (
     InferenceRequest,
     InferenceResult,
 )
 from genai_platform.domain.model_identity import ModelProvenance
+from genai_platform.domain.prepared_inference import PreparedInference
 
 ADAPTER_VERSION = "vllm-chat-completions-v1"
 
@@ -79,12 +77,13 @@ class VLLMProvider:
         self._client = client
         self._settings = settings
         self._profile = settings.model_profile()
+        self._preparation_owner = object()
 
-    async def generate(
+    def prepare(
         self,
         request: InferenceRequest,
-    ) -> InferenceResult:
-        """Generate content and normalize the upstream response."""
+    ) -> PreparedInference:
+        """Prepare an effective request without network access."""
 
         try:
             self._profile.capabilities.validate_request(request)
@@ -109,12 +108,39 @@ class VLLMProvider:
                 "enable_thinking": False,
             }
 
-        fingerprint = build_generation_fingerprint(
-            self._profile.identity,
-            request,
+        return PreparedInference.from_payload(
+            identity=self._profile.identity,
+            request=request,
             adapter_version=ADAPTER_VERSION,
             effective_payload=payload,
+            owner=self._preparation_owner,
         )
+
+    async def generate(
+        self,
+        request: InferenceRequest,
+    ) -> InferenceResult:
+        """Preserve the existing inference provider contract."""
+
+        return await self.execute(self.prepare(request))
+
+    async def execute(
+        self,
+        prepared: PreparedInference,
+    ) -> InferenceResult:
+        """Execute the exact payload captured during preparation."""
+
+        if (
+            prepared.owner is not self._preparation_owner
+            or prepared.identity != self._profile.identity
+            or prepared.adapter_version != ADAPTER_VERSION
+        ):
+            raise InferenceRequestError(
+                "Prepared inference does not belong to this adapter"
+            )
+
+        payload = prepared.effective_payload()
+        fingerprint = prepared.generation_fingerprint
 
         started = time.perf_counter()
 
