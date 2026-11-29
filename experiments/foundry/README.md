@@ -137,3 +137,28 @@ Azure Container Registry and Azure App Service.
 Validate deployment of the application container in Azure,
 registry access through Managed Identity, service-to-service
 authentication and controlled cloud operating costs.
+
+## V1 closure retrospective
+
+The subsequent Azure infrastructure experiment provisioned
+Container Registry, App Service and virtual network
+integration.
+
+The validated application image was published to the
+registry using a digest-pinned reference.
+
+System-assigned Managed Identity and the required role
+assignments were configured.
+
+EXP-039 and EXP-040 were cancelled before functional
+execution. Hosted application readiness and Managed
+Identity inference were therefore not demonstrated.
+
+The experimental Azure resource group and its resources
+were subsequently removed.
+
+Further cloud provisioning is suspended pending a
+provider-neutral architecture review.
+
+Infrastructure portability and reproducible IaC remain
+explicit requirements for the next architectural iteration.
